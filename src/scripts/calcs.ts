@@ -639,12 +639,25 @@ const render = (container: HTMLElement, results: Result[], note?: string) => {
         .map((i) => `<span class="${i <= hero.band! ? "on" : ""}"></span>`)
         .join("")}</div>`
     : "";
+  // Donut gauge SVG: maps L/100km bands to stroke-dashoffset for a progress visual
+  const num = parseFloat(hero.value);
+  let color, offset;
+  if (!isNaN(num)) {
+    if (num <= 5) { color = "#22c55e"; offset = 0; }
+    else if (num <= 7) { color = "#84cc16"; offset = 25; }
+    else if (num <= 10) { color = "#eab308"; offset = 50; }
+    else { color = "#f87171"; offset = 75; }
+  } else {
+    color = "#6b7a72"; offset = 100;
+  }
+  const donutSvg = `<svg class="calc-donut" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" stroke="#e5e5e5" stroke-width="6"/><circle cx="30" cy="30" r="20" fill="none" stroke="${color}" stroke-width="6" stroke-dasharray="100 100" stroke-dashoffset="${offset}"/><text x="30" y="30" font-size="1.1rem" fill="${color}" text-anchor="middle">${hero.value}</text><text x="30" y="50" font-size="0.7rem" fill="#6b7a72" text-anchor="middle"></text></svg>`;
   container.innerHTML = `
     <div class="result-hero">
       <p class="result-label">${hero.label}</p>
       <p class="result-value"><span class="num">${hero.value}</span>${hero.unit ? `<span class="result-unit">${hero.unit}</span>` : ""}</p>
       ${hero.hint ? `<p class="result-hint">${hero.hint}</p>` : ""}
       ${band}
+      ${donutSvg}
     </div>
     <dl class="result-grid">
       ${rest
