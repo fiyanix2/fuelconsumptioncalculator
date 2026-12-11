@@ -1,0 +1,139 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("e10-ethanol-fuel-economy");
+
+const faqs = [
+  {
+    q: "Does E10 reduce fuel economy?",
+    a: "Yes, slightly. Ethanol contains about one-third less energy per litre than pure gasoline, so E10 (10% ethanol) typically reduces fuel economy by around 2 to 3% compared with E0 (pure gasoline). For most drivers the difference is within normal tank-to-tank variation and harder to notice than seasonal or traffic changes.",
+  },
+  {
+    q: "How much MPG do you lose with E10?",
+    a: "A realistic loss is roughly 1 to 1.5 MPG on a car that normally gets 35 MPG with pure gasoline. The US EPA and Department of Energy estimate E10 lowers fuel economy by about 3% on average. Your actual result depends on the car, engine tuning and driving conditions.",
+  },
+  {
+    q: "Is E10 cheaper per mile even with lower MPG?",
+    a: "Usually yes, because E10 is typically priced lower at the pump than E0 where both are available. Whether it saves money depends on the price gap: if E10 is at least 2 to 3% cheaper per litre than pure gasoline, the lower MPG is offset. Use the fuel cost calculator to work it out for your local prices.",
+  },
+  {
+    q: "Can all cars use E10?",
+    a: "Most petrol cars built after about 2000 are designed for E10, and nearly all modern cars handle it without issues. Older vehicles, classic cars, small engines (lawnmowers, boats, chainsaws) and some motorcycles may not be compatible — check your owner's manual or fuel filler label.",
+  },
+  {
+    q: "What is the difference between E10, E15 and E85?",
+    a: "The number is the ethanol percentage. E10 is 10% ethanol (widely available, minor fuel economy impact). E15 is 15% ethanol (slightly larger impact, not approved for all vehicles). E85 is up to 85% ethanol (flex-fuel vehicles only, large fuel economy drop but often much cheaper per gallon).",
+  },
+];
+
+const sources = [
+  { label: "US EPA: ethanol fuel basics", url: "https://www.epa.gov/renewable-fuel-standard-program/basic-information-about-renewable-fuels" },
+  { label: "US DOE: fuel economy and ethanol blends", url: "https://www.fueleconomy.gov/" },
+  { label: "US Department of Energy: ethanol energy content", url: "https://www.energy.gov/eere/bioenergy/ethanol-fuel-basics" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    E10 — petrol blended with 10% ethanol — is the standard fuel at most pumps. Because ethanol contains less energy per litre than
+    pure gasoline, E10 gives you slightly fewer kilometres per litre. The question is whether the lower pump price makes up for it.
+  </p>
+
+  <h2>The short answer: E10 vs pure gasoline fuel economy</h2>
+  <p>
+    E10 typically reduces fuel economy by about <strong>2 to 3%</strong> compared with pure gasoline (E0). On a car averaging
+    35 MPG with pure gasoline, that is roughly <strong>1 to 1.5 MPG less</strong> with E10. For most drivers the drop is small
+    enough that it gets lost in normal tank-to-tank variation, weather and traffic.
+  </p>
+
+  <h2>Why E10 uses more fuel per kilometre</h2>
+  <p>
+    The reason is energy density. Pure gasoline contains about 34.2 megajoules per litre; ethanol contains about 23.4 megajoules
+    per litre — roughly one-third less. Blending 10% ethanol lowers the energy in each litre of E10 by about 3%, so the engine
+    burns slightly more fuel to produce the same power. Modern engines are tuned to handle this without any loss of performance.
+  </p>
+
+  <h2>Ethanol blend comparison</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Blend</th>
+          <th scope="col">Ethanol content</th>
+          <th scope="col">Typical fuel economy impact</th>
+          <th scope="col">Vehicle compatibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">E0 — pure gasoline</th>
+          <td>0%</td>
+          <td class="num">Baseline</td>
+          <td>All petrol vehicles</td>
+        </tr>
+        <tr>
+          <th scope="row">E10 — standard pump fuel</th>
+          <td>10%</td>
+          <td class="num">About 2–3% lower</td>
+          <td>Most modern petrol cars</td>
+        </tr>
+        <tr>
+          <th scope="row">E15</th>
+          <td>15%</td>
+          <td class="num">About 3–5% lower</td>
+          <td>Newer vehicles only (check manual)</td>
+        </tr>
+        <tr>
+          <th scope="row">E85 — flex fuel</th>
+          <td>Up to 85%</td>
+          <td class="num">15–27% lower</td>
+          <td>Flex-fuel vehicles only</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Fuel economy impacts are typical averages. Real results vary by engine, temperature, load and driving style.</p>
+
+  <h2>What changes the size of the E10 penalty</h2>
+  <ul>
+    <li><strong>Engine tuning.</strong> Engines optimised for ethanol blends can recover some of the loss through higher compression or different timing.</li>
+    <li><strong>Vehicle type.</strong> Smaller engines and older cars often show a slightly larger percentage drop than modern direct-injection engines.</li>
+    <li><strong>Driving conditions.</strong> Cold weather, short trips and stop-start traffic magnify any small efficiency difference.</li>
+    <li><strong>Payload and aerodynamics.</strong> Roof boxes, trailers and heavy loads matter more than the blend choice.</li>
+  </ul>
+
+  <h2>Is E10 cheaper per mile?</h2>
+  <p>
+    Fuel economy is only half the equation — price per litre is the other. E10 is usually cheaper at the pump than E0 where both
+    are sold. If E10 is at least 2 to 3% cheaper per litre than pure gasoline, the extra fuel you burn is offset and you spend
+    less per kilometre.
+  </p>
+  <p>
+    Example: pure gasoline at $1.60 per litre versus E10 at $1.56 per litre (a 2.5% discount). E10 uses about 3% more fuel, so
+    the savings roughly cancel out — meaning the two blends cost about the same per kilometre. If E10 is discounted by more than
+    ~3%, it is the cheaper option per mile.
+  </p>
+  <p>
+    The <a href="/fuel-cost-calculator/">fuel cost calculator</a> and <a href="/cost-per-mile/">cost per mile calculator</a> let
+    you plug in your own local prices and MPG figures to see which blend actually saves money.
+  </p>
+
+  <h2>How to measure your own E10 difference</h2>
+  <ol>
+    <li>Run a tank of pure gasoline (E0) and record your MPG using the tank-to-tank method.</li>
+    <li>Run a tank of E10 over similar routes and conditions, and record MPG the same way.</li>
+    <li>Compare the two figures — the difference is your car's real E10 penalty.</li>
+  </ol>
+  <p>
+    The <a href="/guides/measure-real-fuel-economy/">tank-to-tank guide</a> explains the method, and the
+    <a href="/fuel-consumption-calculator/">fuel consumption calculator</a> works out L/100km and MPG from your fill-up figures.
+  </p>
+
+  <h2>Bottom line</h2>
+  <p>
+    E10 costs a small amount of fuel economy — typically 2 to 3% versus pure gasoline — but it is usually cheaper at the pump
+    enough that the per-mile cost is about the same or lower. Unless you are driving a classic car, a small engine or a vehicle
+    not rated for ethanol, E10 is fine to use and the difference is unlikely to change how you drive.
+  </p>
+</GuidePage>

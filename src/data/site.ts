@@ -30,6 +30,18 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    slug: "e10-ethanol-fuel-economy",
+    title: "E10 Ethanol Fuel Economy: E10 vs Pure Gasoline MPG",
+    h1: "E10 ethanol vs pure gasoline: fuel economy compared",
+    description:
+      "E10 vs pure gasoline fuel economy: E10 typically costs 2-3% in MPG. See the energy maths, blend table, and whether the cheaper pump price saves money per mile.",
+    excerpt: "E10 costs a little MPG but usually costs less per mile. Here is the real difference between E10 and pure gasoline.",
+    updated: "2026-12-11",
+    minutes: 6,
+    topic: "Basics",
+    calculators: ["fuel-consumption-calculator", "fuel-cost-calculator", "cost-per-mile", "mpg-calculator", "trip-fuel-calculator"],
+  },
+  {
     slug: "average-fuel-consumption-per-km",
     title: "Average Fuel Consumption per km for Cars: L/100km Benchmarks 2026",
     h1: "Average fuel consumption per km for cars",
