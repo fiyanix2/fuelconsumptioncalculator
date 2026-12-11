@@ -30,7 +30,7 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
-    slug: "e10-ethanol-fuel-economy",
+    slug: "how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline",
     title: "E10 Ethanol Fuel Economy: E10 vs Pure Gasoline MPG",
     h1: "E10 ethanol vs pure gasoline: fuel economy compared",
     description:
