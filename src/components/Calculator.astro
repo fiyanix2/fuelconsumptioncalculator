@@ -92,48 +92,6 @@ const { calc } = Astro.props;
 <script>
   import { initCalculators } from "../scripts/calcs";
   initCalculators();
-
-  // Add a simple donut gauge visualization for the primary calculator result
-  // after the DOM is ready, so the calculator results are already rendered.
-  document.addEventListener("DOMContentLoaded", () => {
-    const hero = document.querySelector(".result-hero");
-    if (!hero) return;
-
-    // Extract the primary result value from the rendered HTML
-    const valueEl = hero.querySelector(".result-value .num");
-    const valueText = valueEl ? valueEl.textContent || "" : "";
-
-    // Create SVG donut gauge innerHTML string
-    const ns = "http://www.w3.org/2000/svg";
-    const num = parseFloat(valueText);
-    let color, offset;
-    if (!isNaN(num)) {
-      // Map L/100km bands: 1=excellent (<5), 2=good (5-7), 3=typical (7-10), 4=high (>10)
-      if (num <= 5) { color = "#22c55e"; offset = 0; }
-      else if (num <= 7) { color = "#84cc16"; offset = 25; }
-      else if (num <= 10) { color = "#eab308"; offset = 50; }
-      else { color = "#f87171"; offset = 75; }
-    } else {
-      color = "#6b7a72"; offset = 100;
-    }
-
-    const donutHtml = `
-      <svg class="calc-donut" viewBox="0 0 60 60" aria-hidden="true">
-        <circle cx="30" cy="30" r="24" fill="none" stroke="#e5e5e5" stroke-width="6"/>
-        <circle cx="30" cy="30" r="20" fill="none" stroke="${color}" stroke-width="6"
-          stroke-dasharray="100 100" stroke-dashoffset="${offset}"/>
-        <text x="30" y="30" font-size="1.1rem" fill="${color}" text-anchor="middle">${valueText}</text>
-        <text x="30" y="50" font-size="0.7rem" fill="#6b7a72" text-anchor="middle"></text>
-      </svg>`;
-
-    // Insert the visualization after the result hero, if not already present
-    if (hero && !hero.querySelector(".calc-donut")) {
-      const wrapper = document.createElement("div");
-      wrapper.setAttribute("class", "calc-visualization");
-      wrapper.innerHTML = donutHtml;
-      hero.parentElement?.insertBefore(wrapper, hero.nextSibling);
-    }
-  });
 </script>
 
 <style>
@@ -154,6 +112,4 @@ const { calc } = Astro.props;
     accent-color: var(--color-green);
     margin: 0;
   }
-  .result-gauge { margin-top: 1rem; text-align: center; }
-  .gauge-svg { width: 40px; height: 40px; }
 </style>

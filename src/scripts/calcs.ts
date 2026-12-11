@@ -5,6 +5,7 @@ type Result = {
   hint?: string;
   primary?: boolean;
   band?: number;
+  gaugeL100?: number;
 };
 
 const US_GAL = 3.785411784;
@@ -69,7 +70,7 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     const band = bandForL100(l100);
     return {
       results: [
-        { label: "Fuel consumption", value: fmt(l100, 2), unit: "L/100 km", primary: true, band, hint: bandText(band) },
+        { label: "Fuel consumption", value: fmt(l100, 2), unit: "L/100 km", primary: true, band, gaugeL100: l100, hint: bandText(band) },
         { label: "US MPG", value: fmt(mpgUS, 1), unit: "mpg" },
         { label: "UK MPG", value: fmt(mpgUK, 1), unit: "mpg" },
         { label: "Kilometres per litre", value: fmt(kml, 2), unit: "km/L" },
@@ -89,7 +90,7 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     const l100 = 235.214583 / mpg;
     return {
       results: [
-        { label: "Fuel economy", value: fmt(mpg, 1), unit: "US MPG", primary: true, band: bandForL100(l100), hint: bandText(bandForL100(l100)) },
+        { label: "Fuel economy", value: fmt(mpg, 1), unit: "US MPG", primary: true, band: bandForL100(l100), gaugeL100: l100, hint: bandText(bandForL100(l100)) },
         { label: "Litres per 100 km", value: fmt(l100, 2), unit: "L/100 km" },
         { label: "Kilometres per litre", value: fmt((distance * MI) / (fuel * US_GAL), 2), unit: "km/L" },
         { label: "Cost per mile", value: money(price / mpg, cur) },
@@ -109,7 +110,7 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     const band = bandForL100(l100);
     return {
       results: [
-        { label: "Fuel consumption", value: fmt(l100, 2), unit: "L/100 km", primary: true, band, hint: bandText(band) },
+        { label: "Fuel consumption", value: fmt(l100, 2), unit: "L/100 km", primary: true, band, gaugeL100: l100, hint: bandText(band) },
         { label: "US MPG", value: fmt(235.214583 / l100, 1), unit: "mpg" },
         { label: "UK MPG", value: fmt(282.480936 / l100, 1), unit: "mpg" },
         { label: "Kilometres per litre", value: fmt(100 / l100, 2), unit: "km/L" },
@@ -129,7 +130,7 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     const l100 = 100 / kml;
     return {
       results: [
-        { label: "Fuel economy", value: fmt(kml, 2), unit: "km/L", primary: true, band: bandForL100(l100), hint: bandText(bandForL100(l100)) },
+        { label: "Fuel economy", value: fmt(kml, 2), unit: "km/L", primary: true, band: bandForL100(l100), gaugeL100: l100, hint: bandText(bandForL100(l100)) },
         { label: "Litres per 100 km", value: fmt(l100, 2), unit: "L/100 km" },
         { label: "US MPG", value: fmt(235.214583 / l100, 1), unit: "mpg" },
         { label: "UK MPG", value: fmt(282.480936 / l100, 1), unit: "mpg" },
@@ -634,30 +635,24 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
 const render = (container: HTMLElement, results: Result[], note?: string) => {
   const hero = results.find((r) => r.primary) ?? results[0];
   const rest = results.filter((r) => r !== hero);
-  const band = hero.band
-    ? `<div class="meter" aria-hidden="true">${[1, 2, 3, 4]
-        .map((i) => `<span class="${i <= hero.band! ? "on" : ""}"></span>`)
-        .join("")}</div>`
+  // Efficiency scale: only for fuel-economy results (band set). 0-15 L/100km, lower is better.
+  const effLabel = ["", "High", "Typical", "Good", "Excellent"][hero.band || 0] || "";
+  const effColor = ["", "#f87171", "#eab308", "#a3e635", "#4ade80"][hero.band || 0] || "";
+  const gaugeL100 = hero.gaugeL100 ?? (hero.band === 4 ? 3.5 : hero.band === 3 ? 6 : hero.band === 2 ? 8 : 12);
+  const effPos = Math.min(98, Math.max(2, (gaugeL100 / 15) * 100));
+  const effScale = hero.band
+    ? `<div class="eff-scale" role="img" aria-label="${effLabel} fuel efficiency, ${fmt(gaugeL100, 1)} litres per 100 kilometres">
+        <div class="eff-track"><span class="eff-marker" style="left:${effPos.toFixed(1)}%"></span></div>
+        <div class="eff-ticks num" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15 L/100 km</span></div>
+        <p class="eff-caption"><strong style="color:${effColor}">${effLabel}</strong><span>where most cars land</span></p>
+      </div>`
     : "";
-  // Donut gauge SVG: maps L/100km bands to stroke-dashoffset for a progress visual
-  const num = parseFloat(hero.value);
-  let color, offset;
-  if (!isNaN(num)) {
-    if (num <= 5) { color = "#22c55e"; offset = 0; }
-    else if (num <= 7) { color = "#84cc16"; offset = 25; }
-    else if (num <= 10) { color = "#eab308"; offset = 50; }
-    else { color = "#f87171"; offset = 75; }
-  } else {
-    color = "#6b7a72"; offset = 100;
-  }
-  const donutSvg = `<svg class="calc-donut" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" stroke="#e5e5e5" stroke-width="6"/><circle cx="30" cy="30" r="20" fill="none" stroke="${color}" stroke-width="6" stroke-dasharray="100 100" stroke-dashoffset="${offset}"/><text x="30" y="30" font-size="1.1rem" fill="${color}" text-anchor="middle">${hero.value}</text><text x="30" y="50" font-size="0.7rem" fill="#6b7a72" text-anchor="middle"></text></svg>`;
   container.innerHTML = `
     <div class="result-hero">
       <p class="result-label">${hero.label}</p>
       <p class="result-value"><span class="num">${hero.value}</span>${hero.unit ? `<span class="result-unit">${hero.unit}</span>` : ""}</p>
       ${hero.hint ? `<p class="result-hint">${hero.hint}</p>` : ""}
-      ${band}
-      ${donutSvg}
+      ${effScale}
     </div>
     <dl class="result-grid">
       ${rest
