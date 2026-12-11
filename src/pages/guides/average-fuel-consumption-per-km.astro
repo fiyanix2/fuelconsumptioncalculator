@@ -1,0 +1,180 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("average-fuel-consumption-per-km");
+
+const faqs = [
+  {
+    q: "What is the average fuel consumption per km for a car?",
+    a: "A typical petrol car uses about 6 to 8 litres per 100 km (6 to 8 L/100km) in mixed town and motorway driving. Small city cars can be near 5 L/100km; large SUVs and pickups often sit at 10 to 13 L/100km. Diesel cars usually run 10 to 20% lower than equivalent petrol models.",
+  },
+  {
+    q: "How do I calculate fuel consumption per km?",
+    a: "Fill the tank, note the odometer, drive normally, then refill and record the litres used. Divide litres by kilometres driven, multiply by 100: litres ÷ km × 100 = L/100km. For litres per km, divide litres by kilometres without multiplying by 100.",
+  },
+  {
+    q: "Is L/100km the same as fuel consumption per km?",
+    a: "L/100km is litres per 100 kilometres. To get litres per single kilometre, divide the L/100km figure by 100. So 7 L/100km equals 0.07 litres per km.",
+  },
+  {
+    q: "Does average fuel consumption include idling?",
+    a: "Official test figures include some idling, but real-world stop-start traffic and long idles add to your actual per-km use. Idling burns fuel without adding distance, which raises your real L/100km.",
+  },
+  {
+    q: "What is a good litres per km figure?",
+    a: "Under 0.06 L/km (6 L/100km) is efficient for most cars. Around 0.08 to 0.09 L/km (8–9 L/100km) is typical for mid-size SUVs. Anything over 0.13 L/km (13 L/100km) for a normal car is worth investigating for tyre pressure, load or mechanical issues.",
+  },
+];
+
+const sources = [
+  { label: "US EPA: fuel economy trends", url: "https://www.epa.gov/fuel-economy" },
+  { label: "US DOE: fuel economy data", url: "https://www.fueleconomy.gov/" },
+  { label: "UK government: vehicle fuel and emissions data", url: "https://www.gov.uk/government/collections/vehicle-fuel-and-emissions-data" },
+  { label: "International Energy Agency: global fuel economy", url: "https://www.iea.org/" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    Average fuel consumption per km tells you how many litres of petrol or diesel a car burns to travel one kilometre —
+    usually expressed as <strong>L/100km</strong> (litres per 100 kilometres). It is the standard way most countries compare
+    car fuel use, and it is the number that turns directly into fuel cost.
+  </p>
+
+  <h2>The short answer: average fuel consumption per km</h2>
+  <p>
+    For a modern petrol car in mixed town and motorway driving, the average is about <strong>6 to 8 L/100km</strong>, which is
+    roughly <strong>0.06 to 0.08 litres per km</strong>. Hybrids sit lower at about 4 to 5.5 L/100km, while large SUVs and
+    pickups typically use 10 to 13 L/100km. These are real-world planning figures, not lab test numbers.
+  </p>
+
+  <h2>Average fuel consumption per km by vehicle type</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Vehicle type</th>
+          <th scope="col">L/100km</th>
+          <th scope="col">Litres per km</th>
+          <th scope="col">km per litre</th>
+          <th scope="col">US MPG</th>
+          <th scope="col">UK MPG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Small city car / hatchback</th>
+          <td class="num">4.5 – 6.0</td>
+          <td class="num">0.045 – 0.060</td>
+          <td class="num">16.7 – 22.2</td>
+          <td class="num">39 – 52</td>
+          <td class="num">47 – 63</td>
+        </tr>
+        <tr>
+          <th scope="row">Mid-size petrol car</th>
+          <td class="num">6.5 – 8.0</td>
+          <td class="num">0.065 – 0.080</td>
+          <td class="num">12.5 – 15.4</td>
+          <td class="num">29 – 36</td>
+          <td class="num">35 – 43</td>
+        </tr>
+        <tr>
+          <th scope="row">Compact SUV</th>
+          <td class="num">7.5 – 9.0</td>
+          <td class="num">0.075 – 0.090</td>
+          <td class="num">11.1 – 13.3</td>
+          <td class="num">26 – 31</td>
+          <td class="num">31 – 38</td>
+        </tr>
+        <tr>
+          <th scope="row">Large SUV / pickup</th>
+          <td class="num">10.0 – 13.0</td>
+          <td class="num">0.100 – 0.130</td>
+          <td class="num">7.7 – 10.0</td>
+          <td class="num">18 – 24</td>
+          <td class="num">22 – 28</td>
+        </tr>
+        <tr>
+          <th scope="row">Hybrid (non-plug-in)</th>
+          <td class="num">4.0 – 5.5</td>
+          <td class="num">0.040 – 0.055</td>
+          <td class="num">18.2 – 25.0</td>
+          <td class="num">43 – 59</td>
+          <td class="num">51 – 71</td>
+        </tr>
+        <tr>
+          <th scope="row">Diesel mid-size car</th>
+          <td class="num">5.0 – 6.5</td>
+          <td class="num">0.050 – 0.065</td>
+          <td class="num">15.4 – 20.0</td>
+          <td class="num">36 – 47</td>
+          <td class="num">43 – 56</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Real-world mixed driving ranges for recent models. Roof boxes, trailers, cold weather and short trips can add 10 to 30%.</p>
+
+  <h2>What changes your per-kilometre fuel use</h2>
+  <p>
+    The same car can swing by 20% or more on different days. The biggest levers on average fuel consumption per km are:
+  </p>
+  <ul>
+    <li><strong>Speed.</strong> Fuel use climbs sharply above about 90 km/h as air resistance takes over.</li>
+    <li><strong>Cold starts.</strong> A cold engine uses more fuel for the first few kilometres until it warms up.</li>
+    <li><strong>Short trips.</strong> Journeys under 5 km rarely let the engine reach efficient temperature.</li>
+    <li><strong>Weight and load.</strong> Roof boxes, trailers and extra passengers all raise litres per km.</li>
+    <li><strong>Tyres.</strong> Underinflated tyres increase rolling resistance and can add 3 to 5%.</li>
+    <li><strong>Air conditioning.</strong> Running AC at maximum can add 5 to 10% in hot weather.</li>
+  </ul>
+
+  <h2>How to calculate your own fuel consumption per km</h2>
+  <ol>
+    <li>Fill the tank completely and reset the trip meter (or note the odometer).</li>
+    <li>Drive as you normally would for at least a few tanks' worth of km.</li>
+    <li>Refill to the same level and record the litres added and kilometres driven.</li>
+    <li>Use the formula: <code>litres ÷ kilometres × 100 = L/100km</code>.</li>
+  </ol>
+  <p>
+    For example, if you used 42 litres over 600 kilometres: 42 ÷ 600 × 100 = <strong>7.0 L/100km</strong>, or
+    <strong>0.07 litres per km</strong>. The <a href="/fuel-consumption-calculator/">fuel consumption calculator</a> does this for
+    you and converts to km/L and MPG at the same time.
+  </p>
+
+  <h2>Fuel cost per km</h2>
+  <p>
+    Once you know your L/100km, you can work out what each kilometre costs:
+  </p>
+  <p>
+    <code>(L/100km ÷ 100) × fuel price per litre = cost per km</code>
+  </p>
+  <p>
+    At 7 L/100km and $1.60 per litre, each kilometre costs about <strong>$0.11</strong>. Over 15,000 km a year that is roughly
+    <strong>$1,680</strong> in fuel. The <a href="/fuel-cost-calculator/">fuel cost calculator</a> and
+    <a href="/cost-per-mile/">cost per mile calculator</a> handle the sums for your own price and distance.
+  </p>
+
+  <h2>L/100km vs km per litre vs MPG</h2>
+  <p>
+    L/100km and km per litre run in opposite directions: lower L/100km is better, higher km per litre is better. MPG works the
+    same way as km per litre — higher is better. The conversions:
+  </p>
+  <ul>
+    <li><strong>km per litre = 100 ÷ L/100km</strong> — so 7 L/100km equals about 14.3 km per litre.</li>
+    <li><strong>US MPG = 235 ÷ L/100km</strong> — so 7 L/100km equals about 33.6 US MPG.</li>
+    <li><strong>UK MPG = 282 ÷ L/100km</strong> — so 7 L/100km equals about 40.3 UK MPG.</li>
+  </ul>
+  <p>
+    Use the <a href="/fuel-unit-converter/">fuel unit converter</a> to switch between L/100km, km/L and MPG without the
+    spreadsheet.
+  </p>
+
+  <h2>What to do with the number</h2>
+  <p>
+    Your per-km figure is most useful when you compare it against your own history, not against a car in an advertisement. A
+    sudden 15% rise on the same routes usually points to tyre pressure, a heavy load or a mechanical issue worth checking. The
+    <a href="/guides/measure-real-fuel-economy/">tank-to-tank method</a> walks through the measurement, and the
+    <a href="/guides/reduce-fuel-consumption/">fuel-saving guide</a> ranks what to change first.
+  </p>
+</GuidePage>

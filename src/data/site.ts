@@ -30,6 +30,18 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    slug: "average-fuel-consumption-per-km",
+    title: "Average Fuel Consumption per km for Cars: L/100km Benchmarks 2026",
+    h1: "Average fuel consumption per km for cars",
+    description:
+      "Average fuel consumption per km for cars: honest L/100km benchmarks by vehicle type, how to calculate your figure, and convert L/100km to km/L and MPG.",
+    excerpt: "Real per-kilometre fuel benchmarks for cars, plus how to calculate your own average fuel consumption per km.",
+    updated: "2026-12-11",
+    minutes: 7,
+    topic: "Basics",
+    calculators: ["l-100km-calculator", "fuel-consumption-calculator", "mpg-calculator", "fuel-cost-calculator", "cost-per-mile", "trip-fuel-calculator"],
+  },
+  {
     slug: "what-is-good-fuel-consumption",
     title: "What Is Good Fuel Consumption? Real Benchmarks by Car Type",
     h1: "What is good fuel consumption?",
