@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fuelconsumptioncalculator.com/sitemap-index.xml

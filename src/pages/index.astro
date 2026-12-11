@@ -1,0 +1,363 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Calculator from "../components/Calculator.astro";
+import FAQ from "../components/FAQ.astro";
+import { calculators, bySlug } from "../data/calculators";
+import { calculatorIcons } from "../data/calculator-icons";
+import { guides, site } from "../data/site";
+import { appSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+const heroCalc = bySlug("fuel-consumption-calculator");
+
+const faqs = [
+  {
+    q: "How do I calculate fuel consumption?",
+    a: "Divide the fuel used by the distance driven, then multiply by 100 for L/100km. For US MPG, divide miles by gallons. For example, 400 km on 28 litres is 7.0 L/100km, which is about 33.6 US MPG.",
+  },
+  {
+    q: "Is it L/100km or MPG that matters?",
+    a: "They measure the same thing in opposite directions. Lower L/100km is better; higher MPG is better. Use whichever your country sells fuel in, but compare cars in one unit only, because MPG and L/100km are not linear.",
+  },
+  {
+    q: "Why is my real MPG lower than the official figure?",
+    a: "Official tests use a controlled cycle with moderate speeds and no wind, traffic or air conditioning. Real driving adds stops, hills, cold starts, passengers and higher motorway speeds, which typically costs 10 to 25%.",
+  },
+  {
+    q: "Are these calculators free?",
+    a: "Yes. All 24 calculators are free, need no account, and run entirely in your browser. There are no ads or tracking scripts on the site.",
+  },
+  {
+    q: "Which units does FuelConsumptionCalculator support?",
+    a: "Litres per 100 km, kilometres per litre, US MPG, UK MPG, miles, kilometres, US gallons, UK gallons and litres. Pick the unit next to any input and the results convert automatically.",
+  },
+];
+
+const groups = [
+  { title: "Find your real consumption", slugs: ["fuel-consumption-calculator", "mpg-calculator", "l-100km-calculator", "km-l-calculator", "fuel-unit-converter"] },
+  { title: "Price the journey", slugs: ["fuel-cost-calculator", "trip-fuel-calculator", "monthly-fuel-cost", "cost-per-mile", "gas-mileage-calculator"] },
+  { title: "Compare and choose", slugs: ["ev-vs-petrol", "ev-charging-cost", "hybrid-vs-petrol", "motorcycle-fuel-calculator", "motorhome-fuel-calculator", "boat-fuel-calculator"] },
+  { title: "Work, equipment and impact", slugs: ["towing-fuel-calculator", "truck-fuel-calculator", "fleet-fuel-calculator", "generator-fuel-calculator", "tractor-fuel-calculator", "idle-fuel-calculator", "co2-emissions-calculator", "speed-vs-fuel-economy"] },
+];
+
+const benchmarks = [
+  { type: "Small hatchback", l100: "5.0 – 6.5", us: "36 – 47", uk: "43 – 56" },
+  { type: "Mid-size sedan", l100: "6.5 – 8.0", us: "29 – 36", uk: "35 – 43" },
+  { type: "Compact SUV", l100: "7.5 – 9.0", us: "26 – 31", uk: "31 – 38" },
+  { type: "Large SUV or pickup", l100: "10.0 – 13.0", us: "18 – 24", uk: "22 – 28" },
+  { type: "Hybrid (non-plug-in)", l100: "4.0 – 5.5", us: "43 – 59", uk: "51 – 71" },
+  { type: "Diesel mid-size", l100: "5.0 – 6.5", us: "36 – 47", uk: "43 – 56" },
+];
+
+const schema = [
+  organizationSchema,
+  websiteSchema,
+  appSchema(heroCalc),
+  breadcrumbSchema([{ name: "Home", path: "/" }]),
+  faqSchema(faqs),
+  {
+    "@type": "ItemList",
+    name: "FuelConsumptionCalculator calculators",
+    numberOfItems: calculators.length,
+    itemListElement: calculators.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      url: new URL(`/${c.slug}/`, site.url).toString(),
+    })),
+  },
+];
+---
+
+<BaseLayout title="FuelConsumptionCalculator" description={site.description} path="/" schema={schema}>
+  <section class="hero">
+    <div class="wrap hero-top">
+      <div class="hero-copy">
+        <p class="eyebrow">Free fuel calculators · No sign-up</p>
+        <h1>Know what every <em>mile</em> really costs.</h1>
+        <p class="hero-sub">
+          Your dashboard rounds up. The trip computer guesses. FuelConsumptionCalculator gives you the honest number, in the units you
+          actually buy fuel in, with the maths written out.
+        </p>
+        <ul class="hero-points">
+          <li>24 calculators, one consistent engine</li>
+          <li>US, UK and metric units together</li>
+          <li>No ads, no cookies, no accounts</li>
+        </ul>
+      </div>
+      <div class="hero-side" aria-hidden="true">
+        <div class="dial">
+          <span class="dial-label">TYPICAL PETROL CAR</span>
+          <span class="dial-num">7.0</span>
+          <span class="dial-unit">L/100 km</span>
+          <span class="dial-bar"><i></i></span>
+          <span class="dial-foot">33.6 US MPG · 40.4 UK MPG</span>
+        </div>
+        <p class="dial-note">Illustrative example. Your numbers go in the calculator below.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <Calculator calc={heroCalc} />
+      <p class="caption">
+        Distance and fuel from one fill-up is enough. The result appears on the right as you type.
+      </p>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="What makes FuelConsumptionCalculator different">
+    <div class="wrap strip-inner">
+      <p><strong>1 engine</strong> every calculator uses the same checked formulas</p>
+      <p><strong>0 trackers</strong> no analytics, ads or cookie banners</p>
+      <p><strong>3 unit systems</strong> US, UK and metric, side by side</p>
+      <p><strong>24 tools</strong> from commuting to towing and CO2</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Start with your question</p>
+        <h2>Every fuel question, one place</h2>
+      </div>
+      <a href="/calculators/" class="section-link">All calculators →</a>
+    </div>
+
+    <div class="group-grid">
+      {groups.map((group) => (
+        <div class="group">
+          <h3>{group.title}</h3>
+          <ul>
+            {group.slugs.map((slug) => {
+              const c = bySlug(slug);
+              return (
+                <li>
+                  <a href={`/${c.slug}/`}>
+                    <span class="g-icon" aria-hidden="true">{calculatorIcons[c.slug]}</span>
+                    <span class="g-name">{c.name}</span>
+                    <span class="g-blurb">{c.blurb}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <div class="band-copy">
+        <p class="eyebrow">Reality check</p>
+        <h2>What good fuel consumption looks like</h2>
+        <p>
+          Real-world ranges, not lab stickers. Use them as a rough gauge, then measure your own car with the
+          tank-to-tank method. A 10% difference between two similar cars is normal.
+        </p>
+        <p class="band-link"><a href="/guides/what-is-good-fuel-consumption/" class="link-arrow">Read the full benchmarks guide</a></p>
+      </div>
+      <div class="table-wrap band-table">
+        <table>
+          <caption class="sr-only">Typical real-world fuel consumption ranges by vehicle type</caption>
+          <thead>
+            <tr><th scope="col">Vehicle type</th><th scope="col">L/100km</th><th scope="col">US MPG</th><th scope="col">UK MPG</th></tr>
+          </thead>
+          <tbody>
+            {benchmarks.map((b) => (
+              <tr><th scope="row">{b.type}</th><td class="num">{b.l100}</td><td class="num">{b.us}</td><td class="num">{b.uk}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="table-note">Ranges for recent models in mixed driving. Diesels and hybrids sit lower; loaded vans and towing sit higher.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Three numbers, that is the whole trick</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-n">01</span>
+        <h3>Fill the tank</h3>
+        <p>Reset the trip meter at the pump. Drive normally until the next fill-up.</p>
+      </li>
+      <li>
+        <span class="step-n">02</span>
+        <h3>Note distance and fuel</h3>
+        <p>Write down the miles or kilometres, then the exact litres or gallons you put in.</p>
+      </li>
+      <li>
+        <span class="step-n">03</span>
+        <h3>Divide, do not guess</h3>
+        <p>Fuel divided by distance gives the real number. Our calculator handles every unit conversion for you.</p>
+      </li>
+    </ol>
+    <p class="steps-link"><a href="/guides/measure-real-fuel-economy/" class="link-arrow">The full tank-to-tank method</a></p>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Guides</p>
+        <h2>Read less, drive better</h2>
+      </div>
+      <a href="/guides/" class="section-link">All guides →</a>
+    </div>
+    <div class="guide-grid">
+      {guides.slice(0, 3).map((g) => (
+        <a class="guide-card" href={`/guides/${g.slug}/`}>
+          <span class="g-topic">{g.topic} · {g.minutes} min</span>
+          <h3>{g.h1}</h3>
+          <p>{g.excerpt}</p>
+          <span class="g-read">Read the guide →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section narrow">
+    <FAQ faqs={faqs} />
+  </section>
+
+  <section class="wrap">
+    <div class="closing">
+      <div>
+        <h2>No ads. No pop-ups. No “accept all”.</h2>
+        <p>
+          FuelConsumptionCalculator is built and reviewed by a small editorial team. We publish our formulas, name our sources and keep
+          every page free of tracking scripts. If a number looks wrong, tell us and we will fix it.
+        </p>
+      </div>
+      <div class="closing-links">
+        <a href="/methodology/" class="btn btn-lime">Our methodology</a>
+        <a href="/about/" class="btn btn-ghost">About FuelConsumptionCalculator</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding: 2.5rem 0 0; position: relative; overflow: hidden; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 26rem;
+    background-image: radial-gradient(rgba(10, 110, 74, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr);
+    gap: 3rem;
+    align-items: end;
+    position: relative;
+    padding-bottom: 2.25rem;
+  }
+  .eyebrow { margin: 0 0 0.8rem; }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 0.98; margin: 0 0 1.1rem; letter-spacing: -0.025em; max-width: 15ch; }
+  h1 em { font-style: italic; color: var(--color-green); position: relative; }
+  .hero-sub { font-size: 1.13rem; color: var(--color-ink-soft); max-width: 46ch; margin: 0 0 1.2rem; }
+  .hero-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.84rem; color: var(--color-ink-soft); }
+  .hero-points li::before { content: "✓"; color: var(--color-green); font-weight: 700; margin-right: 0.35rem; }
+  .hero-side { padding-bottom: 0.3rem; }
+  .dial {
+    border: 1px solid var(--color-ink);
+    background: #fffdf7;
+    border-radius: 0.5rem;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 5px 0 rgba(8, 61, 43, 0.13);
+  }
+  .dial-label { font-size: 0.62rem; letter-spacing: 0.13em; font-weight: 700; color: var(--color-ink-soft); }
+  .dial-num { font-family: var(--font-display); font-size: 4.4rem; line-height: 1; margin: 0.35rem 0 0; color: var(--color-green-deep); }
+  .dial-unit { font-size: 0.85rem; font-weight: 600; color: var(--color-green); margin-top: 0.15rem; }
+  .dial-bar { height: 7px; background: var(--color-paper-2); border-radius: 4px; margin: 0.9rem 0 0.55rem; overflow: hidden; }
+  .dial-bar i { display: block; width: 46%; height: 100%; background: var(--color-green); border-radius: 4px; }
+  .dial-foot { font-size: 0.75rem; color: var(--color-ink-soft); }
+  .dial-note { font-size: 0.7rem; color: #6b7a72; margin: 0.6rem 0 0; }
+  .caption { text-align: center; font-size: 0.78rem; color: #6b7a72; margin: 1rem 0 0; }
+  .strip { background: var(--color-green-ink); color: #dbe6dd; margin-top: 2.75rem; }
+  .strip-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 0.9rem 1.25rem; font-size: 0.78rem; }
+  .strip-inner p { margin: 0; }
+  .strip-inner strong { color: var(--color-lime); }
+  .section { padding-top: 3.75rem; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 0.2rem 0 0; }
+  .section-link { font-size: 0.88rem; font-weight: 650; text-decoration: none; }
+  .section-link:hover { text-decoration: underline; }
+  .group-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2.5rem; }
+  .group h3 { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.6rem; color: var(--color-green); }
+  .group ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .group li { border-bottom: 1px solid var(--color-line); }
+  .group a { display: grid; grid-template-columns: 2rem 13rem 1fr; gap: 0.6rem; padding: 0.7rem 0.2rem; text-decoration: none; align-items: baseline; }
+  .group a:hover .g-name { color: var(--color-green); text-decoration: underline; }
+  .g-icon { font-size: 1.3rem; line-height: 1; }
+  .g-name { font-weight: 650; font-size: 0.94rem; }
+  .g-blurb { font-size: 0.82rem; color: var(--color-ink-soft); line-height: 1.45; }
+  .band { background: var(--color-paper-2); margin-top: 4rem; padding: 3.5rem 0; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+  .band-inner { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3rem; align-items: start; }
+  .band-copy h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin: 0.2rem 0 0.8rem; }
+  .band-copy p { color: var(--color-ink-soft); font-size: 0.97rem; }
+  .band-link { margin-top: 1.2rem; font-weight: 650; font-size: 0.9rem; }
+  .band-table table { background: #fffdf7; border: 1px solid var(--color-line); font-size: 0.88rem; }
+  .band-table th, .band-table td { padding: 0.55rem 0.7rem; }
+  .band-table tbody th { font-weight: 600; }
+  .table-note { font-size: 0.75rem; color: #6b7a72; margin: 0.6rem 0 0; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .steps li { border-top: 2px solid var(--color-ink); padding-top: 1rem; }
+  .step-n { font-family: var(--font-display); font-size: 0.9rem; color: var(--color-green); font-weight: 700; }
+  .steps h3 { font-family: var(--font-sans); font-size: 1.05rem; margin: 0.4rem 0 0.35rem; }
+  .steps p { margin: 0; font-size: 0.9rem; color: var(--color-ink-soft); }
+  .steps-link { margin-top: 1.3rem; font-size: 0.9rem; font-weight: 650; }
+  .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .guide-card {
+    display: flex; flex-direction: column; gap: 0.5rem;
+    background: #fffdf7; border: 1px solid var(--color-line); border-radius: 0.45rem;
+    padding: 1.3rem; text-decoration: none; color: var(--color-ink);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .guide-card:hover { border-color: var(--color-green); text-decoration: none; transform: translateY(-2px); }
+  .g-topic { font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; color: var(--color-green); }
+  .guide-card h3 { font-size: 1.2rem; margin: 0.2rem 0 0; }
+  .guide-card p { font-size: 0.88rem; color: var(--color-ink-soft); margin: 0; flex: 1; }
+  .g-read { font-size: 0.8rem; font-weight: 650; color: var(--color-green); }
+  .narrow { max-width: 60rem; }
+  .closing {
+    margin-top: 4rem;
+    background: var(--color-green-deep);
+    color: #e6eee7;
+    border-radius: 0.6rem;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1.5fr 0.85fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .closing h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 0.6rem; }
+  .closing p { margin: 0; color: #c3d3c8; font-size: 0.92rem; max-width: 52ch; }
+  .closing-links { display: flex; flex-direction: column; gap: 0.6rem; }
+  @media (max-width: 900px) {
+    .hero-top { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hero-side { display: none; }
+    .strip-inner { grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; }
+    .band-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    .group-grid { grid-template-columns: 1fr; }
+    .guide-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 1rem; }
+    .closing { grid-template-columns: 1fr; padding: 1.8rem; }
+    .closing-links { flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 640px) {
+    .group a { grid-template-columns: 1fr; gap: 0.15rem; }
+    .strip-inner { grid-template-columns: 1fr; }
+  }
+</style>

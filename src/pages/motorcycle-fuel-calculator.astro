@@ -1,0 +1,77 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("motorcycle-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How do I calculate motorcycle MPG?",
+    a: "Divide the miles ridden by the gallons used. If you covered 142 miles and filled 3.1 gallons, the bike returned 45.8 MPG. Fill to the same level each time for a fair comparison.",
+  },
+  {
+    q: "What MPG does a motorcycle get?",
+    a: "Small commuter bikes often return 70 to 100 MPG, mid-size twins 45 to 65, and large touring or adventure bikes 35 to 50 at highway speed. A 125cc bike can be remarkably cheap to run; a 1,200cc tourer is closer to a small car.",
+  },
+  {
+    q: "Why is my bike's MPG worse than the brochure?",
+    a: "Motorcycle tests are often gentle, while real riding involves cold starts, short trips, city traffic and high speed. A tall windscreen, luggage, a passenger and aggressive acceleration all cost fuel. Chain condition and tyre pressure matter too.",
+  },
+  {
+    q: "How far can I go on a tank?",
+    a: "Multiply tank capacity by your real MPG. A 4-gallon tank at 45 MPG gives a 180-mile range, but plan to refuel at 130 to 140 miles to keep a reserve. Small tanks and sparse stations are a bad combination.",
+  },
+  {
+    q: "Is a motorcycle cheaper than a car per mile?",
+    a: "Usually on fuel, often not on total cost. Bikes need tyres and servicing more frequently per mile, and insurance and gear add up. Fuel alone can be half the cost of a small car; the full cost is closer than the MPG figure suggests.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: vehicle fuel economy", url: "https://www.fueleconomy.gov/" },
+  { label: "US EPA: motorcycle emissions and testing", url: "https://www.epa.gov/vehicles-and-engines" },
+];
+---
+
+<CalcPage calc={calc} lead="Bikes are not cars with two wheels missing. Get real motorcycle MPG, tank range and the yearly fuel bill from one fill-up." faqs={faqs} sources={sources}>
+  <h2>Motorcycle fuel economy, measured properly</h2>
+  <p>
+    <strong>MPG = miles ÷ gallons.</strong> The method is the same as a car: fill to the same level, reset the trip, ride
+    normally, refill, then divide. The difference is the reserve. Many bikes have a small main tank and a reserve, so note
+    where the fuel level actually sits each time.
+  </p>
+  <p>
+    Example: 168 miles on 3.4 gallons is <strong>49.4 MPG</strong>, or 4.76 L/100km. At $3.50 a gallon, 100 miles costs
+    $7.09 and a 4,000-mile year costs $283.
+  </p>
+
+  <h2>Typical motorcycle economy</h2>
+  <table>
+    <thead><tr><th scope="col">Bike type</th><th scope="col">Typical MPG</th><th scope="col">L/100km</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">125cc commuter</th><td class="num">80 – 110</td><td class="num">2.1 – 2.9</td></tr>
+      <tr><th scope="row">300 – 400cc single</th><td class="num">65 – 85</td><td class="num">2.8 – 3.6</td></tr>
+      <tr><th scope="row">650 – 900cc twin</th><td class="num">45 – 60</td><td class="num">3.9 – 5.2</td></tr>
+      <tr><th scope="row">1,000cc+ sport or tourer</th><td class="num">35 – 48</td><td class="num">4.9 – 6.7</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Real-world ranges. Highway speed, luggage, a pillion and cold weather all push you toward the lower end.</p>
+
+  <h2>Why small bikes win so easily</h2>
+  <p>
+    A 125cc bike weighs around 130 kg and needs only a few horsepower to cruise at 50 mph. A car weighs 1,400 kg and carries
+    its own shelter. The bike's advantage is mass and frontal area, not engine technology. Above 70 mph, the advantage shrinks
+    because a rider is not very aerodynamic, and a tall screen or luggage makes it worse.
+  </p>
+
+  <h2>Running costs beyond fuel</h2>
+  <p>
+    Motorcycle tyres often last 6,000 to 10,000 miles and cost more per tyre than a car tyre, so the per-mile tyre cost can be
+    higher than a car's. Chains, sprockets, brake pads and valve checks add to the bill. Insurance for a new rider can be
+    significant. Fuel is the cheap part; the rest deserves a spreadsheet.
+  </p>
+  <p>
+    To compare with a car, put both through the <a href="/cost-per-mile/">cost per mile calculator</a>. For a quick MPG
+    check, the <a href="/mpg-calculator/">MPG calculator</a> works for any vehicle.
+  </p>
+</CalcPage>

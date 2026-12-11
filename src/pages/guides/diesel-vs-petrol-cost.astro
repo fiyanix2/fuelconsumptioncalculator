@@ -1,0 +1,100 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("diesel-vs-petrol-cost");
+
+const faqs = [
+  {
+    q: "Is diesel cheaper than petrol to run?",
+    a: "Diesel usually uses 10 to 25% less fuel than an equivalent petrol engine, but diesel often costs more per litre or gallon. Whether it is cheaper overall depends on the price gap, your annual mileage and the car's purchase price.",
+  },
+  {
+    q: "How many miles to break even on a diesel?",
+    a: "Divide the diesel price premium by the annual fuel saving to get years, then multiply by annual mileage. A $2,000 premium and $250 annual saving takes eight years, or about 96,000 miles at 12,000 a year. Smaller premiums break even much faster.",
+  },
+  {
+    q: "Are diesels good for short trips?",
+    a: "Generally no. Diesel particulate filters need long, hot runs to regenerate. A diet of short town trips can clog the filter and lead to expensive repairs. If most of your driving is short, a petrol or hybrid is usually the better choice.",
+  },
+  {
+    q: "Does diesel need more maintenance?",
+    a: "It has different maintenance: no spark plugs, but a DPF, EGR system and sometimes AdBlue. Modern diesels are reliable when maintained, but repairs to emissions equipment can be costly. Budget for it rather than assuming diesel is automatically cheaper to keep.",
+  },
+  {
+    q: "Is diesel better for the environment?",
+    a: "Diesel produces less CO2 per kilometre than petrol in most comparisons because it is more efficient, but it produces more nitrogen oxides and particulates. Modern Euro 6 and US Tier 3 cars control these with aftertreatment. The honest answer depends on the specific car and how it is driven.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: diesel vehicles", url: "https://afdc.energy.gov/vehicles/diesel.html" },
+  { label: "US EIA: diesel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+  { label: "UK government: fuel and emissions data", url: "https://www.gov.uk/government/collections/vehicle-fuel-and-emissions-data" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    Diesel wins on efficiency and loses on pump price. Which one wins on money depends on three numbers: the price gap, the
+    efficiency gap and how far you drive. The old assumption that diesel is always cheaper no longer holds in every market.
+  </p>
+
+  <h2>The break-even formula</h2>
+  <p>
+    <strong>Annual saving = annual miles × (petrol cost per mile − diesel cost per mile).</strong>
+    <strong>Payback years = diesel price premium ÷ annual saving.</strong>
+  </p>
+  <p>
+    Example: 12,000 miles, petrol at 32 MPG and $3.50 a gallon, diesel at 45 MPG and $4.00 a gallon. Petrol costs $1,313 a
+    year; diesel costs $1,067. The saving is <strong>$246</strong>. A $2,000 premium takes <strong>8.1 years</strong> to repay,
+    or about 97,000 miles.
+  </p>
+
+  <h2>What changes the answer</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Factor</th><th scope="col">Favours diesel when…</th><th scope="col">Favours petrol when…</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Annual mileage</th><td>High (15,000+ miles)</td><td>Low (under 8,000)</td></tr>
+        <tr><th scope="row">Price gap</th><td>Diesel is close to petrol</td><td>Diesel carries a big premium</td></tr>
+        <tr><th scope="row">Journey type</th><td>Long motorway runs</td><td>Short town trips</td></tr>
+        <tr><th scope="row">Purchase premium</th><td>Small or zero</td><td>Large</td></tr>
+        <tr><th scope="row">Resale</th><td>Strong diesel demand</td><td>Weak diesel demand</td></tr>
+        <tr><th scope="row">Emissions rules</th><td>Euro 6 / Tier 3, maintained</td><td>Older diesel, urban restrictions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Efficiency is not the whole cost</h2>
+  <p>
+    A modern diesel can return 20 to 30% better economy than an equivalent petrol, especially on a long run. That is a real
+    advantage. But the diesel may cost more to buy, more to service, and more to repair when the emissions system fails. It may
+    also face city charges or restrictions in some countries. Add those to the calculation before declaring a winner.
+  </p>
+  <p>
+    Resale matters too. In markets where diesel demand is falling, the diesel car may lose value faster. In markets where
+    diesel is still preferred for towing and long-distance work, it may hold value better. There is no universal answer.
+  </p>
+
+  <h2>The short-trip problem</h2>
+  <p>
+    Diesel particulate filters trap soot and burn it off during a hot motorway run. If the car only does short, cold trips, the
+    filter cannot regenerate and eventually clogs. The repair can cost more than years of fuel savings. If your typical journey
+    is under 10 miles and the engine never warms fully, a petrol or hybrid is usually the safer choice.
+  </p>
+
+  <h2>How to decide with your own numbers</h2>
+  <ol>
+    <li>Find the real price of both fuels near you, not the national average.</li>
+    <li>Use real economy figures for the two cars you are considering, not the brochure.</li>
+    <li>Estimate your annual mileage honestly, including weekends and holidays.</li>
+    <li>Add the purchase premium, servicing difference and expected resale.</li>
+    <li>If the payback is longer than you plan to keep the car, the diesel is not cheaper for you.</li>
+  </ol>
+  <p>
+    The <a href="/fuel-cost-calculator/">fuel cost calculator</a> prices a single journey in either fuel. For the annual
+    comparison, use the <a href="/gas-mileage-calculator/">mileage comparison</a>, and for the full bill, the
+    <a href="/cost-per-mile/">cost per mile calculator</a>.
+  </p>
+</GuidePage>

@@ -1,0 +1,86 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("boat-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How do I calculate boat fuel consumption?",
+    a: "Multiply the hours underway by the fuel burn in gallons per hour. At 12 gallons an hour for 3 hours, you use 36 gallons. Divide the trip distance by speed to get the hours, then multiply by the burn rate.",
+  },
+  {
+    q: "What is a typical boat fuel burn?",
+    a: "A small outboard runabout might burn 4 to 8 gallons an hour at cruise; a 30-foot cruiser with twin engines 20 to 30; a large sportfisherman 40 or more. Displacement trawlers are far lower, often 2 to 5 gallons an hour.",
+  },
+  {
+    q: "How much reserve fuel should I carry?",
+    a: "The common rule is one third for the trip out, one third for the return and one third in reserve. At minimum, keep 20% of capacity as reserve. Weather, currents and a heavy load can raise burn rate without warning.",
+  },
+  {
+    q: "Does a boat use more fuel at higher speed?",
+    a: "Yes, sharply. Once a planing hull is on the plane, drag rises quickly with speed. A boat may burn twice as much at wide-open throttle as at an efficient cruise. Find the speed where the hull is comfortably on plane but the engine is not working hard.",
+  },
+  {
+    q: "Is marine fuel more expensive?",
+    a: "Often. Marina fuel carries a convenience premium and may include taxes that road fuel does not. It is usually 10 to 30% more than a roadside station, and much more in remote locations. Fill portable tanks on land where it is safe and legal to do so.",
+  },
+];
+
+const sources = [
+  { label: "US Coast Guard: fuel and boating safety", url: "https://www.uscgboating.org/" },
+  { label: "US DOE: marine fuel and alternative fuels", url: "https://afdc.energy.gov/fuels/" },
+];
+---
+
+<CalcPage calc={calc} lead="Boats measure fuel in gallons per hour, not miles per gallon. Enter distance, cruise speed and burn rate to get the trip cost, range and the reserve you should keep." faqs={faqs} sources={sources}>
+  <h2>The boat fuel formula</h2>
+  <p>
+    <strong>Hours = distance ÷ speed.</strong> <strong>Fuel = hours × burn rate.</strong> <strong>Cost = fuel × price.</strong>
+    Range is tank capacity ÷ burn rate × speed. That is the whole calculation; the skill is using a realistic burn rate.
+  </p>
+  <p>
+    Example: 40 nautical miles at 22 knots is 1.82 hours. At 12 gallons an hour, that is 21.8 gallons, or about $92 at $4.20
+    a gallon. A 100-gallon tank gives a theoretical range of 183 nautical miles, or 147 with a 20% reserve.
+  </p>
+
+  <h2>Find your real burn rate</h2>
+  <p>
+    Manufacturer figures are usually measured at a favourable speed with a light load. Your boat carries gear, people, fuel
+    and often a following sea. The reliable method is a fuel flow meter or a tank-to-tank measurement over a known run at a
+    known speed.
+  </p>
+  <table>
+    <thead><tr><th scope="col">Boat type</th><th scope="col">Typical cruise burn</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Small outboard runabout</th><td>4 – 8 gal/h</td><td>Depends heavily on throttle</td></tr>
+      <tr><th scope="row">24 – 30 ft cruiser, single engine</th><td>8 – 14 gal/h</td><td>Plan on plane, not wide open</td></tr>
+      <tr><th scope="row">30 – 36 ft twin-engine cruiser</th><td>18 – 28 gal/h</td><td>Twins cost more even at cruise</td></tr>
+      <tr><th scope="row">Displacement trawler</th><td>2 – 5 gal/h</td><td>Slow but very efficient</td></tr>
+      <tr><th scope="row">Large sportfisherman</th><td>35 – 60+ gal/h</td><td>Hull speed and load dominate</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Ranges for petrol engines at a sensible cruise. Diesel inboards often burn 20 to 30% less for the same work.</p>
+
+  <h2>The reserve is not optional</h2>
+  <p>
+    The classic rule is thirds: a third out, a third back, a third in reserve. In practice, keep at least 20% of tank capacity
+    untouched. A headwind, a fouled prop, a change of plans or a closed fuel dock can turn a comfortable margin into a problem.
+    Fuel gauges on boats are famously approximate; a flow meter and a log are better.
+  </p>
+  <p>
+    Weight matters more on the water than on the road. A full tank, full water tanks, crew and gear all increase drag. If you
+    are planning a long run, calculate with the boat loaded as it will actually be, not as it sits at the dock.
+  </p>
+
+  <h2>Petrol, diesel and ethanol</h2>
+  <p>
+    Diesel inboards are heavier but more efficient and safer to store. Petrol outboards are lighter and cheaper to buy, but burn
+    more. Ethanol blends can attract water in a marine tank; check your engine's approved fuel and use a fuel stabiliser if the
+    boat sits for long periods. Never use automotive fuel with a high ethanol content in an engine that is not rated for it.
+  </p>
+  <p>
+    For the fuel cost of a road journey, use the <a href="/fuel-cost-calculator/">fuel cost calculator</a>. To plan a road trip
+    with fill-ups, the <a href="/trip-fuel-calculator/">trip fuel calculator</a> is the right tool.
+  </p>
+</CalcPage>

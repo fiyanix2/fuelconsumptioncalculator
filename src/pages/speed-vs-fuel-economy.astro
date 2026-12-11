@@ -1,0 +1,84 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("speed-vs-fuel-economy");
+
+const faqs = [
+  {
+    q: "What is the most fuel-efficient speed?",
+    a: "For most cars, roughly 45 to 60 mph. Below that, engine friction and gearing dominate; above it, aerodynamic drag rises with the square of speed. A tall-geared modern car may peak a little higher, a boxy van lower.",
+  },
+  {
+    q: "Does driving slower really save money?",
+    a: "Yes, but the saving depends on the distance and the price. Dropping from 75 to 65 mph on a 300-mile trip typically saves 10 to 15% of fuel, maybe $8 to $15 at US prices. Whether that is worth 20 extra minutes is your call.",
+  },
+  {
+    q: "Is cruise control more efficient?",
+    a: "On flat motorways, usually. It holds a steady speed and avoids unconscious surges, though it may hold a gear too long on hills. In hilly terrain, a careful right foot can beat it by letting speed drift slightly.",
+  },
+  {
+    q: "Does a roof box change the best speed?",
+    a: "It lowers the efficient speed, because the extra drag grows with speed. A car with a roof box may lose 20% at 70 mph but only 8% at 50. Remove the box when it is not needed; that is a bigger win than any driving technique.",
+  },
+  {
+    q: "Why does the calculator show an estimate rather than an exact figure?",
+    a: "Every car has a different drag coefficient, gearing and engine map. The model uses a typical curve calibrated to the well-known pattern that economy falls quickly above 50 to 55 mph. Your own tank-to-tank figures at two speeds are more accurate.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: driving more efficiently", url: "https://www.fueleconomy.gov/feg/driveHabits.jsp" },
+  { label: "US EPA: fuel economy and speed", url: "https://www.epa.gov/fuel-economy" },
+  { label: "Argonne National Laboratory: transportation research", url: "https://www.anl.gov/energy-systems" },
+];
+---
+
+<CalcPage calc={calc} lead="Going faster saves minutes and spends fuel. Enter your car's steady MPG at 55 mph and a faster cruising speed to see the trade in money and time." faqs={faqs} sources={sources}>
+  <h2>The physics, in plain words</h2>
+  <p>
+    A car fights two main forces: rolling resistance, which is roughly constant, and aerodynamic drag, which rises with the
+    square of speed. Doubling speed quadruples drag power. That is why the economy curve is fairly flat at low speed and falls
+    steeply above 60 mph. The engine also has an efficiency sweet spot, usually at moderate load and low revs.
+  </p>
+  <p>
+    The practical result: most cars are most efficient somewhere between 45 and 60 mph in top gear. Below 40, stop-start and low
+    gearing hurt. Above 65, drag takes over.
+  </p>
+
+  <h2>What 10 mph costs</h2>
+  <table>
+    <thead><tr><th scope="col">Speed</th><th scope="col">Economy vs 55 mph</th><th scope="col">300-mile fuel cost*</th><th scope="col">Time</th></tr></thead>
+    <tbody>
+      <tr><td>55 mph</td><td>baseline</td><td class="num">$26.25</td><td>5 h 27 m</td></tr>
+      <tr><td>65 mph</td><td>−15%</td><td class="num">$30.75</td><td>4 h 37 m</td></tr>
+      <tr><td>75 mph</td><td>−26%</td><td class="num">$35.40</td><td>4 h 00 m</td></tr>
+      <tr><td>85 mph</td><td>−35%</td><td class="num">$40.40</td><td>3 h 32 m</td></tr>
+    </tbody>
+  </table>
+  <p class="note">*At 40 MPG at 55 mph and $3.50 a gallon. Illustrative model, not a test result for your car.</p>
+
+  <h2>The time value question</h2>
+  <p>
+    From 55 to 75 mph on a 300-mile trip, you save about 87 minutes and spend about $9 extra. That is roughly $6 per hour
+    saved. If your time is worth more than that, drive faster; if not, slow down. The calculation changes with fuel prices and
+    with the car: a thirsty SUV spends much more per hour saved than an efficient hatchback.
+  </p>
+  <p>
+    There is also a safety and stress dimension the maths cannot capture. A 10 mph reduction lowers stopping distance and crash
+    severity, and many drivers arrive less tired. That is a real benefit even when the fuel saving is modest.
+  </p>
+
+  <h2>Where the savings are bigger</h2>
+  <ul>
+    <li><strong>Long motorway trips.</strong> More miles at a steady speed means more time in the efficient zone.</li>
+    <li><strong>Tall vehicles.</strong> Vans, SUVs and motorhomes lose more at speed because drag dominates earlier.</li>
+    <li><strong>Roof boxes and bike racks.</strong> Remove them for daily driving; the penalty grows with speed.</li>
+    <li><strong>High fuel prices.</strong> The same speed change is worth more money per mile.</li>
+  </ul>
+  <p>
+    For the full cost of a journey, use the <a href="/fuel-cost-calculator/">fuel cost calculator</a>. To plan fuel and stops,
+    the <a href="/trip-fuel-calculator/">trip fuel calculator</a>. For the broader list of tactics, read
+    <a href="/guides/reduce-fuel-consumption/">22 ways to reduce fuel consumption</a>.
+  </p>
+</CalcPage>

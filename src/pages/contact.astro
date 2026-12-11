@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { breadcrumbSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact/" },
+];
+const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout title="Contact FuelConsumptionCalculator" description="Report a calculation error, request a calculator or ask a question. Email the FuelConsumptionCalculator editorial team directly." path="/contact/" schema={schema}>
+  <div class="wrap page">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">Contact</p>
+    <h1>Tell us what is wrong, or what is missing</h1>
+    <p class="lead">Corrections get priority. If a formula or source is off, include the page and the inputs you used.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h2>Email</h2>
+        <p class="email"><a href="mailto:hello@fuelconsumptioncalculator.com">hello@fuelconsumptioncalculator.com</a></p>
+        <p>We read every message. Replies usually take a few working days; corrections are handled first.</p>
+      </div>
+      <div class="contact-card">
+        <h2>What to include</h2>
+        <ul>
+          <li>The page or calculator name</li>
+          <li>The numbers you entered</li>
+          <li>What you expected and what you saw</li>
+          <li>A source if you have one</li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <h2>Calculator requests</h2>
+        <p>Tell us the vehicle, the unit and the question you need answered. We add tools when they fill a real gap, not to inflate a list.</p>
+      </div>
+      <div class="contact-card">
+        <h2>Privacy</h2>
+        <p>Do not send passwords, card numbers or other sensitive data. We only need the numbers relevant to the calculation.</p>
+      </div>
+    </div>
+
+    <div class="prose note">
+      <h2>No contact form?</h2>
+      <p>
+        Correct. A form would need a server, a spam filter and another privacy policy. A direct email address is simpler, faster
+        and easier to keep honest.
+      </p>
+    </div>
+
+    <div class="prose contact-more">
+      <h2>What gets fixed fastest</h2>
+      <p>
+        A report with the page URL, the exact inputs and the result you expected is usually resolved in one exchange. “The MPG
+        calculator is wrong” without numbers takes longer, because we have to guess which input produced the error. Screenshots
+        help, but the inputs are what we actually need.
+      </p>
+
+      <h2>Common requests</h2>
+      <ul>
+        <li><strong>A calculator in your units.</strong> Tell us the country and the unit you buy fuel in. Most tools already switch between US, UK and metric; if one does not, that is a bug.</li>
+        <li><strong>A vehicle we do not cover.</strong> Vans, taxis, ride-share drivers and small aircraft come up often. If the maths is genuinely different, we will build it.</li>
+        <li><strong>A source for a figure.</strong> Every guide links its sources. If one is missing or out of date, send the better reference.</li>
+        <li><strong>A correction to a range.</strong> Real-world ranges are ranges. If your measured data sits outside one, we want to see it.</li>
+      </ul>
+
+      <h2>What we cannot help with</h2>
+      <p>
+        We cannot diagnose a specific vehicle fault, quote a repair, or give legal or financial advice. For a car that is using
+        noticeably more fuel than before, see a qualified mechanic; the
+        <a href="/guides/measure-real-fuel-economy/">measurement guide</a> will help you describe the problem with real numbers.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-top: 1.5rem; max-width: 56rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 1rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0 0 1.5rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .contact-card { border: 1px solid var(--color-line); background: #fffdf7; border-radius: 0.5rem; padding: 1.2rem; }
+  .contact-card h2 { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.5rem; color: var(--color-green); }
+  .contact-card p { margin: 0 0 0.5rem; font-size: 0.92rem; color: var(--color-ink-soft); }
+  .contact-card p:last-child { margin: 0; }
+  .email { font-family: var(--font-display); font-size: 1.45rem !important; }
+  .email a { color: var(--color-ink); text-decoration: none; }
+  .email a:hover { color: var(--color-green); text-decoration: underline; }
+  .contact-card ul { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; color: var(--color-ink-soft); }
+  .contact-card li + li { margin-top: 0.3rem; }
+  .note { margin-top: 2.5rem; border-top: 1px solid var(--color-line); padding-top: 1.5rem; }
+  .note h2 { margin-top: 0; }
+  .contact-more { margin-top: 1.5rem; }
+  .contact-more h2:first-child { margin-top: 1.5rem; }
+  @media (max-width: 620px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>

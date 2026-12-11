@@ -1,0 +1,101 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("mpg-vs-l-100km");
+
+const faqs = [
+  {
+    q: "What is 40 MPG in L/100km?",
+    a: "40 US MPG is 5.88 L/100km. 40 UK MPG is 7.06 L/100km. The difference comes from the gallon: an imperial gallon is about 20% larger, so the same car needs fewer gallons per mile in UK units.",
+  },
+  {
+    q: "How do I convert L/100km to MPG quickly?",
+    a: "Divide 235 by the L/100km figure for US MPG, or 282 for UK MPG. For a mental estimate, 235 ÷ 7 is about 33.6 US MPG. The exact conversion uses 235.214 and 282.481.",
+  },
+  {
+    q: "Why do car reviewers use MPG if it is misleading?",
+    a: "Habit and familiarity. MPG has been used for decades in the US and UK, and readers understand “miles per gallon” intuitively. The problem is that MPG is not linear, so the same 5 MPG improvement means very different savings at different points on the scale.",
+  },
+  {
+    q: "Which unit does the rest of the world use?",
+    a: "Most of Europe, Canada, Australia and New Zealand use L/100km. Japan, India, Brazil and several other markets use km/L. The US and UK use MPG, with different gallons. Always check the unit before comparing.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: fuel economy units and conversions", url: "https://www.fueleconomy.gov/feg/calculators.shtml" },
+  { label: "US EPA: fuel economy", url: "https://www.epa.gov/fuel-economy" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    MPG and L/100km measure the same thing from opposite ends: distance per fuel, or fuel per distance. One number goes up when
+    the car improves; the other goes down. The confusion is not the direction, though. It is that MPG is not linear, and the
+    US and UK use different gallons.
+  </p>
+
+  <h2>The formulas</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Conversion</th><th scope="col">Formula</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td>US MPG → L/100km</td><td><code>235.214 ÷ MPG</code></td><td>30 MPG = 7.84 L/100km</td></tr>
+        <tr><td>UK MPG → L/100km</td><td><code>282.481 ÷ MPG</code></td><td>30 MPG = 9.42 L/100km</td></tr>
+        <tr><td>L/100km → US MPG</td><td><code>235.214 ÷ L/100km</code></td><td>7 L/100km = 33.6 MPG</td></tr>
+        <tr><td>L/100km → UK MPG</td><td><code>282.481 ÷ L/100km</code></td><td>7 L/100km = 40.4 MPG</td></tr>
+        <tr><td>km/L → L/100km</td><td><code>100 ÷ km/L</code></td><td>15 km/L = 6.67 L/100km</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The constants come from unit definitions: 1 US gallon = 3.785 L, 1 imperial gallon = 4.546 L, 1 mile = 1.609 km. The
+    <a href="/fuel-unit-converter/">converter</a> applies them without rounding until the final display.
+  </p>
+
+  <h2>Why MPG flatters small improvements at the top end</h2>
+  <p>
+    Imagine two upgrades. Car A goes from 15 to 20 MPG. Car B goes from 45 to 50 MPG. Both gain 5 MPG, so both sound equal.
+    Over 100 miles, Car A saves 1.67 gallons; Car B saves 0.22 gallons. Car A's improvement is worth more than seven times as
+    much fuel.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Change</th><th scope="col">Fuel per 100 miles before</th><th scope="col">After</th><th scope="col">Saved</th></tr></thead>
+      <tbody>
+        <tr><td>15 → 20 MPG</td><td>6.67 gal</td><td>5.00 gal</td><td class="num">1.67 gal</td></tr>
+        <tr><td>30 → 35 MPG</td><td>3.33 gal</td><td>2.86 gal</td><td class="num">0.48 gal</td></tr>
+        <tr><td>45 → 50 MPG</td><td>2.22 gal</td><td>2.00 gal</td><td class="num">0.22 gal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    L/100km does not have this problem. Fuel per distance is linear: halve the L/100km and you halve the fuel. That is why
+    fleet managers and engineers prefer it, even in countries that sell cars in MPG.
+  </p>
+
+  <h2>The US vs UK gallon trap</h2>
+  <p>
+    A car that returns 50 US MPG returns about 60 UK MPG, because an imperial gallon is larger. So a British review saying “50
+    MPG” describes a car using about 5.6 L/100km, while an American review saying “50 MPG” describes one using about 4.7
+    L/100km. Both are honest; the gallons are not the same.
+  </p>
+  <p>
+    When you read an imported review, look for the unit basis. If it just says “MPG” and the publication is British, assume
+    imperial. If it is American, assume US. If it is a forum post, ask.
+  </p>
+
+  <h2>What to use when you compare cars</h2>
+  <ol>
+    <li><strong>Convert both to the same unit.</strong> L/100km is the fairest for efficiency comparisons.</li>
+    <li><strong>Use annual cost for the decision.</strong> Fuel price and mileage matter as much as the efficiency figure.</li>
+    <li><strong>Do not compare 5 MPG gaps across the scale.</strong> A 5 MPG gap at 15 MPG is not the same as at 45.</li>
+    <li><strong>Use real figures.</strong> Brochure economy is a comparison tool; your tank-to-tank average is your cost.</li>
+  </ol>
+  <p>
+    The <a href="/mpg-calculator/">MPG calculator</a> and <a href="/l-100km-calculator/">L/100km calculator</a> both show the
+    other units in the result, so you can check any claim in seconds. For the cost impact, use the
+    <a href="/gas-mileage-calculator/">yearly comparison</a>.
+  </p>
+</GuidePage>

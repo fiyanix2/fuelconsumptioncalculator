@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { calculators } from "../data/calculators";
+
+const picks = calculators.filter((c) => ["fuel-consumption-calculator", "fuel-cost-calculator", "ev-vs-petrol", "cost-per-mile"].includes(c.slug));
+---
+
+<BaseLayout title="Page not found: 404" description="That page has gone missing. Try the fuel consumption calculator or browse all calculators." path="/404" noindex>
+  <div class="wrap nf">
+    <p class="eyebrow">404</p>
+    <h1>This page ran out of fuel</h1>
+    <p class="lead">The link is wrong, or the page moved. The calculators are all still here.</p>
+    <div class="nf-links">
+      {picks.map((c) => <a class="nf-card" href={`/${c.slug}/`}><strong>{c.name}</strong><span>{c.blurb}</span></a>)}
+    </div>
+    <p class="nf-more"><a href="/calculators/" class="link-arrow">Browse all calculators</a> or <a href="/">start from the homepage</a>.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .nf { padding: 4rem 1.25rem 5rem; max-width: 60rem; }
+  .eyebrow { margin: 0 0 0.6rem; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 0.8rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0 0 2rem; }
+  .nf-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .nf-card { display: flex; flex-direction: column; gap: 0.25rem; border: 1px solid var(--color-line); background: #fffdf7; padding: 1rem; border-radius: 0.45rem; text-decoration: none; color: var(--color-ink); }
+  .nf-card:hover { border-color: var(--color-green); text-decoration: none; }
+  .nf-card span { font-size: 0.85rem; color: var(--color-ink-soft); }
+  .nf-more { margin-top: 2rem; font-size: 0.92rem; }
+  @media (max-width: 560px) { .nf-links { grid-template-columns: 1fr; } }
+</style>

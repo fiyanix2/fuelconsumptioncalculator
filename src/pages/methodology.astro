@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { site } from "../data/site";
+import { breadcrumbSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Methodology", path: "/methodology/" },
+];
+const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout title="Methodology: Formulas, Sources and Limits" description="The exact formulas, unit constants, emission factors and assumptions behind every FuelConsumptionCalculator calculator, plus what the estimates cannot tell you." path="/methodology/" schema={schema}>
+  <div class="wrap page">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">Methodology</p>
+    <h1>Every formula, every assumption</h1>
+    <p class="lead">
+      A calculator is only as good as its inputs and its arithmetic. This page documents both, so you can check our work or
+      reproduce it in a spreadsheet.
+    </p>
+
+    <div class="prose">
+      <h2>Unit constants</h2>
+      <table>
+        <thead><tr><th scope="col">Unit</th><th scope="col">Value used</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 US gallon</th><td>3.785411784 litres</td></tr>
+          <tr><th scope="row">1 imperial (UK) gallon</th><td>4.54609 litres</td></tr>
+          <tr><th scope="row">1 mile</th><td>1.609344 kilometres</td></tr>
+          <tr><th scope="row">MPG (US) to L/100km</th><td>235.214583 ÷ MPG</td></tr>
+          <tr><th scope="row">MPG (UK) to L/100km</th><td>282.480936 ÷ MPG</td></tr>
+          <tr><th scope="row">km/L to L/100km</th><td>100 ÷ km/L</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Core formulas</h2>
+      <ul>
+        <li><strong>L/100km</strong> = litres ÷ kilometres × 100</li>
+        <li><strong>US MPG</strong> = miles ÷ US gallons</li>
+        <li><strong>UK MPG</strong> = miles ÷ imperial gallons</li>
+        <li><strong>km/L</strong> = kilometres ÷ litres</li>
+        <li><strong>Fuel cost</strong> = fuel used × price per unit</li>
+        <li><strong>Cost per mile</strong> = all annual costs ÷ annual miles</li>
+        <li><strong>CO2 (kg)</strong> = litres × emission factor</li>
+      </ul>
+
+      <h2>Emission factors</h2>
+      <p>
+        Tailpipe CO2 factors by fuel, in kilograms per litre: petrol 2.31, diesel 2.68, E85 1.63, LPG 1.51. These reflect the
+        carbon content of the fuel and the oxygen added during combustion. They are planning figures consistent with common
+        government conversion tables, not a substitute for a certified emissions test.
+      </p>
+
+      <h2>Calculator-specific assumptions</h2>
+      <table>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Assumption</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fuel cost</th><td>Price is per litre when economy is L/100km, per US gallon for US MPG, per UK gallon for UK MPG.</td></tr>
+          <tr><th scope="row">Trip fuel</th><td>Starts with a full tank; fill-ups = tankfuls needed minus one.</td></tr>
+          <tr><th scope="row">Idling</th><td>Fuel per hour ≈ 0.6 × engine displacement in litres. Accessories and cold starts increase it.</td></tr>
+          <tr><th scope="row">EV charging</th><td>Default 90% charging efficiency for AC home charging. Rapid charging and cold batteries vary.</td></tr>
+          <tr><th scope="row">Speed vs economy</th><td>A model curve: economy ratio = 1 ÷ (0.60 + 0.40 × (speed ÷ 55)²). Calibrated to the common pattern of rapid losses above 50–55 mph.</td></tr>
+          <tr><th scope="row">CO2 equivalencies</th><td>21 kg CO2 absorbed per mature tree per year, a widely used planning estimate.</td></tr>
+          <tr><th scope="row">Cost per mile</th><td>Depreciation is a user input, not estimated from the purchase price.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What the calculators cannot do</h2>
+      <ul>
+        <li>Predict your exact consumption. Traffic, weather, load and driving style change it by 10 to 30%.</li>
+        <li>Replace a certified emissions test or an official fuel economy rating.</li>
+        <li>Account for local taxes, tolls, incentives or insurance rules unless you enter them.</li>
+        <li>Know whether a price you type is current. Fuel prices move; rerun the numbers when they do.</li>
+        <li>Model battery degradation, charging tariffs with time-of-use bands, or per-minute charger fees in detail.</li>
+      </ul>
+
+      <h2>Rounding</h2>
+      <p>
+        We keep full precision through the calculation and round only for display. Small differences between our result and a
+        hand calculation are usually display rounding, not a different formula. If you find a discrepancy larger than rounding,
+        please send the inputs and we will check it.
+      </p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.fueleconomy.gov/" rel="noopener nofollow" target="_blank">US Department of Energy: FuelEconomy.gov</a></li>
+        <li><a href="https://www.epa.gov/fuel-economy" rel="noopener nofollow" target="_blank">US Environmental Protection Agency: fuel economy</a></li>
+        <li><a href="https://www.eia.gov/petroleum/gasdiesel/" rel="noopener nofollow" target="_blank">US Energy Information Administration: fuel prices</a></li>
+        <li><a href="https://www.eia.gov/electricity/monthly/" rel="noopener nofollow" target="_blank">US EIA: Electric Power Monthly</a></li>
+        <li><a href="https://afdc.energy.gov/" rel="noopener nofollow" target="_blank">US Department of Energy: Alternative Fuels Data Center</a></li>
+        <li><a href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025" rel="noopener nofollow" target="_blank">UK government: greenhouse gas conversion factors</a></li>
+      </ul>
+
+      <h2>Corrections</h2>
+      <p>
+        If a formula, constant or source is wrong, email <a href="mailto:hello@fuelconsumptioncalculator.com">hello@fuelconsumptioncalculator.com</a> with the
+        page and the inputs you used. We will investigate, correct the page, and update the “reviewed” date. Corrections are not
+        hidden in a changelog no one reads; the page itself changes.
+      </p>
+      <p class="meta">Methodology last reviewed {site.updated}.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-top: 1.5rem; max-width: 56rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 1rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0 0 1.5rem; }
+  .meta { font-size: 0.82rem; color: var(--color-ink-soft); }
+</style>

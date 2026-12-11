@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { calculators } from "../data/calculators";
+import { calculatorIcons } from "../data/calculator-icons";
+import { site } from "../data/site";
+import { breadcrumbSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+const cats = ["Core", "Cost & budget", "Vehicles", "Impact", "Work & equipment"] as const;
+const catBlurb: Record<string, string> = {
+  Core: "Measure what your car actually uses, and convert between every unit.",
+  "Cost & budget": "Turn consumption into money: per trip, per month, per mile.",
+  Vehicles: "Bikes, boats, motorhomes, hybrids and EVs have different maths. These tools use the right ones.",
+  Impact: "CO2, idling and speed: the numbers behind the environmental and efficiency questions.",
+  "Work & equipment": "Fleets, trucks, tractors and generators, where fuel is a business cost.",
+};
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Calculators", path: "/calculators/" },
+];
+const schema = [
+  organizationSchema,
+  websiteSchema,
+  breadcrumbSchema(crumbs),
+  {
+    "@type": "CollectionPage",
+    name: "Fuel calculators",
+    description: "Every FuelConsumptionCalculator calculator, grouped by what you need to work out.",
+    url: `${site.url}/calculators/`,
+    hasPart: calculators.map((c) => ({ "@type": "WebApplication", name: c.name, url: `${site.url}/${c.slug}/` })),
+  },
+];
+---
+
+<BaseLayout title="All Fuel Calculators: MPG, Cost, EV and CO2" description="Twenty-four free fuel calculators for consumption, trip cost, cost per mile, EV charging, towing, trucks, boats, generators and CO2. US, UK and metric units, no sign-up." path="/calculators/" schema={schema}>
+  <div class="wrap hub-head">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">The full set</p>
+    <h1>Twenty-four calculators. One set of formulas.</h1>
+    <p class="lead">
+      Every tool here uses the same checked unit definitions and shows its working. Start with consumption if you are new,
+      or jump straight to the money question you need to answer.
+    </p>
+  </div>
+
+  <div class="wrap search-section">
+    <label for="calc-search" class="sr-only">Search calculators</label>
+    <input type="search" id="calc-search" placeholder="Search calculators…" aria-label="Search calculators" class="search-input" />
+    <p id="calc-search-results" class="search-results"></p>
+  </div>
+
+  <div class="wrap">
+    {cats.map((cat) => (
+      <section class="cat" aria-labelledby={`cat-${cat.replaceAll(" ", "-")}`}>
+        <div class="cat-head">
+          <h2 id={`cat-${cat.replaceAll(" ", "-")}`}>{cat}</h2>
+          <p>{catBlurb[cat]}</p>
+        </div>
+        <div class="calc-cards">
+          {calculators.filter((c) => c.category === cat).map((c) => (
+            <a class="cc" href={`/${c.slug}/`} aria-label={`Open ${c.name}`}>
+              <span class="cc-arrow" aria-hidden="true">↗</span>
+              <span class="cc-icon" aria-hidden="true">{calculatorIcons[c.slug]}</span>
+              <span class="cc-name">{c.name}</span>
+              <span class="cc-blurb">{c.blurb}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <div class="wrap">
+    <div class="hub-note">
+      <h2>Not sure where to start?</h2>
+      <p>
+        If you have one fill-up receipt, use the <a href="/fuel-consumption-calculator/">fuel consumption calculator</a>. If you
+        are planning a journey, use the <a href="/fuel-cost-calculator/">fuel cost calculator</a>. If you are buying a car, start
+        with <a href="/guides/cost-to-run-a-car/">what it costs to run a car</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .hub-head { padding-top: 1.5rem; max-width: 54rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 1rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0; max-width: 60ch; }
+  .cat { margin-top: 3rem; }
+  .cat-head { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; align-items: baseline; border-bottom: 2px solid var(--color-ink); padding-bottom: 0.7rem; margin-bottom: 1rem; }
+  .cat-head h2 { font-size: 1.35rem; margin: 0; }
+  .cat-head p { margin: 0; font-size: 0.9rem; color: var(--color-ink-soft); }
+  .calc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .cc { position: relative; display: flex; flex-direction: column; gap: 0.5rem; background: #fffdf7; border: 1px solid var(--color-line); border-radius: 1rem; padding: 1.25rem; min-height: 240px; text-decoration: none; color: var(--color-ink); transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+  .cc:hover { border-color: var(--color-green); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(8,61,43,0.08); }
+  .cc-arrow { position: absolute; top: 1rem; right: 1rem; font-size: 1.15rem; color: var(--color-ink-soft); line-height: 1; }
+  .cc-icon { font-size: 2.2rem; line-height: 1; margin-bottom: 0.6rem; display: block; }
+  .cc-name { font-weight: 700; font-size: 1rem; margin: 0 0 0.3rem; }
+  .cc-blurb { font-size: 0.85rem; color: var(--color-ink-soft); line-height: 1.5; margin: 0; }
+  .hub-note { margin-top: 3rem; background: var(--color-paper-2); border-left: 3px solid var(--color-green); padding: 1.3rem 1.4rem; }
+  .hub-note h2 { font-size: 1.2rem; margin: 0 0 0.4rem; font-family: var(--font-sans); font-weight: 700; }
+  .hub-note p { margin: 0; font-size: 0.92rem; color: var(--color-ink-soft); }
+  @media (max-width: 900px) { .calc-cards { grid-template-columns: 1fr 1fr; } .cat-head { grid-template-columns: 1fr; gap: 0.2rem; } }
+  @media (max-width: 560px) { .calc-cards { grid-template-columns: 1fr; } }
+  .search-section { margin: 2rem auto 1.5rem; max-width: 42rem; }
+  .search-input { width: 100%; max-width: 42rem; padding: 0.8rem 1rem; border: 1px solid var(--color-line); border-radius: 0.5rem; font-size: 1rem; background: #fffdf7; color: var(--color-ink); box-sizing: border-box; }
+  .search-input:focus { outline: none; border-color: var(--color-green); box-shadow: 0 0 0 3px rgba(8,61,43,0.1); }
+  .search-results { margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-ink-soft); min-height: 1.2rem; }
+</style>
+
+<script>
+  (function () {
+    const input = document.getElementById('calc-search') as HTMLInputElement;
+    const results = document.getElementById('calc-search-results') as HTMLElement;
+    const cats = document.querySelectorAll('.cat');
+    const allCards = document.querySelectorAll('.cc');
+
+    function updateCount(visible: number) {
+      results.textContent = visible === allCards.length ? '' : visible + ' of ' + allCards.length + ' results';
+    }
+
+    input.addEventListener('input', function () {
+      const term = this.value.toLowerCase().trim();
+      let visible = 0;
+
+      cats.forEach(function (cat) {
+        const cards = cat.querySelectorAll('.cc');
+        let catVisible = 0;
+
+        cards.forEach(function (card) {
+          const el = card as HTMLElement;
+          const name = (card.querySelector('.cc-name')?.textContent || '').toLowerCase();
+          const blurb = (card.querySelector('.cc-blurb')?.textContent || '').toLowerCase();
+          const match = term === '' || name.includes(term) || blurb.includes(term);
+          el.style.display = match ? '' : 'none';
+          if (match) { visible++; catVisible++; }
+        });
+
+        const catEl = cat as HTMLElement;
+        catEl.style.display = catVisible > 0 || term === '' ? '' : 'none';
+      });
+
+      updateCount(visible);
+    });
+  })();
+</script>

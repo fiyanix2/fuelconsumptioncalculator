@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { site } from "../data/site";
+import { breadcrumbSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Privacy", path: "/privacy/" },
+];
+const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout title="Privacy Policy and Data Handling" description="FuelConsumptionCalculator sets no tracking cookies beyond what is needed for the calculator to function. Here is exactly what happens to your information." path="/privacy/" schema={schema}>
+  <div class="wrap page">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy policy</h1>
+    <p class="lead">The short version: the calculators run in your browser. We do not run analytics or advertising pixels.</p>
+
+    <div class="prose">
+      <p class="meta">Last updated: {site.updated}</p>
+
+      <h2>What we collect</h2>
+      <p>
+        Nothing that identifies you through the calculators. The numbers you type are processed in your browser and are not
+        sent to us. We do not require an account, an email address or a login.
+      </p>
+
+      <h2>Cookies and local storage</h2>
+      <p>
+        Local storage is used only to save your calculator inputs across sessions. If a future feature stores a preference on your device, it will be explained at the point of use, and it will not be shared. Advertising and analytics cookies may be added as the site evolves.
+      </p>
+
+      <h2>Server logs</h2>
+      <p>
+        The hosting provider may keep standard technical logs (IP address, requested page, browser type, time) for security and
+        reliability. These are not used to profile visitors and are retained only as long as the provider needs them.
+      </p>
+
+      <h2>Email</h2>
+      <p>
+        If you email us, we receive your address and whatever you write. We use it to reply and to fix the issue you raised. We
+        do not add you to a marketing list, because there is no marketing list.
+      </p>
+
+      <h2>Third parties</h2>
+      <p>
+        We do not embed advertising networks, social pixels or third-party analytics. Links to external sources open the other
+        site, which has its own privacy policy.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Depending on where you live, you may have rights to access, correct or delete personal data. Since we hold almost none,
+        the practical answer is usually “there is nothing to delete”. If you have emailed us and want the message removed, ask
+        and we will remove it unless we are required to keep it.
+      </p>
+
+      <h2>Children</h2>
+      <p>The site is a general-audience reference and is not directed at children under 13.</p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the date at the top changes too. Material changes will be described on this page, not buried in
+        a legal update nobody reads.
+      </p>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a href="mailto:hello@fuelconsumptioncalculator.com">hello@fuelconsumptioncalculator.com</a>.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-top: 1.5rem; max-width: 52rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 1rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0 0 1rem; }
+  .meta { font-size: 0.8rem; color: var(--color-ink-soft); }
+</style>

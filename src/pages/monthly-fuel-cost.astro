@@ -1,0 +1,81 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("monthly-fuel-cost");
+
+const faqs = [
+  {
+    q: "How do I work out my monthly fuel cost?",
+    a: "Multiply your daily driving distance by the number of driving days per week, then by 52 weeks, divide by your fuel economy, and multiply by the fuel price. Divide the annual figure by 12 for the monthly cost. The calculator does this in one step.",
+  },
+  {
+    q: "What is a normal monthly fuel bill?",
+    a: "For 1,000 miles a month at 30 MPG and $3.50 a gallon, fuel costs about $117. At 20 MPG the same mileage costs $175, and at 45 MPG it costs $78. The gap between a thirsty car and an efficient one is often $50 to $100 a month.",
+  },
+  {
+    q: "Should I include weekends and errands?",
+    a: "This calculator covers the regular commute. Add weekend, shopping and holiday miles separately, or enter an average daily distance that includes them. A realistic budget uses total annual miles divided by 365.",
+  },
+  {
+    q: "Does the calculator account for price changes?",
+    a: "No. It uses the price you enter, so rerun it when the pump price moves. A 50 cents per gallon change is roughly $15 a month for 1,000 miles at 30 MPG.",
+  },
+  {
+    q: "Is it cheaper to drive or take public transport?",
+    a: "Compare the marginal cost of driving, not the full cost per mile. Fuel and wear are the costs you add by taking the trip; insurance and depreciation exist either way. If parking is expensive, public transport often wins even when fuel looks cheap.",
+  },
+];
+
+const sources = [
+  { label: "US EIA: retail fuel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+  { label: "US DOE: fuel economy", url: "https://www.fueleconomy.gov/" },
+];
+---
+
+<CalcPage calc={calc} lead="Turn your commute into a weekly, monthly and yearly fuel budget. Enter the daily distance, your real economy and the local pump price." faqs={faqs} sources={sources}>
+  <h2>The monthly fuel formula</h2>
+  <p>
+    <strong>Monthly cost = daily distance × driving days × 52 ÷ 12 ÷ economy × price.</strong> In plain terms: work out the
+    miles or kilometres you cover in a year, divide by your MPG or L/100km, then multiply by the fuel price. Divide the annual
+    total by 12.
+  </p>
+  <p>
+    Example: 26 miles a day, 5 days a week, 32 MPG, $3.50 a gallon. Annual distance is 26 × 5 × 52 = 6,760 miles. Fuel used is
+    211 gallons, the annual cost is $739, and the monthly cost is <strong>$62</strong>.
+  </p>
+
+  <h2>What different commutes cost</h2>
+  <table>
+    <thead><tr><th scope="col">Daily round trip</th><th scope="col">20 MPG</th><th scope="col">30 MPG</th><th scope="col">45 MPG</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">10 miles</th><td class="num">$76</td><td class="num">$51</td><td class="num">$34</td></tr>
+      <tr><th scope="row">25 miles</th><td class="num">$190</td><td class="num">$127</td><td class="num">$84</td></tr>
+      <tr><th scope="row">50 miles</th><td class="num">$380</td><td class="num">$253</td><td class="num">$169</td></tr>
+      <tr><th scope="row">80 miles</th><td class="num">$608</td><td class="num">$405</td><td class="num">$270</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Monthly fuel cost for 5 driving days a week at $3.50 a gallon, before weekend and holiday miles.</p>
+
+  <h2>Why the commute is the expensive kind of driving</h2>
+  <p>
+    Short, cold journeys are the least efficient miles a car does. The engine runs rich until it warms up, the heater and
+    defroster draw power, and stop-start traffic turns fuel into heat rather than distance. A car rated at 35 MPG combined may
+    return 25 to 28 MPG on a 10-mile winter commute. That is normal, not a fault.
+  </p>
+  <p>
+    The fix is not a miracle additive. It is fewer cold starts: combine errands, walk the shortest trips, and use the
+    <a href="/guides/reduce-fuel-consumption/">fuel-saving checklist</a> for the rest.
+  </p>
+
+  <h2>Budget for the whole year, not the average month</h2>
+  <p>
+    Fuel prices and mileage both move. A budget based on a cheap spring month will feel generous by August. Use the calculator
+    with a slightly high price, then check it against your actual receipts once a quarter. If you drive 1,000 miles a month,
+    a 40 cents per gallon swing is about $13; not a crisis, but worth knowing.
+  </p>
+  <p>
+    For the full cost of the car, including insurance and depreciation, use the <a href="/cost-per-mile/">cost per mile
+    calculator</a>. For a single journey, the <a href="/fuel-cost-calculator/">fuel cost calculator</a> is quicker.
+  </p>
+</CalcPage>

@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQ from "../components/FAQ.astro";
+import RelatedCalculators from "../components/RelatedCalculators.astro";
+import { site } from "../data/site";
+import type { Guide } from "../data/site";
+import { articleSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+interface Props {
+  guide: Guide;
+  faqs?: { q: string; a: string }[];
+  sources?: { label: string; url: string }[];
+}
+
+const { guide, faqs = [], sources = [] } = Astro.props;
+const path = `/guides/${guide.slug}/`;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Guides", path: "/guides/" },
+  { name: guide.h1, path },
+];
+const schema = [
+  organizationSchema,
+  websiteSchema,
+  articleSchema({
+    title: guide.title,
+    description: guide.description,
+    path,
+    updated: guide.updated,
+    minutes: guide.minutes,
+    section: guide.topic,
+  }),
+  breadcrumbSchema(crumbs),
+  ...(faqs.length ? [faqSchema(faqs)] : []),
+];
+---
+
+<BaseLayout title={guide.title} description={guide.description} path={path} schema={schema} ogType="article">
+  <div class="wrap guide-head">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">{guide.topic} · {guide.minutes} min read</p>
+    <h1>{guide.h1}</h1>
+    <p class="lead">{guide.excerpt}</p>
+    <div class="byline">
+      <span>By the FuelConsumptionCalculator editorial team</span>
+      <span>Reviewed {site.updated}</span>
+      <a href="/methodology/">How we research</a>
+    </div>
+  </div>
+
+  <div class="wrap guide-grid">
+    <article class="prose">
+      <slot />
+      {faqs.length > 0 && <FAQ faqs={faqs} />}
+      <div class="guide-foot">
+        <p><strong>Estimates, not guarantees.</strong> Real fuel use depends on your car, load, weather and right foot. Figures in this guide are for planning and comparison. Read the <a href="/methodology/">methodology</a> for sources and limits.</p>
+      </div>
+    </article>
+
+    <aside class="side">
+      <div class="side-box">
+        <h2>Try it with your numbers</h2>
+        <ul>
+          {guide.calculators.map((slug) => (
+            <li><a href={`/${slug}/`}>{slug.replaceAll("-", " ")}</a></li>
+          ))}
+        </ul>
+      </div>
+      {sources.length > 0 && (
+        <div class="side-box">
+          <h2>Sources</h2>
+          <ul>
+            {sources.map((s) => <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.label}</a></li>)}
+          </ul>
+        </div>
+      )}
+      <div class="side-box">
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/guides/what-is-good-fuel-consumption/">Good fuel consumption</a></li>
+          <li><a href="/guides/measure-real-fuel-economy/">Measure real MPG</a></li>
+          <li><a href="/guides/reduce-fuel-consumption/">Reduce fuel use</a></li>
+          <li><a href="/guides/">All guides</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <RelatedCalculators slugs={guide.calculators} title="Calculators for this guide" />
+  </div>
+</BaseLayout>
+
+<style>
+  .guide-head { padding-top: 1.5rem; max-width: 54rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.1rem, 4.8vw, 3.2rem); margin: 0 0 0.9rem; }
+  .lead { font-size: 1.12rem; color: var(--color-ink-soft); margin: 0 0 1.2rem; }
+  .byline { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.8rem; color: var(--color-ink-soft); border-top: 1px solid var(--color-line); padding-top: 0.8rem; }
+  .byline a { color: var(--color-green); }
+  .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 3.5rem; margin-top: 2rem; align-items: start; }
+  .prose { max-width: 44rem; }
+  .side { position: sticky; top: 5.5rem; display: grid; gap: 1rem; }
+  .side-box { border-top: 2px solid var(--color-ink); padding-top: 0.8rem; }
+  .side-box h2 { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.6rem; }
+  .side-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.88rem; }
+  .side-box a { text-decoration: none; color: var(--color-ink-soft); text-transform: capitalize; }
+  .side-box a:hover { color: var(--color-green); text-decoration: underline; }
+  .guide-foot { margin-top: 2.5rem; border-top: 1px solid var(--color-line); padding-top: 1rem; }
+  .guide-foot p { font-size: 0.82rem; color: var(--color-ink-soft); margin: 0; }
+  @media (max-width: 900px) {
+    .guide-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .side { position: static; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .side { grid-template-columns: 1fr; } }
+</style>

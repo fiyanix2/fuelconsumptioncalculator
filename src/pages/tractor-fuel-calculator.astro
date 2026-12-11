@@ -1,0 +1,86 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("tractor-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How much diesel does a tractor use per hour?",
+    a: "A useful planning rule is about 0.06 US gallons per horsepower-hour at working load. A 120 hp tractor at 65% load uses roughly 4.7 gallons an hour, or about 17.7 litres. Heavy tillage can exceed this; light transport work can be below it.",
+  },
+  {
+    q: "How much fuel does a tractor use per acre?",
+    a: "It depends on the implement and the soil. Light mowing might use 0.5 to 1 gallon an acre; heavy tillage can use 2 to 4 gallons or more. Divide total fuel by acres worked for your own field, and keep a record by operation.",
+  },
+  {
+    q: "Why does horsepower matter for fuel use?",
+    a: "Fuel flow scales roughly with the power being produced. A bigger tractor doing the same work at lower load may use more fuel than a smaller tractor working harder, which is why matching the machine to the job matters.",
+  },
+  {
+    q: "Does ballasting affect tractor fuel use?",
+    a: "Yes. Correct ballast improves traction and reduces wheel slip, which saves fuel. Too much weight increases rolling resistance. The right balance depends on the implement and the soil; the operator manual gives the starting point.",
+  },
+  {
+    q: "Is there a difference between PTO and drawbar fuel use?",
+    a: "PTO work drives an implement directly and can be efficient for pumps, mowers and spreaders. Drawbar work loses energy to rolling resistance and slip. The same engine load can therefore produce different useful work per gallon.",
+  },
+];
+
+const sources = [
+  { label: "USDA: farm energy and diesel use", url: "https://www.ers.usda.gov/topics/farm-economy/farm-sector-income-finances/farm-sector-income-forecast/" },
+  { label: "US DOE: agricultural energy efficiency", url: "https://www.energy.gov/eere/agriculture" },
+  { label: "US EIA: diesel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+];
+---
+
+<CalcPage calc={calc} lead="Tractor fuel is measured in gallons per hour, then per acre. Enter horsepower, load, hours and area to get diesel use, cost per hour and cost per acre." faqs={faqs} sources={sources}>
+  <h2>The rule of thumb</h2>
+  <p>
+    Diesel tractors use roughly <strong>0.06 US gallons per horsepower-hour</strong> at working load. A 120 hp tractor at 65%
+    load is producing about 78 hp, so it burns about 4.7 gallons an hour. Over a 6-hour day that is 28 gallons, or roughly
+    $110 at $3.90 a gallon.
+  </p>
+  <p>
+    The rule is a planning estimate, not a guarantee. It comes from the specific fuel consumption of agricultural diesel
+    engines and holds reasonably well across a wide range of machines. Turbocharging, transmission type and implement load all
+    shift it a little.
+  </p>
+
+  <h2>Fuel per acre is the number that matters</h2>
+  <p>
+    Cost per hour depends on how fast you work. A bigger implement covers more acres in the same time, so the fuel per acre can
+    fall even if the hourly burn rises. That is why farmers budget per acre or per operation, not per hour.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Operation</th><th scope="col">Typical diesel per acre</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Light mowing</th><td>0.5 – 1.0 gal</td><td>Flat ground, light growth</td></tr>
+        <tr><th scope="row">Spraying</th><td>0.3 – 0.7 gal</td><td>Low draft, wide booms</td></tr>
+        <tr><th scope="row">Grain drilling</th><td>1.0 – 2.0 gal</td><td>Depends on soil and depth</td></tr>
+        <tr><th scope="row">Ploughing</th><td>2.0 – 4.0 gal</td><td>Heavy draft, high load</td></tr>
+        <tr><th scope="row">Deep tillage</th><td>3.0 – 5.0+ gal</td><td>Subsoiling is the thirstiest</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Ranges for medium-sized tractors on typical soil. Wet, heavy or hilly ground can use 20 to 40% more.</p>
+
+  <h2>Reduce tractor fuel without losing work rate</h2>
+  <ol>
+    <li><strong>Match the tractor to the implement.</strong> An oversized tractor at light load wastes fuel.</li>
+    <li><strong>Set the correct tyre pressure and ballast.</strong> Slip wastes more fuel than most operators realise.</li>
+    <li><strong>Gear up and throttle down.</strong> Many operations run at lower engine speed with a higher gear for the same work.</li>
+    <li><strong>Keep the engine serviced.</strong> Dirty air filters and injectors cost power and fuel.</li>
+    <li><strong>Avoid unnecessary idling.</strong> A large diesel idles at a litre or more an hour.</li>
+    <li><strong>Plan headlands and turns.</strong> Fewer passes and less overlap save fuel per acre.</li>
+  </ol>
+
+  <h2>Record by operation, not by month</h2>
+  <p>
+    A monthly fuel bill tells you what you spent, not where it went. Note fuel and acres for each operation for one season and
+    you will find the field, the implement or the habit that is costing the most. The
+    <a href="/fleet-fuel-calculator/">fleet calculator</a> is useful when several machines share a tank, and the
+    <a href="/idle-fuel-calculator/">idling calculator</a> prices the time a tractor sits running at the headland.
+  </p>
+</CalcPage>

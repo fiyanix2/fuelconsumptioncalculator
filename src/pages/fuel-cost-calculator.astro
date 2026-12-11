@@ -1,0 +1,92 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("fuel-cost-calculator");
+
+const faqs = [
+  {
+    q: "How do I calculate the fuel cost of a trip?",
+    a: "Multiply the distance by the fuel used per unit of distance, then multiply by the fuel price. In metric: litres = L/100km × km ÷ 100, then cost = litres × price per litre. In US units: gallons = miles ÷ MPG, then cost = gallons × price per gallon.",
+  },
+  {
+    q: "Should I add anything to the estimate?",
+    a: "Add 10 to 20% for detours, traffic, air conditioning, hills and a heavier load. A motorway journey can land close to the estimate; a city journey with cold starts often exceeds it.",
+  },
+  {
+    q: "Does the calculator include the return trip?",
+    a: "Only if you tick the round-trip box. By default it prices a one-way journey. Ticking the box doubles the distance and the fuel cost, but not the per-mile figure.",
+  },
+  {
+    q: "How do I split fuel between passengers?",
+    a: "Enter the number of people in the split field. The calculator divides the total fuel cost equally, which is the simplest fair method. It does not include tolls, parking or the driver's time.",
+  },
+  {
+    q: "Why is my actual cost higher than the estimate?",
+    a: "The three usual reasons are a heavier right foot, a colder day and a car that is less efficient than the figure you entered. Use a real tank-to-tank MPG or L/100km, not the brochure number, for a closer estimate.",
+  },
+];
+
+const sources = [
+  { label: "US EIA: weekly retail fuel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+  { label: "US DOE: fuel economy and trip tips", url: "https://www.fueleconomy.gov/feg/driveHabits.jsp" },
+  { label: "UK government: fuel prices", url: "https://www.gov.uk/government/statistics/weekly-road-fuel-prices" },
+];
+---
+
+<CalcPage calc={calc} lead="Price any journey from distance, fuel economy and the pump price. Includes round-trip doubling, cost per mile and a fair per-person split." faqs={faqs} sources={sources}>
+  <h2>The formula</h2>
+  <p>
+    <strong>Cost = fuel used × price per unit.</strong> The only work is getting “fuel used” right. In metric,
+    litres = L/100km × km ÷ 100. In US units, gallons = miles ÷ MPG. Everything else is multiplication.
+  </p>
+  <p>
+    Example: 280 miles at 32 MPG uses 8.75 gallons. At $3.60 a gallon, the trip costs <strong>$31.50</strong>, or 11.25
+    cents a mile.
+  </p>
+
+  <h2>Worked examples at a glance</h2>
+  <table>
+    <thead><tr><th scope="col">Journey</th><th scope="col">Economy</th><th scope="col">Fuel</th><th scope="col">Cost at $3.50/gal</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">50 miles</th><td>30 MPG</td><td>1.67 gal</td><td class="num">$5.83</td></tr>
+      <tr><th scope="row">150 miles</th><td>30 MPG</td><td>5.00 gal</td><td class="num">$17.50</td></tr>
+      <tr><th scope="row">300 miles</th><td>30 MPG</td><td>10.00 gal</td><td class="num">$35.00</td></tr>
+      <tr><th scope="row">300 miles</th><td>20 MPG</td><td>15.00 gal</td><td class="num">$52.50</td></tr>
+      <tr><th scope="row">600 miles</th><td>40 MPG</td><td>15.00 gal</td><td class="num">$52.50</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The same 300-mile trip costs 50% more in a 20 MPG car than in a 30 MPG car. Distance is only half the story.</p>
+
+  <h2>What the estimate leaves out</h2>
+  <ul>
+    <li><strong>Tolls and parking.</strong> Often larger than the fuel bill on a city trip.</li>
+    <li><strong>Tyre and brake wear.</strong> Roughly 2 to 4 cents a mile for a typical car, more for a heavy one.</li>
+    <li><strong>Depreciation.</strong> A per-mile cost that exists whether or not you take this trip.</li>
+    <li><strong>Your time.</strong> Not a fuel cost, but worth pricing when comparing a drive with a train.</li>
+  </ul>
+  <p>
+    For the all-in number, use the <a href="/cost-per-mile/">cost per mile calculator</a>. For a full annual view, see
+    <a href="/guides/cost-to-run-a-car/">what it costs to run a car</a>.
+  </p>
+
+  <h2>Fuel cost by fuel type</h2>
+  <p>
+    The maths is the same for petrol, diesel and E85; only the price and efficiency change. Diesel usually returns 10 to 25%
+    better economy than an equivalent petrol engine, but diesel often costs more per gallon or litre. Whether that wins
+    depends on your annual mileage and the local price gap, not on a universal rule. The
+    <a href="/guides/diesel-vs-petrol-cost/">diesel vs petrol guide</a> walks through the break-even.
+  </p>
+
+  <h2>How to make the estimate tighter</h2>
+  <ol>
+    <li>Use a real tank-to-tank figure for your car, not the sticker.</li>
+    <li>Add 10% for mixed driving, 20% for winter or heavy traffic.</li>
+    <li>Check the price at the stations on your route, not the one near home.</li>
+    <li>If you are towing or carrying a roof box, use the <a href="/towing-fuel-calculator/">towing calculator</a>.</li>
+  </ol>
+  <p>
+    For the amount of fuel and the number of stops rather than the money, the <a href="/trip-fuel-calculator/">trip fuel calculator</a>
+    is the better tool.
+  </p>
+</CalcPage>

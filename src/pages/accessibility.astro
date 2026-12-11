@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { breadcrumbSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Accessibility", path: "/accessibility/" },
+];
+const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout title="Accessibility Statement and WCAG Conformance" description="How FuelConsumptionCalculator works to meet WCAG 2.2 AA: keyboard support, contrast, labels, live results and reduced motion." path="/accessibility/" schema={schema}>
+  <div class="wrap page">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">Accessibility</p>
+    <h1>Accessibility statement</h1>
+    <p class="lead">A fuel calculator should work for everyone, including keyboard, screen reader and low-vision users.</p>
+
+    <div class="prose">
+      <h2>Our target</h2>
+      <p>
+        FuelConsumptionCalculator aims to meet WCAG 2.2 level AA. We treat accessibility as part of the build, not a checklist applied at the
+        end.
+      </p>
+
+      <h2>What is in place</h2>
+      <ul>
+        <li>Semantic HTML with one main heading per page and a logical heading order.</li>
+        <li>A visible “skip to content” link and a consistent navigation order.</li>
+        <li>Every input has a label; unit selectors have their own accessible names.</li>
+        <li>Results are announced through a polite live region when they change.</li>
+        <li>Keyboard focus is clearly visible, with a strong focus ring and no focus traps.</li>
+        <li>Colour contrast targets AA for body text, buttons and result labels.</li>
+        <li>Motion is minimal, and reduced-motion preferences are respected.</li>
+        <li>The site works without JavaScript for reading content and formulas; the calculators need JavaScript for live results.</li>
+        <li>Text can be zoomed to 200% without loss of content on the tested pages.</li>
+      </ul>
+
+      <h2>Known limitations</h2>
+      <ul>
+        <li>The live result updates on every keystroke. If that is distracting, submit the form with the Calculate button and the same result is produced.</li>
+        <li>Complex charts and tables may scroll horizontally on very small screens. The table wrapper is keyboard scrollable.</li>
+        <li>Third-party source links open in a new tab. This is noted by the external-link behaviour of your browser, not by an icon.</li>
+      </ul>
+
+      <h2>Testing</h2>
+      <p>
+        Pages are checked with keyboard-only navigation, browser zoom, reduced motion and automated contrast checks. We do not
+        claim perfect screen reader coverage across every combination of browser and assistive technology; feedback helps us
+        close gaps.
+      </p>
+
+      <h2>Feedback</h2>
+      <p>
+        If something is hard to use, email <a href="mailto:hello@fueltally.app">hello@fueltally.app</a> with the page and what
+        happened. Accessibility reports are treated as bugs, not feature requests.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-top: 1.5rem; max-width: 52rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 1rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0 0 1rem; }
+</style>

@@ -1,0 +1,102 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("measure-real-fuel-economy");
+
+const faqs = [
+  {
+    q: "How many tanks do I need to measure fuel economy?",
+    a: "One tank gives a usable snapshot. Three consecutive tanks give a fair average. Five tanks smooth out weather, traffic and occasional long trips. More than that is useful only if you are tracking a trend or testing a change.",
+  },
+  {
+    q: "Should I fill up at the same station?",
+    a: "It helps, because pump cut-off behaviour and fuel temperature can vary slightly. The same pump and the same “first click” method give the most repeatable result. It is not essential, but consistency reduces noise.",
+  },
+  {
+    q: "Why does my car's trip computer differ from my calculation?",
+    a: "The computer estimates fuel flow from injector pulses and may ignore idling, cold starts or a tank that was not filled to the same level. It can be optimistic by 3 to 10%. The pump receipt and odometer are the honest pair.",
+  },
+  {
+    q: "Can I measure fuel economy without filling the tank?",
+    a: "You can estimate it from the trip computer, but not measure it. A partial fill-up only works if you record the exact fuel added and the distance since the last fill at the same level. The first-click method is simpler and more reliable.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: fuel economy testing", url: "https://www.fueleconomy.gov/feg/how_tested.shtml" },
+  { label: "US EPA: fuel economy testing", url: "https://www.epa.gov/fuel-economy" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    You need three things: a full tank, a trip meter and the fuel receipt. No app, no dongle, no subscription. The method is
+    called tank-to-tank, and it is the same one used by fleet managers who cannot afford to guess.
+  </p>
+
+  <h2>The five-minute method</h2>
+  <ol>
+    <li><strong>Fill to the first click.</strong> Do not top off after the nozzle cuts out. The extra fuel is not repeatable and
+      can upset the evaporative system.</li>
+    <li><strong>Reset the trip meter.</strong> If your car has two, use one for the tank and leave the other alone. Write the
+      odometer reading in your phone notes as a backup.</li>
+    <li><strong>Drive normally.</strong> Do not hypermile for one tank and then revert. You want the number you actually live
+      with.</li>
+    <li><strong>Refill at the same kind of pump.</strong> Note the litres or gallons on the receipt. This is the fuel you used
+      since the last fill.</li>
+    <li><strong>Divide.</strong> Litres ÷ km × 100 for L/100km; miles ÷ gallons for MPG. The
+      <a href="/fuel-consumption-calculator/">calculator</a> does the conversions.</li>
+  </ol>
+
+  <h2>Keep a simple log</h2>
+  <p>
+    A five-column note is enough. After three rows you will see your real average, and after six you will see the seasonal
+    pattern.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Odometer</th><th scope="col">Distance</th><th scope="col">Fuel</th><th scope="col">L/100km</th></tr></thead>
+      <tbody>
+        <tr><td>1 Mar</td><td>42,110</td><td>—</td><td>38.2 L</td><td>—</td></tr>
+        <tr><td>18 Mar</td><td>42,640</td><td>530 km</td><td>36.9 L</td><td class="num">6.96</td></tr>
+        <tr><td>4 Apr</td><td>43,180</td><td>540 km</td><td>35.1 L</td><td class="num">6.50</td></tr>
+        <tr><td>22 Apr</td><td>43,725</td><td>545 km</td><td>37.4 L</td><td class="num">6.86</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Three tanks average 6.77 L/100km. One tank would have told you 6.50 or 6.96 depending on the weather. The average is the
+    number to use for budgeting.
+  </p>
+
+  <h2>The four mistakes that ruin the result</h2>
+  <ul>
+    <li><strong>Different fill levels.</strong> If one fill is to the first click and the next is topped off, the second tank
+      looks artificially efficient.</li>
+    <li><strong>Forgetting the odometer reset.</strong> Guessing the distance from a previous trip is the most common error.</li>
+    <li><strong>Using the trip computer's distance.</strong> It is usually accurate, but a tyre size change can skew it. The
+      odometer is the reference.</li>
+    <li><strong>Mixing units.</strong> Miles with litres, or kilometres with gallons, will produce a confident wrong answer.
+      Check the unit before dividing.</li>
+  </ul>
+
+  <h2>Why your dashboard is optimistic</h2>
+  <p>
+    Trip computers calculate fuel from injector pulse width and distance. They can miss small amounts, and manufacturers tune
+    the display to be pleasant rather than exact. A 5% optimism is common; 10% happens. Use the dashboard for feedback while
+    driving, but use the pump for the truth.
+  </p>
+  <p>
+    If the two disagree by more than 10%, check your tyre size, the odometer and whether the car has been remapped. A software
+    change can alter the injector calibration without changing the display.
+  </p>
+
+  <h2>What to do with the number</h2>
+  <p>
+    Use it for three things: budgeting, fault detection and comparing changes. A sudden drop over three tanks is a signal. A
+    gradual seasonal drop is normal. A change after new tyres or a service is worth noting. The
+    <a href="/guides/reduce-fuel-consumption/">fuel-saving guide</a> explains which changes are worth testing, and the
+    <a href="/monthly-fuel-cost/">monthly calculator</a> turns the figure into a budget.
+  </p>
+</GuidePage>

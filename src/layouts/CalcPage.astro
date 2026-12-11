@@ -1,0 +1,161 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Calculator from "../components/Calculator.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQ from "../components/FAQ.astro";
+import RelatedCalculators from "../components/RelatedCalculators.astro";
+import { site } from "../data/site";
+import { appSchema, breadcrumbSchema, faqSchema, howToSchema, organizationSchema, websiteSchema } from "../lib/schema";
+import type { Calculator as Calc } from "../data/calculators";
+
+interface Props {
+  calc: Calc;
+  lead: string;
+  faqs: { q: string; a: string }[];
+  sources?: { label: string; url: string }[];
+  steps?: string[];
+  schemaExtra?: object[];
+}
+
+const { calc, lead, faqs, sources = [], steps, schemaExtra = [] } = Astro.props;
+const path = `/${calc.slug}/`;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Calculators", path: "/calculators/" },
+  { name: calc.name, path },
+];
+
+const schema = [
+  organizationSchema,
+  websiteSchema,
+  appSchema(calc),
+  breadcrumbSchema(crumbs),
+  faqSchema(faqs),
+  ...(steps ? [howToSchema({ name: calc.name, description: calc.description, steps })] : []),
+  ...schemaExtra,
+];
+---
+
+<BaseLayout title={calc.title} description={calc.description} path={path} schema={schema}>
+  <div class="wrap page-head">
+    <Breadcrumbs items={crumbs} />
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">{calc.category}</p>
+        <h1>{calc.h1}</h1>
+        <p class="lead">{lead}</p>
+      </div>
+      <div class="head-meta">
+        <p><strong>Updated</strong><br />{site.updated}</p>
+        <p><strong>Cost</strong><br />Free, no sign-up</p>
+        <p><strong>Works on</strong><br />Phone and desktop</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap calc-holder">
+    <Calculator calc={calc} />
+    <p class="calc-caption">
+      Results update as you type. Prefer the formula? It is written out below, and every default is editable.
+    </p>
+  </div>
+
+  <div class="wrap content-grid">
+    <article class="prose">
+      <slot />
+
+      <FAQ faqs={faqs} />
+
+      <div class="method-box">
+        <h2>How we calculate this</h2>
+        <p>
+          We use standard unit definitions (1 US gallon = 3.785 L, 1 mile = 1.609 km) and the formulas shown on this page.
+          Nothing is rounded until the final display, so you can check the maths by hand. Read the full
+          <a href="/methodology/">methodology</a> for sources, assumptions and known limits.
+        </p>
+        <p class="small">Estimates only. Real fuel use varies with traffic, weather, load, tyre pressure and driving style.</p>
+      </div>
+    </article>
+
+    <aside class="side">
+      {sources.length > 0 && (
+        <div class="side-box">
+          <h2>Sources</h2>
+          <ul>
+            {sources.map((s) => (
+              <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div class="side-box">
+        <h2>Keep reading</h2>
+        <ul>
+          <li><a href="/guides/measure-real-fuel-economy/">How to measure real fuel economy</a></li>
+          <li><a href="/guides/what-is-good-fuel-consumption/">What counts as good consumption</a></li>
+          <li><a href="/guides/reduce-fuel-consumption/">22 ways to use less fuel</a></li>
+          <li><a href="/guides/mpg-vs-l-100km/">MPG vs L/100km</a></li>
+        </ul>
+      </div>
+      <div class="side-box side-note">
+        <h2>Results stay private</h2>
+        <p>Your calculations are processed entirely in your browser.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <RelatedCalculators slugs={calc.related} />
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head { padding-top: 1.5rem; }
+  .head-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: 2rem;
+    align-items: end;
+    margin-top: 1.5rem;
+  }
+  .eyebrow { margin: 0 0 0.6rem; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 0 0 0.9rem; max-width: 20ch; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0; max-width: 60ch; }
+  .head-meta { display: grid; gap: 0.7rem; border-left: 2px solid var(--color-line); padding-left: 1rem; font-size: 0.78rem; color: var(--color-ink-soft); }
+  .head-meta p { margin: 0; line-height: 1.45; }
+  .head-meta strong { color: var(--color-ink); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .calc-holder { margin-top: 1.75rem; }
+  .calc-caption { font-size: 0.78rem; color: #6b7a72; margin: 0.9rem 0 0; }
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 3.5rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  .prose { max-width: 44rem; }
+  .side { position: sticky; top: 5.5rem; display: grid; gap: 1rem; }
+  .side-box { border-top: 2px solid var(--color-ink); padding-top: 0.8rem; }
+  .side-box h2 { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.6rem; }
+  .side-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.88rem; }
+  .side-box a { text-decoration: none; color: var(--color-ink-soft); }
+  .side-box a:hover { color: var(--color-green); text-decoration: underline; }
+  .side-note { border-top-color: var(--color-green); }
+  .side-note p { font-size: 0.82rem; color: var(--color-ink-soft); margin: 0; }
+  .method-box { margin-top: 2.5rem; background: var(--color-paper-2); border-left: 3px solid var(--color-green); padding: 1.2rem 1.3rem; }
+  .method-box h2 { font-size: 1.15rem; margin: 0 0 0.5rem; font-family: var(--font-sans); font-weight: 700; }
+  .method-box p { font-size: 0.9rem; margin: 0 0 0.5rem; color: var(--color-ink-soft); }
+  .method-box .small { font-size: 0.78rem; margin: 0; }
+  @media (max-width: 950px) {
+    .content-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .side { position: static; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .head-row { grid-template-columns: 1fr; gap: 1.2rem; }
+    .head-meta { grid-template-columns: 1fr 1fr 1fr; border-left: 0; border-top: 1px solid var(--color-line); padding: 0.8rem 0 0; gap: 0.5rem; }
+  }
+  @media (max-width: 560px) {
+    .side { grid-template-columns: 1fr; }
+    .head-meta { grid-template-columns: 1fr 1fr; }
+  }
+</style>

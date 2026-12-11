@@ -1,0 +1,87 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("fleet-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How do I calculate fleet fuel cost?",
+    a: "Multiply vehicles by annual miles per vehicle to get total miles, divide by the fleet's average MPG to get gallons, then multiply by the fuel price. Add idling and empty running to the MPG figure or the answer will be optimistic.",
+  },
+  {
+    q: "What is a good fleet MPG?",
+    a: "It depends on the mix. A car-only fleet might average 30 to 40 MPG; a mixed car and van fleet 22 to 28; a heavy truck fleet 6 to 8. Compare against your own history and the same vehicle mix, not a generic number.",
+  },
+  {
+    q: "Why does a 1 MPG improvement matter more on trucks?",
+    a: "Because fuel per mile falls steeply at low MPG. Going from 6 to 7 MPG saves 2.38 gallons per 100 miles; going from 30 to 31 saves only 0.11. A small relative gain on a thirsty vehicle is worth far more than the same gain on an efficient one.",
+  },
+  {
+    q: "Should I include idling in fleet MPG?",
+    a: "Yes, if you want the real cost. Idling burns fuel with zero miles, so it drags the average down. Either add idle fuel separately or use a blended MPG that already includes it. Excluding it makes every saving look smaller than it is.",
+  },
+  {
+    q: "How can a fleet cut fuel costs quickly?",
+    a: "Start with tyre pressures, route planning and idling policy: all are cheap and fast. Then driver behaviour, speed limits and load planning. Vehicle replacement is usually the slowest and most expensive lever, so exhaust the operational ones first.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: fleet fuel economy", url: "https://afdc.energy.gov/fleets" },
+  { label: "US EPA: SmartWay transport partnership", url: "https://www.epa.gov/smartway" },
+  { label: "US EIA: fuel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+];
+---
+
+<CalcPage calc={calc} lead="Add up fuel use across cars, vans and trucks. Enter fleet size, average MPG and annual miles to get the yearly bill, cost per vehicle and the value of a 1 MPG gain." faqs={faqs} sources={sources}>
+  <h2>The fleet fuel formula</h2>
+  <p>
+    <strong>Total miles = vehicles × miles per vehicle.</strong> <strong>Gallons = total miles ÷ average MPG.</strong>
+    <strong>Cost = gallons × price.</strong> The average MPG must include every vehicle and every idle hour, or the result
+    will be too low.
+  </p>
+  <p>
+    Example: 12 vehicles at 18,000 miles each is 216,000 miles. At 24 MPG that is 9,000 gallons, or $32,400 at $3.60 a gallon.
+    Per vehicle, that is $2,700 a year.
+  </p>
+
+  <h2>Why the average hides the opportunity</h2>
+  <p>
+    A fleet average of 24 MPG could be ten cars at 35 MPG and two trucks at 7 MPG. Improving the trucks by 1 MPG saves far more
+    than improving the cars by 1 MPG, because fuel per mile is steep at low MPG. A single fleet-wide target can therefore send
+    effort to the wrong vehicles.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Vehicle</th><th scope="col">MPG</th><th scope="col">Gal per 100 miles</th><th scope="col">Value of +1 MPG*</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Heavy truck</th><td>6 → 7</td><td>16.7 → 14.3</td><td class="num">$8,600</td></tr>
+        <tr><th scope="row">Delivery van</th><td>16 → 17</td><td>6.25 → 5.88</td><td class="num">$1,330</td></tr>
+        <tr><th scope="row">Mid-size car</th><td>30 → 31</td><td>3.33 → 3.23</td><td class="num">$370</td></tr>
+        <tr><th scope="row">Hybrid car</th><td>50 → 51</td><td>2.00 → 1.96</td><td class="num">$200</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">*Annual saving at 100,000 miles and $3.60 a gallon. The pattern holds at any mileage; the scale changes.</p>
+
+  <h2>The four levers, in order of speed</h2>
+  <ol>
+    <li><strong>Tyres and maintenance.</strong> Correct pressure, alignment and servicing pay back in weeks. A dragging brake or a bad sensor can cost several percent.</li>
+    <li><strong>Routes and loads.</strong> Fewer empty miles, better sequencing and less congestion reduce fuel without new vehicles.</li>
+    <li><strong>Driver behaviour.</strong> Smooth acceleration, lower motorway speed and less idling typically save 5 to 15%. Telematics helps only if the feedback is fair and consistent.</li>
+    <li><strong>Vehicle choice.</strong> The right size for the job and the right powertrain for the duty cycle. This is the biggest lever but the slowest and most expensive to pull.</li>
+  </ol>
+
+  <h2>Measure in gallons, not just money</h2>
+  <p>
+    Fuel price moves for reasons a fleet cannot control, so a lower bill does not always mean lower consumption. Track gallons
+    per 100 miles or litres per 100 km alongside spend. That separates a genuine efficiency gain from a lucky month at the
+    pump. Use the <a href="/guides/measure-real-fuel-economy/">tank-to-tank method</a> for each vehicle, or a fuel card that
+    records every fill.
+  </p>
+  <p>
+    For a single truck, the <a href="/truck-fuel-calculator/">truck fuel calculator</a> adds payload and route detail. For the
+    cost of a car per mile, use the <a href="/cost-per-mile/">cost per mile calculator</a>.
+  </p>
+</CalcPage>

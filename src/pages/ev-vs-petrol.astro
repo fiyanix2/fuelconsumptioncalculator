@@ -1,0 +1,85 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("ev-vs-petrol");
+
+const faqs = [
+  {
+    q: "Is an EV cheaper to run than a petrol car?",
+    a: "Usually, per mile, especially when charging at home. At 30 kWh/100 miles and $0.17/kWh, an EV costs about 5 cents a mile in energy; a 32 MPG petrol car at $3.50 a gallon costs about 11 cents. Public rapid charging can narrow or erase that gap.",
+  },
+  {
+    q: "How much does an EV cost per mile?",
+    a: "Multiply kWh per mile by the electricity price. At 0.30 kWh per mile and $0.17 per kWh, that is 5.1 cents a mile. Add 5 to 10% for charging losses. At a $0.50/kWh rapid charger the same car costs 15 cents a mile.",
+  },
+  {
+    q: "Does this calculator include purchase price?",
+    a: "No. It compares energy cost only. Purchase price, insurance, servicing, tyres, home charger installation and resale value are separate. An EV can be cheaper per mile and still cost more overall if the purchase premium is large.",
+  },
+  {
+    q: "Why does EV efficiency vary so much?",
+    a: "Weight, aerodynamics, temperature and speed all matter. A small hatchback can use 25 kWh/100 miles; a large SUV in winter at highway speed can use 40 or more. Heating the cabin in cold weather is a noticeable extra load.",
+  },
+  {
+    q: "Is home charging always cheapest?",
+    a: "Almost always, on a standard domestic tariff. Off-peak or EV-specific tariffs can cut the price further. Public AC charging is usually mid-priced, and rapid DC charging is the most expensive per kWh.",
+  },
+];
+
+const sources = [
+  { label: "US EIA: electric power monthly", url: "https://www.eia.gov/electricity/monthly/" },
+  { label: "US DOE: electric vehicle charging", url: "https://afdc.energy.gov/fuels/electricity_charging_home.html" },
+  { label: "US EPA: fuel economy for EVs", url: "https://www.fueleconomy.gov/feg/evtech.shtml" },
+];
+---
+
+<CalcPage calc={calc} lead="Compare the yearly energy bill of an EV and a petrol car using your own mileage, efficiency and local prices. Energy only, clearly labelled." faqs={faqs} sources={sources}>
+  <h2>The comparison, fairly</h2>
+  <p>
+    <strong>EV cost = miles ÷ 100 × kWh per 100 miles × electricity price.</strong>
+    <strong>Petrol cost = miles ÷ MPG × fuel price.</strong> The difference is the annual energy saving, before purchase
+    price and servicing.
+  </p>
+  <p>
+    Example: 12,000 miles, 30 kWh/100 mi, $0.17/kWh, 32 MPG, $3.50/gal. The EV uses 3,600 kWh and costs $612. The petrol car
+    uses 375 gallons and costs $1,313. The saving is <strong>$701 a year</strong>, or about $58 a month.
+  </p>
+
+  <h2>Where the saving comes from</h2>
+  <p>
+    An electric motor turns roughly 85 to 90% of battery energy into motion at the wheels. A petrol engine turns roughly 25 to
+    35% of the fuel's energy into useful work, with the rest lost as heat. That efficiency gap is why the same journey needs
+    far less purchased energy in an EV, even after charging losses.
+  </p>
+  <table>
+    <thead><tr><th scope="col">Charging scenario</th><th scope="col">Price per kWh</th><th scope="col">Cost per 100 miles*</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Home, standard tariff</th><td class="num">$0.17</td><td class="num">$5.10</td></tr>
+      <tr><th scope="row">Home, off-peak EV tariff</th><td class="num">$0.09</td><td class="num">$2.70</td></tr>
+      <tr><th scope="row">Public AC charger</th><td class="num">$0.30</td><td class="num">$9.00</td></tr>
+      <tr><th scope="row">Public rapid DC charger</th><td class="num">$0.50</td><td class="num">$15.00</td></tr>
+    </tbody>
+  </table>
+  <p class="note">*At 30 kWh/100 miles and 90% charging efficiency. Prices vary widely by region and network.</p>
+
+  <h2>What the calculation leaves out</h2>
+  <p>
+    Energy is only one line in the ledger. To compare fairly, add purchase price or lease cost, insurance, servicing, tyres,
+    home charger installation, and the resale value after your ownership period. EVs usually need less routine servicing
+    (no oil, fewer brake pads) but can cost more to insure and to replace tyres. Use the
+    <a href="/cost-per-mile/">cost per mile calculator</a> to put all of it in one number.
+  </p>
+
+  <h2>Cold weather and high speed</h2>
+  <p>
+    EV efficiency drops in winter because the cabin has to be heated from the battery and the cells are less willing when
+    cold. Expect 15 to 30% more energy use in freezing conditions, more on short trips. At a steady 75 mph, aerodynamic drag
+    also takes a bigger bite than in a petrol car because there is no waste heat to reuse.
+  </p>
+  <p>
+    For the cost of a single charging session, including time and range added, use the
+    <a href="/ev-charging-cost/">EV charging cost calculator</a>. For a hybrid, the
+    <a href="/hybrid-vs-petrol/">hybrid vs petrol calculator</a> is the closer comparison.
+  </p>
+</CalcPage>

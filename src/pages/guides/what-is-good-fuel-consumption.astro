@@ -1,0 +1,99 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("what-is-good-fuel-consumption");
+
+const faqs = [
+  {
+    q: "Is 8 L/100km good?",
+    a: "It is average for a mid-size petrol car and thirsty for a small hatchback. Eight L/100km is about 29 US MPG. A compact SUV doing 8 L/100km is doing fine; a 1.0 L city car doing 8 L/100km has a problem or a very heavy right foot.",
+  },
+  {
+    q: "What is good MPG for a used car?",
+    a: "For a used petrol car, 30 to 40 US MPG is a reasonable target. Older cars without direct injection or modern gearing may sit in the high 20s. Check the model-specific owner forums: a real-world figure for that exact car is more useful than a class average.",
+  },
+  {
+    q: "Why does my car get better MPG in summer?",
+    a: "Warm air helps the engine reach operating temperature sooner, winter fuel blends have slightly less energy, and you are not running the heater or defroster. A 10 to 20% seasonal difference is normal in cold climates.",
+  },
+  {
+    q: "Does a bigger engine always use more fuel?",
+    a: "Not always. A larger engine turning slowly at cruise can be efficient, especially in a heavy car. A small engine worked hard, or a turbocharged unit driven aggressively, can use more. Weight, gearing and aerodynamics often matter more than displacement.",
+  },
+];
+
+const sources = [
+  { label: "US EPA: fuel economy trends", url: "https://www.epa.gov/fuel-economy" },
+  { label: "US DOE: fuel economy data", url: "https://www.fueleconomy.gov/" },
+  { label: "UK government: vehicle fuel and emissions data", url: "https://www.gov.uk/government/collections/vehicle-fuel-and-emissions-data" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    A good fuel consumption figure is not one number. It depends on the car, the road and the season. But you can judge your
+    own result fairly with three comparisons: against the same class of car, against your own history, and against what the
+    maths says is possible.
+  </p>
+
+  <h2>The short answer</h2>
+  <p>
+    For a modern petrol car in mixed driving, <strong>5 to 7 L/100km (34 to 47 US MPG)</strong> is good. A hybrid at 4 to 5
+    L/100km is excellent. A large SUV or pickup at 10 to 13 L/100km is normal for its class, not a fault. A diesel mid-size car
+    at 5 to 6.5 L/100km is doing what it should.
+  </p>
+
+  <h2>Benchmarks by vehicle type</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Vehicle</th><th scope="col">L/100km</th><th scope="col">US MPG</th><th scope="col">UK MPG</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">City car / small hatch</th><td class="num">4.5 – 6.0</td><td class="num">39 – 52</td><td class="num">47 – 63</td></tr>
+        <tr><th scope="row">Mid-size petrol car</th><td class="num">6.5 – 8.0</td><td class="num">29 – 36</td><td class="num">35 – 43</td></tr>
+        <tr><th scope="row">Compact SUV</th><td class="num">7.5 – 9.0</td><td class="num">26 – 31</td><td class="num">31 – 38</td></tr>
+        <tr><th scope="row">Large SUV / pickup</th><td class="num">10.0 – 13.0</td><td class="num">18 – 24</td><td class="num">22 – 28</td></tr>
+        <tr><th scope="row">Hybrid (non-plug-in)</th><td class="num">4.0 – 5.5</td><td class="num">43 – 59</td><td class="num">51 – 71</td></tr>
+        <tr><th scope="row">Diesel mid-size</th><td class="num">5.0 – 6.5</td><td class="num">36 – 47</td><td class="num">43 – 56</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Real-world ranges for recent models. A roof box, a trailer or a cold winter can add 10 to 30%.</p>
+
+  <h2>Why class matters more than the raw number</h2>
+  <p>
+    A 2.5-tonne pickup at 11 L/100km is efficient for a pickup. A 1.1-tonne hatchback at 11 L/100km is broken. Comparing
+    across classes is how people talk themselves into thinking a thirsty car is fine, or a good car is bad. Compare like with
+    like, then compare the yearly cost, because that is what leaves your account.
+  </p>
+  <p>
+    The <a href="/gas-mileage-calculator/">gas mileage comparison</a> does the yearly cost for two cars. The
+    <a href="/fuel-consumption-calculator/">consumption calculator</a> gives you your own figure in every unit.
+  </p>
+
+  <h2>The official figure is a comparison tool, not a promise</h2>
+  <p>
+    Official tests exist so that a buyer can compare cars on the same cycle. They are not a prediction of your commute. The
+    gap between lab and road is usually 10 to 25%, and it grows with speed, cold, load and short trips. A car rated at 5.5
+    L/100km returning 6.5 in real mixed driving is behaving normally. A car returning 8.5 is worth investigating.
+  </p>
+
+  <h2>Three questions that tell you more than the number</h2>
+  <ol>
+    <li><strong>Has it changed?</strong> A sudden 15% rise with the same routes points to a mechanical or tyre issue.</li>
+    <li><strong>Is it consistent?</strong> One good motorway tank is not evidence. Three tanks is a trend.</li>
+    <li><strong>What does it cost per month?</strong> At 12,000 miles a year, the difference between 30 and 40 MPG is about
+      $350 at $3.50 a gallon. That is the number worth acting on.</li>
+  </ol>
+
+  <h2>What “good” looks like in practice</h2>
+  <p>
+    A good result is one you can reproduce and explain. If your car returns 6.5 L/100km on a mix of town and motorway, and
+    the same car returns 5.4 on a steady long run, both numbers are “good” for their conditions. The useful target is not a
+    magazine figure; it is a small, steady improvement on your own baseline without driving in a way that makes you a hazard.
+  </p>
+  <p>
+    Start with a real measurement. The <a href="/guides/measure-real-fuel-economy/">tank-to-tank guide</a> shows how, and the
+    <a href="/guides/reduce-fuel-consumption/">fuel-saving guide</a> ranks what to change first.
+  </p>
+</GuidePage>

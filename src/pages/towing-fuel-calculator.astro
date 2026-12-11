@@ -1,0 +1,86 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("towing-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How much does towing affect fuel economy?",
+    a: "A low utility trailer might cost 10 to 15%. A tall caravan or enclosed trailer can cost 30 to 50% at highway speed, because frontal area and turbulence matter more than weight. Measure one tank with and without the trailer for your own figure.",
+  },
+  {
+    q: "Is towing MPG worse in hills?",
+    a: "Yes. Climbing with extra mass demands more fuel, and a trailer's drag is constant. A mountainous route can add another 10 to 20% over a flat route at the same speed.",
+  },
+  {
+    q: "What speed should I tow at?",
+    a: "Follow the trailer and tyre ratings, and local law. From a fuel perspective, 55 to 60 mph is usually far more efficient than 70. Many trailer tyres also have a speed rating below motorway speeds.",
+  },
+  {
+    q: "Does a wind deflector help?",
+    a: "Sometimes, if it is matched to the trailer and the tow vehicle. A poorly fitted deflector can add turbulence and make things worse. Test with a tank-to-tank measurement rather than trusting the marketing.",
+  },
+  {
+    q: "Should I use premium fuel for towing?",
+    a: "Use what the manufacturer specifies. Premium fuel does not automatically improve economy, and towing does not change the octane requirement. It may help if the engine is designed for it and knocks on regular under load.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: driving with cargo and trailers", url: "https://www.fueleconomy.gov/feg/driveHabits.jsp" },
+  { label: "US DOT: trailer safety guidance", url: "https://www.nhtsa.gov/equipment/tires" },
+];
+---
+
+<CalcPage calc={calc} lead="Towing is where fuel estimates go wrong. Compare solo and towing economy to see the real extra fuel, money and cost per mile the trailer adds." faqs={faqs} sources={sources}>
+  <h2>The formula</h2>
+  <p>
+    <strong>Extra cost = (distance ÷ towing MPG − distance ÷ solo MPG) × fuel price.</strong> The first bracket is the extra
+    fuel the trailer consumes; multiply by price to turn it into money.
+  </p>
+  <p>
+    Example: 300 miles, 22 MPG solo, 14 MPG towing, $3.50 a gallon. Solo uses 13.6 gallons; towing uses 21.4. The extra 7.8
+    gallons cost <strong>$27.25</strong>, and the trip costs $75.00 instead of $47.75.
+  </p>
+
+  <h2>Why weight is not the main villain</h2>
+  <p>
+    At low speed, mass matters: accelerating and climbing take energy proportional to weight. At highway speed, aerodynamic
+    drag dominates, and a trailer is a moving wall. That is why a 1,500 kg low-profile boat trailer can cost less fuel than a
+    1,200 kg tall caravan. Frontal area, gap to the tow vehicle and roof height matter enormously.
+  </p>
+
+  <h2>Typical penalties</h2>
+  <table>
+    <thead><tr><th scope="col">Trailer type</th><th scope="col">Typical MPG loss</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Small utility trailer, low load</th><td>5 – 12%</td></tr>
+      <tr><th scope="row">Boat trailer</th><td>10 – 20%</td></tr>
+      <tr><th scope="row">Enclosed cargo trailer</th><td>20 – 35%</td></tr>
+      <tr><th scope="row">Travel trailer / caravan</th><td>30 – 50%</td></tr>
+      <tr><th scope="row">Large fifth-wheel</th><td>35 – 55%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Ranges at 60 to 70 mph. Lower speeds reduce the penalty substantially.</p>
+
+  <h2>How to measure your own towing MPG</h2>
+  <p>
+    Fill up before the trip, reset the trip meter, tow normally, then fill up at the same pump style and note the gallons. Do
+    the same route solo on another occasion if you want a fair comparison. One tank is enough for a rough figure; two or three
+    tanks smooth out wind and terrain.
+  </p>
+  <p>
+    Keep tyre pressures at the towing specification, not the solo comfort setting. Check the trailer's tyre age as well as
+    tread: caravan tyres often age out before they wear out. And remember that a headwind on an exposed route can be worth 10
+    MPG in a tall trailer.
+  </p>
+
+  <h2>Plan the trip, not just the tank</h2>
+  <p>
+    Towing usually means more stops, because both fuel range and comfort range shrink. Use the
+    <a href="/trip-fuel-calculator/">trip fuel calculator</a> to count fill-ups, and the
+    <a href="/fuel-cost-calculator/">fuel cost calculator</a> if you only need the total. For a motorhome, the
+    <a href="/motorhome-fuel-calculator/">motorhome calculator</a> uses the same logic.
+  </p>
+</CalcPage>

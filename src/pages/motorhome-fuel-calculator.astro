@@ -1,0 +1,78 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("motorhome-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How much fuel does a motorhome use?",
+    a: "A camper van often returns 15 to 22 MPG (10.7 to 15.7 L/100km). A large Class C motorhome is usually 8 to 12 MPG (19.6 to 29.4 L/100km), and a heavy Class A coach 5 to 8 MPG (29.4 to 47 L/100km). Load, terrain and speed decide the rest.",
+  },
+  {
+    q: "How many miles per gallon does a diesel motorhome get?",
+    a: "Diesel coaches typically see 7 to 11 MPG, with larger units at the lower end. Diesel often delivers better torque and slightly better economy than an equivalent petrol engine, but the fuel price gap varies by country.",
+  },
+  {
+    q: "How often will I need to refuel?",
+    a: "Divide trip distance by MPG to get gallons, then divide by tank size. A 1,200-mile trip at 10 MPG uses 120 gallons; with a 55-gallon tank that is about two stops if you leave full. Plan around 250 to 300 miles between stops for comfort.",
+  },
+  {
+    q: "Does towing a car behind a motorhome change the numbers?",
+    a: "Yes. A dinghy or trailer adds weight and drag, often 10 to 25% more fuel. Use a real figure from a tank that included the towed vehicle, then enter it here.",
+  },
+  {
+    q: "Is it cheaper to rent a motorhome than own one?",
+    a: "For a few weeks a year, usually yes. Ownership adds insurance, storage, servicing, tyres and depreciation, which can dwarf the fuel bill. Fuel is the most visible cost, not the largest one.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: vehicle fuel economy", url: "https://www.fueleconomy.gov/" },
+  { label: "US EIA: diesel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+];
+---
+
+<CalcPage calc={calc} lead="Motorhomes drink fuel in a way cars do not. Estimate the trip bill, the number of stops and the cost per mile before you load the cupboards." faqs={faqs} sources={sources}>
+  <h2>Motorhome fuel maths</h2>
+  <p>
+    <strong>Gallons = distance ÷ MPG.</strong> <strong>Cost = gallons × price.</strong> <strong>Range = tank size × MPG.</strong>
+    That is enough to plan a trip and to decide whether the big coach is worth its thirst.
+  </p>
+  <p>
+    Example: 1,500 miles at 9 MPG uses 167 gallons. At $3.80 a gallon that is <strong>$634</strong>, and with a 55-gallon tank
+    you need two refuelling stops if you start full.
+  </p>
+
+  <h2>What motorhomes actually return</h2>
+  <table>
+    <thead><tr><th scope="col">Type</th><th scope="col">Typical MPG</th><th scope="col">L/100km</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Camper van (pop-top)</th><td class="num">18 – 24</td><td class="num">9.8 – 13.1</td></tr>
+      <tr><th scope="row">Small Class C</th><td class="num">11 – 15</td><td class="num">15.7 – 21.4</td></tr>
+      <tr><th scope="row">Large Class C</th><td class="num">8 – 12</td><td class="num">19.6 – 29.4</td></tr>
+      <tr><th scope="row">Class A coach</th><td class="num">5 – 8</td><td class="num">29.4 – 47.0</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Flat-road, moderate-speed ranges. Mountains, headwinds and a towed car can take 20 to 30% more.</p>
+
+  <h2>The costs the fuel bill hides</h2>
+  <p>
+    A motorhome is a house and a truck sharing one engine. Fuel is only one line. Insurance, storage, servicing, tyres that
+    age out before they wear out, and depreciation are all significant. If you use it for two weeks a year, renting is often
+    cheaper than owning, even after rental premiums. If you use it for months, ownership starts to make sense.
+  </p>
+
+  <h2>Five habits that save real fuel</h2>
+  <ol>
+    <li><strong>Slow down.</strong> 60 mph instead of 70 can improve economy by 15 to 25% in a tall vehicle.</li>
+    <li><strong>Travel light.</strong> Empty the water tanks before long drives; water is heavy.</li>
+    <li><strong>Check tyre pressure.</strong> Motorhome tyres are often under-inflated, and the load is high.</li>
+    <li><strong>Avoid idling for cabin power.</strong> Use a campsite hook-up or a battery bank instead.</li>
+    <li><strong>Plan the route.</strong> Avoid steep detours and city centres with a vehicle that does not fit.</li>
+  </ol>
+  <p>
+    For a car-based road trip, use the <a href="/trip-fuel-calculator/">trip fuel calculator</a>. For a trailer behind a car
+    or pickup, the <a href="/towing-fuel-calculator/">towing calculator</a> isolates the extra cost.
+  </p>
+</CalcPage>

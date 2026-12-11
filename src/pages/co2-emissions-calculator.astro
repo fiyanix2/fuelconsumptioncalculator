@@ -1,0 +1,81 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("co2-emissions-calculator");
+
+const faqs = [
+  {
+    q: "How much CO2 does a car produce per km?",
+    a: "A petrol car using 7 L/100km emits about 162 g/km of tailpipe CO2 (7 × 2.31 × 10). A diesel at 6 L/100km emits about 161 g/km. The exact figure depends on fuel carbon content and real consumption, not on the car's size alone.",
+  },
+  {
+    q: "How do I convert litres of fuel to CO2?",
+    a: "Multiply litres by about 2.31 kg for petrol, 2.68 kg for diesel, 1.63 kg for E85 and 1.51 kg for LPG. These are standard tailpipe factors: the carbon in the fuel combines with oxygen, so the CO2 mass is greater than the fuel mass.",
+  },
+  {
+    q: "Does this include the emissions from making the fuel?",
+    a: "No. These are tailpipe figures. Producing and transporting petrol or diesel adds roughly 15 to 25% on a well-to-wheel basis. For electricity, the figure depends on the local grid mix.",
+  },
+  {
+    q: "Is E85 really lower carbon?",
+    a: "Tailpipe CO2 per litre is lower because ethanol contains less carbon. Whether the full lifecycle is lower depends on how the crop is grown and processed. This calculator shows tailpipe CO2 only, not a lifecycle claim.",
+  },
+  {
+    q: "How many trees offset a car's emissions?",
+    a: "A mature tree absorbs roughly 20 to 25 kg of CO2 a year, depending on species and climate. A car emitting 3 tonnes a year would need roughly 130 trees to match it, which is why reduction beats offsetting.",
+  },
+];
+
+const sources = [
+  { label: "UK government: greenhouse gas conversion factors", url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025" },
+  { label: "US EPA: greenhouse gas equivalencies", url: "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator" },
+  { label: "US EIA: carbon dioxide emissions coefficients", url: "https://www.eia.gov/environment/emissions/co2_vol_mass.php" },
+];
+---
+
+<CalcPage calc={calc} lead="Turn fuel use into grams per kilometre, kilograms per trip and a yearly total. Petrol, diesel, E85 and LPG use different carbon factors, and the calculator applies them." faqs={faqs} sources={sources}>
+  <h2>The formula</h2>
+  <p>
+    <strong>CO2 (kg) = fuel used (litres) × emission factor.</strong> Fuel used = L/100km × km ÷ 100. For petrol the factor is
+    about 2.31 kg per litre; diesel 2.68; E85 1.63; LPG 1.51.
+  </p>
+  <p>
+    Example: 400 km at 7 L/100km uses 28 litres. At 2.31 kg/L that is <strong>64.7 kg of CO2</strong>, or 162 g/km. A 15,000
+    km year at the same rate produces about 2.4 tonnes.
+  </p>
+
+  <h2>Why the CO2 weighs more than the fuel</h2>
+  <p>
+    A litre of petrol weighs about 0.74 kg, yet burning it produces about 2.31 kg of CO2. The extra mass comes from oxygen in
+    the air: each carbon atom pairs with two oxygen atoms. This is not a trick of accounting; it is conservation of mass. The
+    same logic explains why diesel, which is denser and has more carbon per litre, produces more CO2 per litre.
+  </p>
+
+  <h2>Typical tailpipe emissions</h2>
+  <table>
+    <thead><tr><th scope="col">Vehicle and fuel</th><th scope="col">Consumption</th><th scope="col">g CO2/km</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Small petrol car</th><td>5.5 L/100km</td><td class="num">127</td></tr>
+      <tr><th scope="row">Mid-size petrol car</th><td>7.0 L/100km</td><td class="num">162</td></tr>
+      <tr><th scope="row">Mid-size diesel</th><td>5.8 L/100km</td><td class="num">155</td></tr>
+      <tr><th scope="row">Large petrol SUV</th><td>11.5 L/100km</td><td class="num">266</td></tr>
+      <tr><th scope="row">Battery EV (grid average)</th><td>18 kWh/100km</td><td class="num">70 – 110*</td></tr>
+    </tbody>
+  </table>
+  <p class="note">*EV figure depends entirely on the electricity grid. A coal-heavy grid can exceed a efficient petrol car; a nuclear or hydro grid can be under 20 g/km. Tailpipe only for combustion cars.</p>
+
+  <h2>Reduce the number, not just offset it</h2>
+  <ul>
+    <li><strong>Drive less.</strong> One fewer 20 km trip a week is about 150 kg of CO2 a year.</li>
+    <li><strong>Drive slower.</strong> Above 65 mph, drag climbs quickly and so do emissions.</li>
+    <li><strong>Share the car.</strong> Two people in one car halves the per-person emissions.</li>
+    <li><strong>Fix the cheap things.</strong> Tyre pressure, a clean air filter and no roof box in daily use.</li>
+    <li><strong>Choose the smaller car for the small trip.</strong> The most efficient vehicle is often the one you do not start.</li>
+  </ul>
+  <p>
+    For fuel use rather than emissions, start with the <a href="/fuel-consumption-calculator/">fuel consumption calculator</a>.
+    For the EV comparison, use <a href="/ev-vs-petrol/">EV vs petrol</a>. The <a href="/idle-fuel-calculator/">idling calculator</a>
+    shows how much a parked engine costs in fuel and CO2.
+  </p>
+</CalcPage>

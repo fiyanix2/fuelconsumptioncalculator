@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { site } from "../data/site";
+import { breadcrumbSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Terms", path: "/terms/" },
+];
+const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout title="Terms of Use and Estimate Disclaimer" description="The terms for using FuelConsumptionCalculator's free fuel calculators and guides, including the limits of the estimates." path="/terms/" schema={schema}>
+  <div class="wrap page">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">Terms</p>
+    <h1>Terms of use</h1>
+    <p class="lead">Free to use, provided as-is, and not a substitute for your owner's manual or a professional inspection.</p>
+
+    <div class="prose">
+      <p class="meta">Last updated: {site.updated}</p>
+
+      <h2>Using the site</h2>
+      <p>
+        You may use FuelConsumptionCalculator for personal and commercial planning. You may not scrape it at scale, resell it as your own, or
+        attempt to disrupt it. The calculators are provided free of charge and without registration.
+      </p>
+
+      <h2>Estimates, not guarantees</h2>
+      <p>
+        Every result is an estimate based on the inputs you provide and the assumptions documented on the
+        <a href="/methodology/">methodology page</a>. Real fuel consumption, cost and emissions vary with vehicle condition,
+        weather, load, driving style, fuel prices and local rules. Do not rely on a calculator result for a safety-critical,
+        legal or financial decision.
+      </p>
+
+      <h2>No warranty</h2>
+      <p>
+        The site is provided “as is” and “as available”, without warranties of any kind, express or implied, including fitness
+        for a particular purpose or accuracy. We work to keep the formulas correct, but we do not warrant that every page is
+        free of errors.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        To the extent permitted by law, FuelConsumptionCalculator is not liable for any loss or damage arising from use of the site or reliance
+        on a result. This includes fuel costs, vehicle damage, fines or business losses. If you are unsure about a vehicle
+        issue, consult a qualified mechanic.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        The text, design and code of FuelConsumptionCalculator are protected by copyright. You may quote short excerpts with a link and
+        attribution. You may not republish whole pages or claim the calculators as your own without permission.
+      </p>
+
+      <h2>External links</h2>
+      <p>
+        We link to government and standards sources for verification. Those sites are outside our control and have their own
+        terms and privacy policies.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        We may update these terms as the site evolves. The date at the top records the latest revision. Continued use after a
+        change means you accept the revised terms.
+      </p>
+
+      <h2>Contact</h2>
+      <p>Questions: <a href="mailto:hello@fueltally.app">hello@fueltally.app</a>.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-top: 1.5rem; max-width: 52rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 1rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0 0 1rem; }
+  .meta { font-size: 0.8rem; color: var(--color-ink-soft); }
+</style>

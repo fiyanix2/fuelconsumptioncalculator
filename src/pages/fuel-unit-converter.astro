@@ -1,0 +1,85 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("fuel-unit-converter");
+
+const faqs = [
+  {
+    q: "How do I convert MPG to L/100km?",
+    a: "Divide 235.214 by the US MPG figure. For 30 US MPG: 235.214 ÷ 30 = 7.84 L/100km. For UK MPG, divide 282.481 instead. The converter above does both and warns which gallon you are using.",
+  },
+  {
+    q: "Why is UK MPG higher than US MPG?",
+    a: "An imperial gallon is 4.546 litres, while a US gallon is 3.785 litres. The same car travels further on the larger gallon, so its UK MPG number is about 20% higher. UK MPG is not a different measurement of efficiency, just a bigger gallon.",
+  },
+  {
+    q: "What is 7 L/100km in MPG?",
+    a: "7 L/100km equals 33.6 US MPG and 40.4 UK MPG. In km/L it is 14.3. As a rule of thumb, 235 divided by L/100km gives US MPG.",
+  },
+  {
+    q: "Is 50 MPG good?",
+    a: "In US gallons, 50 MPG is excellent: about 4.7 L/100km, a figure usually reached only by hybrids or very small efficient cars. In UK gallons, 50 MPG is about 6.0 L/100km, still good but far more common.",
+  },
+  {
+    q: "Why does the chart stop at 100 MPG?",
+    a: "Beyond 100 MPG the L/100km values get very small and the chart becomes hard to read. The converter itself works for any positive value, including values above 100 MPG.",
+  },
+];
+
+const rows = [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100].map((mpg) => ({
+  mpg,
+  uk: +(mpg * 1.20095).toFixed(1),
+  l100: +(235.214583 / mpg).toFixed(2),
+  kml: +(mpg * 0.425144).toFixed(2),
+}));
+---
+
+<CalcPage calc={calc} lead="Four units, one value. Convert US MPG, UK MPG, L/100km and km/L, and use the chart to sanity-check any car review you read." faqs={faqs}>
+  <h2>The conversions, all in one place</h2>
+  <table>
+    <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Formula</th></tr></thead>
+    <tbody>
+      <tr><td>US MPG</td><td>L/100km</td><td><code>235.214 ÷ MPG</code></td></tr>
+      <tr><td>UK MPG</td><td>L/100km</td><td><code>282.481 ÷ MPG</code></td></tr>
+      <tr><td>L/100km</td><td>US MPG</td><td><code>235.214 ÷ L/100km</code></td></tr>
+      <tr><td>L/100km</td><td>UK MPG</td><td><code>282.481 ÷ L/100km</code></td></tr>
+      <tr><td>km/L</td><td>L/100km</td><td><code>100 ÷ km/L</code></td></tr>
+      <tr><td>km/L</td><td>US MPG</td><td><code>km/L × 2.352</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Conversion chart: 10 to 100 US MPG</h2>
+  <table>
+    <thead><tr><th scope="col">US MPG</th><th scope="col">UK MPG</th><th scope="col">L/100km</th><th scope="col">km/L</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr><td class="num">{r.mpg}</td><td class="num">{r.uk}</td><td class="num">{r.l100}</td><td class="num">{r.kml}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>The one mistake everyone makes</h2>
+  <p>
+    Mixing US and UK gallons. A car advertised at 50 MPG in the UK is not the same as a car advertised at 50 MPG in the US:
+    the UK car uses about 6.0 L/100km, the US car about 4.7 L/100km. Always check which gallon a review uses, especially in
+    imported car content and old forum posts.
+  </p>
+  <p>
+    The second common mistake is assuming MPG and L/100km move in a straight line. They are reciprocal. Improving from 15 to
+    20 MPG saves 1.7 gallons per 100 miles; improving from 45 to 50 MPG saves only 0.2 gallons. When comparing cars, convert
+    to L/100km or calculate the annual cost.
+  </p>
+
+  <h2>Which unit should you use?</h2>
+  <p>
+    Use the unit on your pump and odometer; that is the number you can reproduce. If you want to compare cars across markets,
+    L/100km is the fairest because it is linear. If you want a quick feel for efficiency, km/L or MPG is intuitive: more
+    distance per unit of fuel.
+  </p>
+  <p>
+    For a full calculation from your own fill-ups, use the <a href="/fuel-consumption-calculator/">fuel consumption calculator</a>.
+    For a single direction, the <a href="/mpg-calculator/">MPG calculator</a> and
+    <a href="/l-100km-calculator/">L/100km calculator</a> have worked examples.
+  </p>
+</CalcPage>

@@ -1,0 +1,84 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("truck-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How do I calculate truck fuel cost per mile?",
+    a: "Divide the diesel price per gallon by the truck's MPG. At $3.90 a gallon and 6.5 MPG, fuel costs 60 cents per mile. Multiply by the run distance for the fuel bill, then add tolls, driver pay and maintenance for a true operating cost.",
+  },
+  {
+    q: "What MPG does a semi-truck get?",
+    a: "A loaded Class 8 tractor-trailer typically returns 5.5 to 7 MPG. Modern aerodynamic trucks with efficient drivetrains can reach 7 to 8 on favourable routes; heavy loads, hills and high speed pull it down.",
+  },
+  {
+    q: "Why is my calculated cost different from the fleet average?",
+    a: "Fleet averages include idle time, empty return legs, weather, terrain and driver behaviour. A single loaded run at 7 MPG is not the same as a monthly average that includes 6 MPG winter running and hours of idling.",
+  },
+  {
+    q: "Does idling affect truck fuel cost?",
+    a: "Substantially. A heavy truck can burn 3 to 5 litres an hour at idle, and more with accessories. Over a year, that can be thousands of litres. Auxiliary power units and cab heaters usually pay for themselves.",
+  },
+  {
+    q: "How can a truck improve fuel economy?",
+    a: "The biggest levers are speed (55 to 60 mph), tyre pressure and alignment, aerodynamic fairings, reduced idling, and driver training. A 1 MPG improvement at 6.5 MPG is a 15% fuel saving, which is significant at fleet scale.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: SmartWay transport programme", url: "https://www.epa.gov/smartway" },
+  { label: "US EIA: diesel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+  { label: "US DOE: vehicle technologies", url: "https://www.energy.gov/eere/vehicles" },
+];
+---
+
+<CalcPage calc={calc} lead="Diesel per mile, per run and per year for working trucks and vans. Enter your real loaded MPG, not the best tank you ever had." faqs={faqs} sources={sources}>
+  <h2>The run calculation</h2>
+  <p>
+    <strong>Gallons = distance ÷ MPG.</strong> <strong>Cost = gallons × diesel price.</strong> <strong>Cost per mile = price ÷ MPG.</strong>
+    For a monthly or yearly view, multiply by the number of runs.
+  </p>
+  <p>
+    Example: a 500-mile run at 6.5 MPG uses 76.9 gallons. At $3.90 a gallon that is <strong>$300</strong>, or 60 cents per
+    mile. Twenty runs a month cost $6,000 in fuel.
+  </p>
+
+  <h2>What a penny per mile is worth</h2>
+  <table>
+    <thead><tr><th scope="col">MPG</th><th scope="col">Fuel cost per mile*</th><th scope="col">Annual fuel at 60,000 miles</th></tr></thead>
+    <tbody>
+      <tr><td class="num">5.5</td><td class="num">$0.709</td><td class="num">$42,545</td></tr>
+      <tr><td class="num">6.0</td><td class="num">$0.650</td><td class="num">$39,000</td></tr>
+      <tr><td class="num">6.5</td><td class="num">$0.600</td><td class="num">$36,000</td></tr>
+      <tr><td class="num">7.0</td><td class="num">$0.557</td><td class="num">$33,429</td></tr>
+      <tr><td class="num">7.5</td><td class="num">$0.520</td><td class="num">$31,200</td></tr>
+    </tbody>
+  </table>
+  <p class="note">*At $3.90 a gallon. A 1 MPG gain from 6.0 to 7.0 saves about $5,570 a year at this mileage, which is why fleet managers care about small percentages.</p>
+
+  <h2>Loaded, empty and average</h2>
+  <p>
+    A truck's MPG depends heavily on load and route. The loaded leg may be 6 MPG; the empty return may be 8. A round-trip
+    average is the honest number for budgeting. If you calculate only the loaded leg, you will overstate fuel use. If you use
+    the brochure figure, you will understate it.
+  </p>
+  <p>
+    Keep a simple log by run: distance, gallons, load weight and route type. After ten runs you will see a pattern that no
+    generic calculator can guess. Use that average in the tool above.
+  </p>
+
+  <h2>The costs beyond diesel</h2>
+  <ul>
+    <li><strong>Tyres.</strong> A heavy truck wears tyres quickly; pressure and alignment matter for both cost and safety.</li>
+    <li><strong>Maintenance.</strong> Oil, filters, brakes and the aftertreatment system are significant per mile.</li>
+    <li><strong>Driver pay and tolls.</strong> Often larger than fuel on short runs.</li>
+    <li><strong>Idling.</strong> Use the <a href="/idle-fuel-calculator/">idling calculator</a> to price the cab time.</li>
+    <li><strong>Insurance and finance.</strong> Fixed costs that do not care about MPG.</li>
+  </ul>
+  <p>
+    For the all-in cost per mile, use the <a href="/cost-per-mile/">cost per mile calculator</a>. For a trailer behind a
+    pickup, the <a href="/towing-fuel-calculator/">towing calculator</a> is the right tool.
+  </p>
+</CalcPage>

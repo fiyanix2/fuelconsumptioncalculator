@@ -1,0 +1,88 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("cost-per-mile");
+
+const faqs = [
+  {
+    q: "What is a normal cost per mile?",
+    a: "For a new mid-priced car in the US, an all-in cost of roughly 60 to 90 cents per mile is common once depreciation, insurance, fuel, servicing and tax are included. A paid-off older car can run for 25 to 45 cents per mile because the depreciation has already happened.",
+  },
+  {
+    q: "Should depreciation be included?",
+    a: "Yes, if you want the true cost of owning and driving the car. Depreciation is often the largest single cost. Leave it out only when the car is already fully depreciated or when you are pricing a one-off trip in a car you would own anyway.",
+  },
+  {
+    q: "How do I estimate depreciation?",
+    a: "Take the purchase price, subtract the expected resale value after your ownership period, and divide by the number of years. A $30,000 car worth $12,000 after five years loses $3,600 a year. New cars lose the most in the first two years.",
+  },
+  {
+    q: "Is cost per mile the same as the IRS mileage rate?",
+    a: "No. The IRS rate is a simplified reimbursement figure that bundles fixed and variable costs for tax purposes. Your own cost per mile depends on your car, insurance, fuel prices, mileage and how long you keep it.",
+  },
+  {
+    q: "Does cost per mile fall with more driving?",
+    a: "Fixed costs such as insurance and depreciation spread over more miles, so the cost per mile falls. Fuel and maintenance rise with distance, but less than proportionally. That is why high-mileage drivers benefit most from an efficient car.",
+  },
+];
+
+const sources = [
+  { label: "US EIA: electricity and fuel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+  { label: "AAA: cost of owning and operating a car", url: "https://www.aaa.com/autorepair/diagnostics/cost-of-owning-a-car" },
+  { label: "US DOE: fuel economy", url: "https://www.fueleconomy.gov/" },
+];
+---
+
+<CalcPage calc={calc} lead="Fuel is the visible cost, not the biggest one. Add insurance, servicing, depreciation and the rest to get your true cost per mile and per year." faqs={faqs} sources={sources}>
+  <h2>The formula</h2>
+  <p>
+    <strong>Cost per mile = all annual costs ÷ annual miles.</strong> The costs are fuel, insurance, servicing and repairs,
+    depreciation, and the leftovers: tax, parking, tyres, breakdown cover, finance charges. Divide the total by the miles you
+    actually drive.
+  </p>
+  <p>
+    Example: 12,000 miles, 30 MPG, $3.50 a gallon, $1,200 insurance, $700 servicing, $3,200 depreciation, $600 other. Fuel is
+    $1,400, the total is $7,100, and the cost per mile is <strong>59 cents</strong>.
+  </p>
+
+  <h2>Where the money actually goes</h2>
+  <table>
+    <thead><tr><th scope="col">Cost</th><th scope="col">Typical annual range</th><th scope="col">Fixed or variable?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Depreciation</th><td>$2,000 – $6,000</td><td>Fixed (time-based)</td></tr>
+      <tr><th scope="row">Insurance</th><td>$800 – $2,500</td><td>Fixed</td></tr>
+      <tr><th scope="row">Fuel</th><td>$1,000 – $3,000</td><td>Variable</td></tr>
+      <tr><th scope="row">Servicing and repairs</th><td>$400 – $1,200</td><td>Mostly variable</td></tr>
+      <tr><th scope="row">Tax, parking, tyres, other</th><td>$300 – $1,500</td><td>Mixed</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Illustrative ranges for a mid-priced car. Your insurance and local taxes will differ, sometimes a lot.</p>
+
+  <h2>Why fuel is a small share</h2>
+  <p>
+    For many households, fuel is 20 to 35% of the cost of running a car. Depreciation and insurance are larger and easier to
+    forget because they do not arrive as a weekly receipt. That is why “my car only costs $40 a week in petrol” is a
+    misleading way to budget. The car is costing money while it sits on the drive.
+  </p>
+  <p>
+    The good news: cost per mile falls as annual mileage rises, because the fixed costs spread further. If you drive 20,000
+    miles a year, a more efficient car pays back faster. If you drive 4,000, fuel savings may never justify a newer car.
+  </p>
+
+  <h2>How to lower it without buying a new car</h2>
+  <ul>
+    <li><strong>Keep the car longer.</strong> The steepest depreciation happens early; holding on avoids it.</li>
+    <li><strong>Shop insurance annually.</strong> A 15-minute comparison can beat any fuel-saving gadget.</li>
+    <li><strong>Do the easy maintenance.</strong> Tyre pressure, air filters and the right oil protect economy and resale.</li>
+    <li><strong>Combine trips.</strong> Short cold journeys are the least efficient miles you drive.</li>
+    <li><strong>Check the fuel share.</strong> Use the <a href="/fuel-cost-calculator/">fuel cost calculator</a> to see what a journey really costs.</li>
+  </ul>
+
+  <h2>Cost per mile vs cost per kilometre</h2>
+  <p>
+    Divide the per-mile figure by 1.609 to get cost per kilometre. A 60 cents per mile car costs about 37 cents per km. For
+    the annual picture, the <a href="/monthly-fuel-cost/">monthly fuel calculator</a> covers fuel only, while the
+    <a href="/guides/cost-to-run-a-car/">running cost guide</a> explains the full budget.
+  </p>
+</CalcPage>

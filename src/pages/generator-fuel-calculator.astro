@@ -1,0 +1,89 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("generator-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How much fuel does a generator use per hour?",
+    a: "A petrol generator uses roughly 0.35 litres per kWh delivered, a diesel about 0.27 and propane about 0.38. An 8 kW generator at 70% load delivers 5.6 kW, so a petrol unit uses about 2 litres an hour. Small portable units at light load can be less efficient per kWh.",
+  },
+  {
+    q: "Is it cheaper to run a generator on diesel or petrol?",
+    a: "Diesel units usually burn less per kWh and diesel often costs less per unit in many markets, so the fuel cost is usually lower. The generator itself costs more, and diesel maintenance is heavier. For occasional backup use, the purchase price often matters more than the fuel difference.",
+  },
+  {
+    q: "How long will a generator run on a full tank?",
+    a: "Divide tank capacity by the fuel per hour at your load. A 25-litre tank at 2 litres an hour runs about 12.5 hours. Do not run a portable generator dry under load or refuel it while running; both are safety issues.",
+  },
+  {
+    q: "Why is a generator less efficient at light load?",
+    a: "The engine has to turn at a governed speed to produce the right frequency, so it burns a baseline amount of fuel even with little electrical load. Most generators are most efficient at 60 to 80% of rated output. Running a 10 kW unit for a 1 kW load is wasteful.",
+  },
+  {
+    q: "Does altitude affect generator fuel use?",
+    a: "Yes. At high altitude the air is thinner, so a naturally aspirated engine produces less power and may run richer. Output drops roughly 3% per 1,000 feet above sea level. Size the generator with that derating in mind.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: small generators and fuel", url: "https://www.energy.gov/energysaver/emergency-power" },
+  { label: "US EPA: generator safety and emissions", url: "https://www.epa.gov/emergency-response/portable-generators" },
+  { label: "US EIA: fuel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+];
+---
+
+<CalcPage calc={calc} lead="Generators are rated in kilowatts but billed in fuel. Enter rated output, load and hours to get fuel per hour, cost per kWh and total CO2 for the run." faqs={faqs} sources={sources}>
+  <h2>The generator fuel formula</h2>
+  <p>
+    <strong>Useful load = rated kW × load %.</strong> <strong>Fuel per hour = useful load × specific consumption.</strong>
+    <strong>Cost = fuel × price.</strong> Specific consumption is roughly 0.35 L/kWh for petrol, 0.27 for diesel and 0.38 for
+    propane at moderate load.
+  </p>
+  <p>
+    Example: an 8 kW petrol generator at 70% load delivers 5.6 kW. At 0.35 L/kWh it uses 1.96 litres an hour. Over 8 hours
+    that is 15.7 litres, or about $26.70 at $1.70 a litre.
+  </p>
+
+  <h2>Load matters more than the label</h2>
+  <p>
+    A generator's headline rating is its maximum, not its efficient point. An engine governed at a fixed speed burns a
+    baseline of fuel to hold frequency, so a lightly loaded unit produces expensive electricity. If you routinely run at 20%
+    load, a smaller generator will usually use less fuel for the same work.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Load</th><th scope="col">8 kW unit output</th><th scope="col">Petrol use</th><th scope="col">Cost per kWh*</th></tr></thead>
+      <tbody>
+        <tr><td>25%</td><td>2.0 kW</td><td>~0.9 L/h</td><td class="num">$0.77</td></tr>
+        <tr><td>50%</td><td>4.0 kW</td><td>~1.5 L/h</td><td class="num">$0.64</td></tr>
+        <tr><td>70%</td><td>5.6 kW</td><td>~2.0 L/h</td><td class="num">$0.60</td></tr>
+        <tr><td>100%</td><td>8.0 kW</td><td>~3.0 L/h</td><td class="num">$0.64</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">*Illustrative, at $1.70 a litre and 0.35 L/kWh. Real units vary; check the manufacturer's fuel curve.</p>
+
+  <h2>Fuel type differences</h2>
+  <ul>
+    <li><strong>Petrol:</strong> cheap to buy, easy to source, higher consumption per kWh, shorter storage life.</li>
+    <li><strong>Diesel:</strong> lower consumption, longer fuel storage, higher purchase price and more maintenance.</li>
+    <li><strong>Propane:</strong> clean-burning and stores indefinitely, but lower energy density per litre and a bulkier tank.</li>
+  </ul>
+  <p>
+    For backup power, the difference in fuel cost over a few days is small next to the cost of the generator. For continuous
+    or remote site power, the fuel difference compounds quickly and diesel usually wins.
+  </p>
+
+  <h2>Safety and siting</h2>
+  <p>
+    Never run a generator in a garage, basement or any enclosed space, even with the door open. Carbon monoxide is invisible
+    and kills quickly. Keep the unit outside, well away from windows and vents, and use a battery-powered CO alarm indoors.
+    Let it cool before refuelling.
+  </p>
+  <p>
+    For the fuel used while a vehicle idles, the <a href="/idle-fuel-calculator/">idling calculator</a> uses the same logic.
+    For annual running costs across several machines, use the <a href="/fleet-fuel-calculator/">fleet calculator</a>.
+  </p>
+</CalcPage>

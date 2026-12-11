@@ -1,0 +1,82 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("idle-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How much fuel does idling use per hour?",
+    a: "A rough planning rule is 0.6 litres per hour for every litre of engine displacement. A 2.0 L engine therefore burns about 1.2 L/h, a 3.0 L about 1.8 L/h. Air conditioning, electrical load and cold starts increase it.",
+  },
+  {
+    q: "Is idling worse than restarting the engine?",
+    a: "For most modern cars, yes after about 30 to 60 seconds. Fuel injection restarts the engine with a small amount of fuel, while idling burns fuel continuously and achieves nothing. Stop-start systems exist for exactly this reason.",
+  },
+  {
+    q: "Does idling damage the engine?",
+    a: "Long-term idling can dilute engine oil with fuel, foul spark plugs and load the emissions system. It also wears the engine without adding miles. Short idling in traffic is unavoidable; deliberate idling for an hour is not free.",
+  },
+  {
+    q: "How much CO2 does idling produce?",
+    a: "About 2.31 kg per litre of petrol and 2.68 kg per litre of diesel. A 2.0 L petrol car idling two hours a week for a year burns roughly 125 litres and produces about 288 kg of CO2.",
+  },
+  {
+    q: "Do trucks idle more than cars?",
+    a: "Yes, often for cab heating, cooling or refrigeration. That is why auxiliary power units and cab heaters exist. A heavy truck engine can burn 3 to 5 litres an hour at idle, which is a serious cost over a year.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: idling reduction", url: "https://afdc.energy.gov/conserve/idle_reduction.html" },
+  { label: "US EPA: idle reduction", url: "https://www.epa.gov/smartway/idle-reduction" },
+  { label: "Argonne National Laboratory: idling research", url: "https://www.anl.gov/energy-systems" },
+];
+---
+
+<CalcPage calc={calc} lead="Idling burns fuel to go nowhere. Estimate the litres, money and CO2 from engine size and hours, for a car, van or truck." faqs={faqs} sources={sources}>
+  <h2>The estimate</h2>
+  <p>
+    <strong>Fuel per hour ≈ 0.6 × engine size in litres.</strong> Multiply by hours to get litres, then by the fuel price for
+    money, and by 2.31 kg (petrol) or 2.68 kg (diesel) for CO2.
+  </p>
+  <p>
+    Example: a 2.0 L petrol car idling 30 minutes a day, five days a week. That is 130 hours a year, about 156 litres, roughly
+    <strong>$265</strong> at $1.70 a litre and 360 kg of CO2. For nothing.
+  </p>
+
+  <h2>Who idles, and why it adds up</h2>
+  <table>
+    <thead><tr><th scope="col">Situation</th><th scope="col">Typical idle</th><th scope="col">Annual fuel</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">School pickup, 20 min/day</th><td>~87 h</td><td>~105 L (2.0 L engine)</td></tr>
+      <tr><th scope="row">Drive-through lunch, 15 min/day</th><td>~65 h</td><td>~78 L</td></tr>
+      <tr><th scope="row">Van driver warming up, 1 h/day</th><td>~260 h</td><td>~468 L (3.0 L engine)</td></tr>
+      <tr><th scope="row">Truck cab, 8 h/day</th><td>~2,080 h</td><td>~7,500 L (6.0 L engine)</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Illustrative, using the 0.6 L/h per litre rule. Real figures vary with temperature, accessories and engine management.</p>
+
+  <h2>When idling is unavoidable</h2>
+  <p>
+    Traffic lights, gridlock and defrosting a frozen windscreen are legitimate. The waste is the deliberate idle: waiting in a
+    car park with the engine running, warming up for 20 minutes, or leaving a diesel running “because it is better for the
+    turbo”. Modern engines do not need long warm-ups; gentle driving warms them faster and more efficiently.
+  </p>
+  <p>
+    In cold weather, scrapers and gloves beat a 15-minute idle. In hot weather, park in the shade and open the windows first.
+    For work vehicles, an auxiliary heater or battery-powered cooler can replace hours of engine idling.
+  </p>
+
+  <h2>The rule of thumb for switching off</h2>
+  <p>
+    If you will be stationary for more than about a minute, switching off is usually the better choice. Modern starters and
+    batteries are designed for it. Do not switch off while moving or at a light you expect to clear immediately; the point is
+    to avoid long, pointless idles, not to turn every pause into a restart.
+  </p>
+  <p>
+    See the effect on the rest of your fuel bill with the <a href="/monthly-fuel-cost/">monthly fuel calculator</a>, or the
+    emissions in the <a href="/co2-emissions-calculator/">CO2 calculator</a>. For work vehicles, the
+    <a href="/truck-fuel-calculator/">truck fuel calculator</a> includes the cost per run.
+  </p>
+</CalcPage>

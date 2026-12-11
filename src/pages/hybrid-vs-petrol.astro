@@ -1,0 +1,81 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("hybrid-vs-petrol");
+
+const faqs = [
+  {
+    q: "Does a hybrid really save money?",
+    a: "It can, if you drive enough miles and the price premium is small. A hybrid that improves from 32 to 50 MPG saves about $394 a year at 12,000 miles and $3.50 a gallon. A $3,000 premium then takes about 7.6 years to pay back in fuel alone.",
+  },
+  {
+    q: "Are hybrids better in town or on the motorway?",
+    a: "Town. A conventional hybrid recovers braking energy and runs on electricity at low speed, which helps most in stop-start traffic. At a steady motorway cruise the engine does most of the work and the advantage over a modern petrol car shrinks.",
+  },
+  {
+    q: "What is the difference between a hybrid and a plug-in hybrid?",
+    a: "A conventional hybrid charges itself from the engine and braking; you never plug it in. A plug-in hybrid has a larger battery and a charging port, and can cover 20 to 60 miles on electricity alone. Its real-world economy depends heavily on how often you charge it.",
+  },
+  {
+    q: "Do hybrids need expensive maintenance?",
+    a: "Not usually. They have no conventional starter motor or alternator, and brake pads last longer because regenerative braking does much of the slowing. The battery is warrantied for 8 to 10 years in most markets, and failures are uncommon but expensive outside warranty.",
+  },
+  {
+    q: "Should I count the resale value?",
+    a: "Yes, if you want the full picture. Hybrids often hold value well, which can reduce the effective premium. This calculator covers fuel savings and payback only; add insurance, servicing and resale separately.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: hybrid and electric vehicles", url: "https://afdc.energy.gov/vehicles/hybrid_electric.html" },
+  { label: "US EPA: fuel economy", url: "https://www.fueleconomy.gov/" },
+];
+---
+
+<CalcPage calc={calc} lead="See the yearly fuel saving from a hybrid and how long the price premium takes to pay back at your mileage. Change any number to test the claim." faqs={faqs} sources={sources}>
+  <h2>The payback calculation</h2>
+  <p>
+    <strong>Annual saving = (miles ÷ petrol MPG − miles ÷ hybrid MPG) × fuel price.</strong>
+    <strong>Payback = price premium ÷ annual saving.</strong>
+  </p>
+  <p>
+    Example: 12,000 miles, 32 MPG petrol, 50 MPG hybrid, $3.50 a gallon, $3,000 premium. Petrol costs $1,313 a year; the
+    hybrid costs $840. The saving is $473, and the premium takes <strong>6.3 years</strong> to repay in fuel alone.
+  </p>
+
+  <h2>When the maths works</h2>
+  <table>
+    <thead><tr><th scope="col">Miles per year</th><th scope="col">Saving at $3.50/gal</th><th scope="col">Payback on $3,000</th></tr></thead>
+    <tbody>
+      <tr><td class="num">6,000</td><td class="num">$236</td><td>12.7 years</td></tr>
+      <tr><td class="num">12,000</td><td class="num">$473</td><td>6.3 years</td></tr>
+      <tr><td class="num">18,000</td><td class="num">$709</td><td>4.2 years</td></tr>
+      <tr><td class="num">25,000</td><td class="num">$985</td><td>3.0 years</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Assumes 32 MPG petrol, 50 MPG hybrid and a $3,000 premium. A smaller premium or a larger MPG gap shortens payback quickly.</p>
+
+  <h2>The MPG gap is not the whole story</h2>
+  <p>
+    Hybrids often come with a different engine, transmission and trim, so the comparison is rarely apples to apples. A hybrid
+    may also have lower servicing costs and stronger resale, which improves the case beyond fuel. On the other side, a hybrid
+    version can weigh more and feel slower, and the extra complexity is one more thing to repair later.
+  </p>
+  <p>
+    If most of your driving is short urban trips, the hybrid advantage is real. If most is a steady 70 mph motorway cruise,
+    the gap narrows and a efficient petrol or diesel may be the better buy.
+  </p>
+
+  <h2>Plug-in hybrids need a different question</h2>
+  <p>
+    A plug-in hybrid only delivers its headline economy if you charge it regularly. Driven without charging, a heavy PHEV can
+    use more fuel than the petrol car it replaced. Before comparing, estimate how many of your daily trips fit inside its
+    electric range. The <a href="/ev-vs-petrol/">EV vs petrol calculator</a> is the right tool if you can charge at home and
+    most journeys are short.
+  </p>
+  <p>
+    For the annual fuel bill on its own, use the <a href="/monthly-fuel-cost/">monthly fuel calculator</a>. For the full
+    ownership picture, the <a href="/cost-per-mile/">cost per mile calculator</a> includes insurance and depreciation.
+  </p>
+</CalcPage>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { guides, site } from "../../data/site";
+import { breadcrumbSchema, organizationSchema, websiteSchema } from "../../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Guides", path: "/guides/" },
+];
+const schema = [
+  organizationSchema,
+  websiteSchema,
+  breadcrumbSchema(crumbs),
+  {
+    "@type": "CollectionPage",
+    name: "Fuel and running cost guides",
+    url: `${site.url}/guides/`,
+    hasPart: guides.map((g) => ({ "@type": "Article", headline: g.title, url: `${site.url}/guides/${g.slug}/` })),
+  },
+];
+---
+
+<BaseLayout title="Fuel Guides: Economy, Costs and EV Running Costs" description="Plain-English guides to fuel economy, MPG conversions, trip costs, EV charging and the real cost of running a car. Formulas and sources included." path="/guides/" schema={schema}>
+  <div class="wrap hub-head">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">Guides</p>
+    <h1>Short guides, honest numbers</h1>
+    <p class="lead">
+      No “10 secret tricks”. Just the formulas, the benchmark ranges and the trade-offs that actually change what you spend.
+      Every guide links to a calculator so you can use your own figures.
+    </p>
+  </div>
+
+  <div class="wrap search-section">
+    <label for="guide-search" class="sr-only">Search guides</label>
+    <input type="search" id="guide-search" placeholder="Search guides…" aria-label="Search guides" class="search-input" />
+    <p id="guide-search-results" class="search-results"></p>
+  </div>
+
+  <div class="wrap">
+    <div class="guide-list">
+      {guides.map((g, i) => (
+        <a class="gl" href={`/guides/${g.slug}/`}>
+          <span class="gl-num">{String(i + 1).padStart(2, "0")}</span>
+          <span class="gl-body">
+            <span class="gl-topic">{g.topic} · {g.minutes} min</span>
+            <span class="gl-title">{g.h1}</span>
+            <span class="gl-excerpt">{g.excerpt}</span>
+          </span>
+          <span class="gl-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .hub-head { padding-top: 1.5rem; max-width: 54rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 1rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0; max-width: 62ch; }
+  .guide-list { margin-top: 2.5rem; border-top: 2px solid var(--color-ink); }
+  .gl { display: grid; grid-template-columns: 3rem 1fr 2rem; gap: 1.2rem; align-items: start; padding: 1.5rem 0.2rem; border-bottom: 1px solid var(--color-line); text-decoration: none; color: var(--color-ink); }
+  .gl:hover .gl-title { color: var(--color-green); text-decoration: underline; }
+  .gl-num { font-family: var(--font-display); color: #a39a87; font-size: 1.1rem; padding-top: 0.15rem; }
+  .gl-body { display: flex; flex-direction: column; gap: 0.3rem; }
+  .gl-topic { font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; color: var(--color-green); }
+  .gl-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+  .gl-excerpt { font-size: 0.9rem; color: var(--color-ink-soft); max-width: 70ch; }
+  .gl-arrow { font-size: 1.2rem; color: var(--color-green); padding-top: 0.5rem; }
+  @media (max-width: 560px) {
+    .gl { grid-template-columns: 2rem 1fr; gap: 0.7rem; }
+    .gl-arrow { display: none; }
+    .gl-title { font-size: 1.2rem; }
+  }
+  .search-section { margin: 2rem auto 1.5rem; max-width: 42rem; }
+  .search-input { width: 100%; max-width: 42rem; padding: 0.8rem 1rem; border: 1px solid var(--color-line); border-radius: 0.5rem; font-size: 1rem; background: #fffdf7; color: var(--color-ink); box-sizing: border-box; }
+  .search-input:focus { outline: none; border-color: var(--color-green); box-shadow: 0 0 0 3px rgba(8,61,43,0.1); }
+  .search-results { margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-ink-soft); min-height: 1.2rem; }
+</style>
+
+<script>
+  (function () {
+    const input = document.getElementById('guide-search') as HTMLInputElement;
+    const results = document.getElementById('guide-search-results') as HTMLElement;
+    const items = document.querySelectorAll('.gl');
+
+    function updateCount(visible: number) {
+      results.textContent = visible === items.length ? '' : visible + ' of ' + items.length + ' results';
+    }
+
+    input.addEventListener('input', function () {
+      const term = this.value.toLowerCase().trim();
+      let visible = 0;
+
+      items.forEach(function (item) {
+        const el = item as HTMLElement;
+        const topic = (item.querySelector('.gl-topic')?.textContent || '').toLowerCase();
+        const title = (item.querySelector('.gl-title')?.textContent || '').toLowerCase();
+        const excerpt = (item.querySelector('.gl-excerpt')?.textContent || '').toLowerCase();
+        const match = term === '' || topic.includes(term) || title.includes(term) || excerpt.includes(term);
+        el.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+
+      updateCount(visible);
+    });
+  })();
+</script>

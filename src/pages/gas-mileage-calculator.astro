@@ -1,0 +1,78 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("gas-mileage-calculator");
+
+const faqs = [
+  {
+    q: "How do I compare the gas cost of two cars?",
+    a: "Divide your annual miles by each car's MPG, then multiply by the fuel price. The difference is the yearly fuel saving. A car going from 28 to 45 MPG saves about $472 a year at 12,000 miles and $3.50 a gallon.",
+  },
+  {
+    q: "Is a 5 MPG improvement always the same saving?",
+    a: "No. MPG is not linear. Going from 15 to 20 MPG saves 1.67 gallons per 100 miles; going from 45 to 50 saves only 0.22. The lower the starting MPG, the bigger the benefit from each extra mile per gallon.",
+  },
+  {
+    q: "Should I compare MPG or yearly cost?",
+    a: "Yearly cost. It captures your mileage and local fuel price, and it avoids the non-linear MPG trap. The sticker MPG is useful for a quick class comparison, not for a household budget.",
+  },
+  {
+    q: "Does the calculator include insurance or depreciation?",
+    a: "No. It compares fuel only. Two cars with the same fuel cost can differ by thousands in insurance, servicing and depreciation. Use the cost per mile calculator for the full picture.",
+  },
+  {
+    q: "How much does a hybrid save over a petrol car?",
+    a: "At 12,000 miles a year, going from 32 to 50 MPG saves roughly $473 at $3.50 a gallon. Whether that repays the hybrid premium depends on the price gap and how long you keep the car.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: compare cars", url: "https://www.fueleconomy.gov/feg/findacar.shtml" },
+  { label: "US EPA: fuel economy", url: "https://www.epa.gov/fuel-economy" },
+];
+---
+
+<CalcPage calc={calc} lead="Two cars, one annual mileage. Compare their real yearly fuel cost and five-year spend, not just the badge MPG." faqs={faqs} sources={sources}>
+  <h2>The comparison formula</h2>
+  <p>
+    <strong>Annual fuel cost = annual miles ÷ MPG × fuel price.</strong> Do it for both cars and subtract. The result is the
+    amount you save or spend each year by choosing one over the other.
+  </p>
+  <p>
+    Example: 12,000 miles at $3.50 a gallon. Car A at 28 MPG uses 429 gallons and costs $1,500. Car B at 45 MPG uses 267
+    gallons and costs $933. Car B saves <strong>$567 a year</strong>, or $2,835 over five years at today's prices.
+  </p>
+
+  <h2>Why MPG comparisons mislead</h2>
+  <table>
+    <thead><tr><th scope="col">Change</th><th scope="col">Gallons saved per 100 miles</th><th scope="col">Annual saving*</th></tr></thead>
+    <tbody>
+      <tr><td>15 → 20 MPG</td><td class="num">1.67</td><td class="num">$700</td></tr>
+      <tr><td>20 → 25 MPG</td><td class="num">1.00</td><td class="num">$420</td></tr>
+      <tr><td>30 → 35 MPG</td><td class="num">0.48</td><td class="num">$200</td></tr>
+      <tr><td>45 → 50 MPG</td><td class="num">0.22</td><td class="num">$93</td></tr>
+    </tbody>
+  </table>
+  <p class="note">*12,000 miles at $3.50 a gallon. The same nominal 5 MPG improvement is worth seven times more at the thirsty end.</p>
+
+  <h2>What to compare before you buy</h2>
+  <ol>
+    <li><strong>Same driving mix.</strong> A city-heavy driver should use city figures, not the combined sticker.</li>
+    <li><strong>Same fuel.</strong> Diesel and premium petrol change the price side of the equation.</li>
+    <li><strong>Same size and purpose.</strong> A small hatchback beating a large SUV on fuel is not a useful insight.</li>
+    <li><strong>Total cost.</strong> Insurance, tax, servicing, tyres and depreciation can outweigh a fuel gap.</li>
+  </ol>
+  <p>
+    Use the <a href="/cost-per-mile/">cost per mile calculator</a> for the full ownership comparison, and the
+    <a href="/hybrid-vs-petrol/">hybrid vs petrol calculator</a> if one of the cars is electrified. For a single trip, the
+    <a href="/fuel-cost-calculator/">fuel cost calculator</a> is quicker.
+  </p>
+
+  <h2>The test-drive tip that saves money</h2>
+  <p>
+    Ask for the trip computer's long-term average, not the reset-after-test-drive figure. A dealer can make any car look
+    efficient for ten minutes. If the car has a servicing app or onboard log, check the average over several thousand miles.
+    That number, plus your own mileage and fuel price, is worth more than any brochure claim.
+  </p>
+</CalcPage>

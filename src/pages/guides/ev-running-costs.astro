@@ -1,0 +1,106 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("ev-running-costs");
+
+const faqs = [
+  {
+    q: "How much does an EV cost per mile?",
+    a: "At 30 kWh/100 miles and $0.17/kWh, about 5.1 cents a mile before charging losses, or roughly 5.7 cents with 90% efficiency. At a $0.50/kWh rapid charger, the same car costs about 16.7 cents a mile.",
+  },
+  {
+    q: "Is an EV cheaper than a petrol car?",
+    a: "Per mile, almost always when charging at home. A 32 MPG petrol car at $3.50 a gallon costs about 10.9 cents a mile in fuel. The gap narrows or disappears if you rely on public rapid charging, and the purchase price can still favour petrol.",
+  },
+  {
+    q: "Do EVs need servicing?",
+    a: "Less routine servicing: no engine oil, oil filter, spark plugs or exhaust. They still need tyres, brake fluid, cabin filters, coolant and suspension work. Brakes often last longer because regenerative braking does much of the slowing.",
+  },
+  {
+    q: "How much does a home charger cost?",
+    a: "A wallbox and installation commonly cost $500 to $1,500 before any local incentives, depending on the electrical work needed. If you already have a suitable outlet, a slower Level 1 or Level 2 setup can be cheaper.",
+  },
+  {
+    q: "Does fast charging damage the battery?",
+    a: "Occasional rapid charging is fine; batteries are designed for it. Frequent rapid charging to 100% in high heat can accelerate wear. For daily use, follow the manufacturer's recommended charge limit, often 80%.",
+  },
+];
+
+const sources = [
+  { label: "US EIA: electric power monthly", url: "https://www.eia.gov/electricity/monthly/" },
+  { label: "US DOE: charging at home", url: "https://afdc.energy.gov/fuels/electricity_charging_home.html" },
+  { label: "US EPA: electric vehicle fuel economy", url: "https://www.fueleconomy.gov/feg/evtech.shtml" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    The cheap electric mile is real, but it is not automatic. An EV charged at home on an off-peak tariff can cost a quarter
+    of a petrol car per mile. The same EV fed only by public rapid chargers can cost more than a efficient hybrid. Where you
+    plug in decides the answer.
+  </p>
+
+  <h2>The arithmetic</h2>
+  <p>
+    <strong>Cost per mile = kWh per mile × price per kWh ÷ charging efficiency.</strong> A car using 30 kWh per 100 miles uses
+    0.30 kWh per mile. At $0.17/kWh and 90% efficiency, that is 0.30 × 0.17 ÷ 0.90 = <strong>5.7 cents</strong>.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Charging</th><th scope="col">Price/kWh</th><th scope="col">Cost per mile*</th><th scope="col">12,000 miles</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Home, off-peak</th><td>$0.09</td><td class="num">3.0¢</td><td class="num">$360</td></tr>
+        <tr><th scope="row">Home, standard</th><td>$0.17</td><td class="num">5.7¢</td><td class="num">$680</td></tr>
+        <tr><th scope="row">Public AC</th><td>$0.30</td><td class="num">10.0¢</td><td class="num">$1,200</td></tr>
+        <tr><th scope="row">Public rapid DC</th><td>$0.50</td><td class="num">16.7¢</td><td class="num">$2,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">*At 30 kWh/100 miles and 90% charging efficiency. Petrol comparison: 32 MPG at $3.50/gal is 10.9¢ a mile, or $1,313 a year.</p>
+
+  <h2>The efficiency number that matters</h2>
+  <p>
+    EVs are rated in kWh per 100 miles (US) or kWh per 100 km (metric). Smaller, lighter cars sit around 25 to 30 kWh/100
+    miles; large SUVs and pickups can exceed 40. That difference matters more than the electricity price in many comparisons,
+    because a thirsty EV on cheap power can cost as much as an efficient one on expensive power.
+  </p>
+  <p>
+    Use the <a href="/ev-vs-petrol/">EV vs petrol calculator</a> with your own kWh/100 miles, not a generic figure. The
+    <a href="/ev-charging-cost/">charging cost calculator</a> handles a single session, including time and range added.
+  </p>
+
+  <h2>Costs beyond energy</h2>
+  <ul>
+    <li><strong>Purchase price or lease.</strong> Usually the largest line, and the one that decides the total.</li>
+    <li><strong>Insurance.</strong> Often higher than a comparable petrol car because of repair costs and battery risk.</li>
+    <li><strong>Tyres.</strong> EVs are heavy and have instant torque, so tyres can wear faster.</li>
+    <li><strong>Home charger.</strong> $500 to $1,500 installed, before incentives.</li>
+    <li><strong>Servicing.</strong> Lower routine cost, but not zero.</li>
+    <li><strong>Depreciation.</strong> Improving, but still significant and model-dependent.</li>
+  </ul>
+  <p>
+    The <a href="/cost-per-mile/">cost per mile calculator</a> puts all of this in one number. Energy savings alone rarely
+    justify a new car; they improve a case that already works on other grounds.
+  </p>
+
+  <h2>Winter and high speed</h2>
+  <p>
+    Cold weather can add 15 to 30% to EV energy use, more on short trips where the cabin has to be heated from scratch. At a
+    steady 75 mph, range falls faster than in a petrol car because there is no waste heat to reuse and drag dominates. Plan
+    winter journeys with a bigger buffer, and pre-condition the cabin while plugged in if your car supports it.
+  </p>
+
+  <h2>A fair comparison checklist</h2>
+  <ol>
+    <li>Use your real electricity price, including standing charges if you switch tariffs.</li>
+    <li>Use your real petrol or diesel price, not last year's.</li>
+    <li>Include charging losses: 90% is a reasonable default for home AC.</li>
+    <li>Compare the same size and equipment, not a small EV with a large SUV.</li>
+    <li>Add insurance, tyres and depreciation before declaring a winner.</li>
+  </ol>
+  <p>
+    For hybrids, the <a href="/hybrid-vs-petrol/">hybrid vs petrol calculator</a> is the closer comparison. For the full annual
+    bill, read <a href="/guides/cost-to-run-a-car/">what it costs to run a car</a>.
+  </p>
+</GuidePage>

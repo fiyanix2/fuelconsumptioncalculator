@@ -1,0 +1,103 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("mpg-calculator");
+
+const faqs = [
+  {
+    q: "How do I calculate MPG?",
+    a: "Divide the miles driven by the gallons used. If you drove 312 miles and filled 9.8 gallons, your car returned 31.8 MPG. Use the same fill level each time: fill to the first click, reset the trip, then fill to the first click again.",
+  },
+  {
+    q: "What is a good MPG?",
+    a: "For a new petrol car in mixed driving, 30 to 40 US MPG is solid. Compact cars often reach 33 to 40, hybrids 45 to 57, and large pickups or SUVs 18 to 24. A car returning 28 MPG is not automatically bad if it is a large estate or an older model.",
+  },
+  {
+    q: "Why is my dashboard MPG higher than my calculated MPG?",
+    a: "Trip computers often round in the manufacturer's favour and can be optimistic by 3 to 10%. They may also ignore idling and cold starts, or use an estimated fuel density. The pump and the odometer are the honest pair.",
+  },
+  {
+    q: "Does driving faster improve MPG?",
+    a: "Up to a point, then it gets worse. Most cars are most efficient at roughly 45 to 60 mph. Above that, aerodynamic drag rises quickly and MPG falls. Use the speed vs fuel economy calculator to price the trade-off for your car.",
+  },
+  {
+    q: "Can I calculate MPG from a partial fill-up?",
+    a: "Yes, if you record the exact gallons added and the miles since the last fill, provided both fills reached the same level. A partial fill followed by a different partial fill will distort the result.",
+  },
+];
+
+const sources = [
+  { label: "US EPA: fuel economy testing", url: "https://www.epa.gov/fuel-economy" },
+  { label: "fueleconomy.gov: compare cars", url: "https://www.fueleconomy.gov/feg/findacar.shtml" },
+  { label: "US DOE: driving more efficiently", url: "https://www.fueleconomy.gov/feg/driveHabits.jsp" },
+];
+---
+
+<CalcPage calc={calc} lead="Distance and gallons are enough. This MPG calculator gives your real miles per gallon, the L/100km equivalent and the cost of every mile." faqs={faqs} sources={sources}>
+  <h2>How to calculate MPG, step by step</h2>
+  <ol>
+    <li>Fill the tank until the pump clicks once. Note the odometer, or reset the trip meter.</li>
+    <li>Drive normally until the next fill-up. Do not stretch it to empty just to make the numbers look neat.</li>
+    <li>Fill to the first click again. Write down the gallons on the receipt.</li>
+    <li>Divide miles by gallons. That is your MPG for that tank.</li>
+  </ol>
+  <p>
+    Example: 347 miles ÷ 11.2 gallons = <strong>31.0 MPG</strong>. Divide 235.2 by 31.0 to get 7.59 L/100km. If fuel is
+    $3.50 a gallon, each mile costs 3.50 ÷ 31.0 = <strong>11.3 cents</strong>.
+  </p>
+
+  <h2>MPG in both gallons</h2>
+  <p>
+    American and British gallons are different, and that is why a car can look 20% more efficient in a UK review. One US
+    gallon is 3.785 litres; one imperial gallon is 4.546 litres. To convert US MPG to UK MPG, multiply by 1.201. To go the
+    other way, multiply UK MPG by 0.833.
+  </p>
+  <table>
+    <thead><tr><th scope="col">US MPG</th><th scope="col">UK MPG</th><th scope="col">L/100km</th><th scope="col">km/L</th></tr></thead>
+    <tbody>
+      <tr><td class="num">20</td><td class="num">24.0</td><td class="num">11.76</td><td class="num">8.50</td></tr>
+      <tr><td class="num">30</td><td class="num">36.0</td><td class="num">7.84</td><td class="num">12.75</td></tr>
+      <tr><td class="num">40</td><td class="num">48.0</td><td class="num">5.88</td><td class="num">17.01</td></tr>
+      <tr><td class="num">50</td><td class="num">60.0</td><td class="num">4.70</td><td class="num">21.26</td></tr>
+      <tr><td class="num">60</td><td class="num">72.1</td><td class="num">3.92</td><td class="num">25.51</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why real-world MPG is lower than the sticker</h2>
+  <p>
+    Official tests are repeatable by design: controlled temperatures, moderate acceleration, no wind, no passengers, no air
+    conditioning. Real driving adds all of those. The gap is typically 10 to 25%, and it grows in winter, in town, and at
+    sustained high speed. A car rated at 35 MPG that returns 30 MPG in mixed driving is normal, not broken.
+  </p>
+  <p>
+    The opposite also happens. A long, steady motorway run at 55 to 60 mph can beat the official combined figure, especially
+    in a modern turbocharged car with a tall top gear. That is why one number never tells the whole story.
+  </p>
+
+  <h2>What a sudden MPG drop means</h2>
+  <p>Before you book a garage visit, rule out the cheap causes:</p>
+  <ul>
+    <li><strong>Tyre pressure.</strong> Check when cold. A 10 psi shortfall can cost 2 to 3%.</li>
+    <li><strong>Season.</strong> Winter blends and cold starts commonly cost 10 to 20%.</li>
+    <li><strong>Driving pattern.</strong> More short trips, more traffic, more idling.</li>
+    <li><strong>Load.</strong> Roof bars, a full boot, a trailer, or four adults.</li>
+    <li><strong>Mechanical causes.</strong> A sticking brake, a failed thermostat, a dirty airflow sensor or a worn spark plug.</li>
+  </ul>
+  <p>
+    If the drop persists for three tanks with the same routes and weather, get it checked. The <a href="/guides/reduce-fuel-consumption/">fuel-saving guide</a>
+    covers the fixes that are worth the effort.
+  </p>
+
+  <h2>MPG vs L/100km: which is more useful?</h2>
+  <p>
+    For comparing two cars, L/100km is fairer because it is linear: 5 L/100km uses exactly half of 10 L/100km over the same
+    distance. MPG is not linear, so the jump from 15 to 20 MPG saves much more fuel than the jump from 45 to 50 MPG. If you
+    are shopping, use the <a href="/gas-mileage-calculator/">mileage comparison calculator</a> to see the yearly cost rather
+    than the badge number.
+  </p>
+  <p>
+    For a full unit conversion table, use the <a href="/fuel-unit-converter/">MPG converter</a>. For trip planning, the
+    <a href="/trip-fuel-calculator/">trip fuel calculator</a> turns MPG into gallons, fill-ups and dollars.
+  </p>
+</CalcPage>

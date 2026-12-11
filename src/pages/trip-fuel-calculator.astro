@@ -1,0 +1,88 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("trip-fuel-calculator");
+
+const faqs = [
+  {
+    q: "How much fuel do I need for a 500-mile trip?",
+    a: "Divide the distance by your MPG. At 30 MPG, 500 miles needs 16.7 gallons. At 20 MPG it needs 25 gallons. Use a real motorway figure, not a city one, and add 10% for detours and headwinds.",
+  },
+  {
+    q: "How many fill-ups will I need?",
+    a: "Divide the fuel needed by your tank size. A 500-mile trip at 30 MPG needs 16.7 gallons; with a 14-gallon tank that is 1.2 tankfuls, so one fuel stop if you leave full. The calculator shows the stops to plan for, not the number of tankfuls.",
+  },
+  {
+    q: "Should I plan stops around cheap fuel?",
+    a: "Sometimes. Motorway service stations often charge a premium of 10 to 20%. A short detour to a supermarket station can pay for itself, but not if it adds 20 miles. Compare the detour cost with the saving on the fill.",
+  },
+  {
+    q: "Does a full tank make the car less efficient?",
+    a: "Slightly. A full 50-litre tank weighs about 37 kg, which is a small effect on a 1,500 kg car. The bigger benefit of filling up is fewer stops and usually a lower price per litre at a supermarket. Do not carry a full tank for weeks of short trips.",
+  },
+  {
+    q: "How accurate is the range estimate?",
+    a: "Treat it as a guide. Range computers use recent driving, so a fast motorway stint can shrink the estimate quickly. Plan to refuel at around a quarter tank, especially in rural areas or at night.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: fuel economy trip tips", url: "https://www.fueleconomy.gov/feg/driveHabits.jsp" },
+  { label: "US EIA: fuel prices", url: "https://www.eia.gov/petroleum/gasdiesel/" },
+];
+---
+
+<CalcPage calc={calc} lead="Fuel needed, fill-ups, range and total cost before you set off. Enter your real economy and tank size, and plan the stops instead of hoping." faqs={faqs} sources={sources}>
+  <h2>The three numbers that plan a trip</h2>
+  <p>
+    <strong>Fuel = distance ÷ MPG</strong> in US units, or <strong>fuel = L/100km × km ÷ 100</strong> in metric. Tank range
+    is tank size ÷ consumption. Fill-ups are fuel needed ÷ tank size.
+  </p>
+  <p>
+    Example: 620 miles, 28 MPG, 15-gallon tank. Fuel needed is 22.1 gallons, range is 420 miles, and you need one stop if
+    you leave full. At $3.50 a gallon the fuel costs $77.50.
+  </p>
+
+  <h2>Plan the stops, not just the gallons</h2>
+  <p>
+    A 420-mile range sounds comfortable until you add a headwind, a mountain pass and a family that needs a break every two
+    hours. Most drivers refuel between 300 and 350 miles on a long trip, which leaves a buffer without wasting time. If you
+    are crossing sparse country, fill at half a tank rather than a quarter.
+  </p>
+  <table>
+    <thead><tr><th scope="col">Trip</th><th scope="col">Economy</th><th scope="col">Fuel</th><th scope="col">Stops with a 15 gal tank</th></tr></thead>
+    <tbody>
+      <tr><td>300 mi</td><td>30 MPG</td><td>10.0 gal</td><td class="num">0</td></tr>
+      <tr><td>500 mi</td><td>30 MPG</td><td>16.7 gal</td><td class="num">1</td></tr>
+      <tr><td>800 mi</td><td>30 MPG</td><td>26.7 gal</td><td class="num">1</td></tr>
+      <tr><td>500 mi</td><td>18 MPG</td><td>27.8 gal</td><td class="num">1</td></tr>
+      <tr><td>1,000 mi</td><td>25 MPG</td><td>40.0 gal</td><td class="num">2</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why long trips beat the official figure, or miss it</h2>
+  <p>
+    A steady motorway run at 55 to 65 mph is close to a car's sweet spot, so some cars beat their combined rating on a long
+    trip. But at 80 mph, with a roof box, four people and the air conditioning on, the same car can miss by 25%. Speed is the
+    biggest lever: drag rises with the square of velocity.
+  </p>
+  <p>
+    Use the <a href="/speed-vs-fuel-economy/">speed vs fuel economy calculator</a> to see what 10 mph is worth on your route.
+    For a trailer, use the <a href="/towing-fuel-calculator/">towing calculator</a>; for a motorhome, the
+    <a href="/motorhome-fuel-calculator/">motorhome calculator</a>.
+  </p>
+
+  <h2>What to add to the estimate</h2>
+  <ul>
+    <li><strong>10% buffer</strong> for detours, traffic and the last few miles looking for a station.</li>
+    <li><strong>Cold weather:</strong> add 10 to 20% in winter, especially for short first legs.</li>
+    <li><strong>Load:</strong> four adults and a full boot can cost 5 to 10%.</li>
+    <li><strong>Altitude and hills:</strong> climbs cost more than descents return, even in a hybrid.</li>
+    <li><strong>Air conditioning:</strong> budget 5 to 10% on a hot motorway run.</li>
+  </ul>
+  <p>
+    For the money alone, the <a href="/fuel-cost-calculator/">fuel cost calculator</a> includes a passenger split. For the
+    annual picture, see the <a href="/monthly-fuel-cost/">monthly fuel budget</a>.
+  </p>
+</CalcPage>

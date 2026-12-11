@@ -1,0 +1,86 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("l-100km-calculator");
+
+const faqs = [
+  {
+    q: "How do I calculate L/100km?",
+    a: "Divide the litres used by the kilometres driven, then multiply by 100. For 450 km on 31.5 litres: 31.5 ÷ 450 × 100 = 7.0 L/100km. The calculator also shows the US and UK MPG and km/L equivalents.",
+  },
+  {
+    q: "What is a good L/100km?",
+    a: "About 5 to 7 L/100km is good for a modern petrol car in mixed driving. Small cars can reach 4.5 to 5.5, hybrids 4 to 5, and large SUVs or pickups 10 to 13. A diesel mid-size car often sits around 5 to 6.5 L/100km.",
+  },
+  {
+    q: "Why is lower better for L/100km but higher better for MPG?",
+    a: "L/100km measures fuel consumed per distance, so less is better. MPG measures distance covered per unit of fuel, so more is better. They are reciprocal measures, not two versions of the same direction.",
+  },
+  {
+    q: "How do I convert L/100km to MPG?",
+    a: "Divide 235.2 by the L/100km figure for US MPG, or 282.5 for UK MPG. For example, 7.5 L/100km is 31.4 US MPG and 37.7 UK MPG. The unit converter does this in both directions.",
+  },
+];
+
+const sources = [
+  { label: "European Environment Agency: car CO2 and fuel data", url: "https://www.eea.europa.eu/en/topics/in-depth/transport" },
+  { label: "US EPA: fuel economy", url: "https://www.epa.gov/fuel-economy" },
+  { label: "UK Department for Transport: vehicle statistics", url: "https://www.gov.uk/government/statistics/vehicle-statistics" },
+];
+---
+
+<CalcPage calc={calc} lead="The metric standard, without the mental arithmetic. Enter kilometres and litres to get L/100km, MPG, km/L and the cost of every 100 km." faqs={faqs} sources={sources}>
+  <h2>The formula</h2>
+  <p>
+    <strong>L/100km = litres ÷ kilometres × 100.</strong> It answers a simple question: how many litres does this car drink
+    to cover 100 km? A lower number is better.
+  </p>
+  <p>
+    The metric figure is convenient for budgeting because it scales directly with distance. If your car uses 7 L/100km and
+    fuel is $1.70 a litre, a 250 km trip uses 17.5 litres and costs $29.75. No gallon conversion, no MPG inversion.
+  </p>
+
+  <h2>Worked example</h2>
+  <p>
+    You record 538 km between fill-ups and the pump delivers 37.4 litres. 37.4 ÷ 538 = 0.0695 L/km. Multiply by 100:
+    <strong>6.95 L/100km</strong>. In US MPG that is 235.2 ÷ 6.95 = <strong>33.8 MPG</strong>. In UK MPG,
+    282.5 ÷ 6.95 = <strong>40.6 MPG</strong>. At $1.65 a litre, 100 km costs <strong>$11.47</strong>.
+  </p>
+
+  <h2>Typical L/100km by vehicle</h2>
+  <table>
+    <thead><tr><th scope="col">Vehicle</th><th scope="col">Typical L/100km</th><th scope="col">US MPG</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">City car / small hatch</th><td class="num">4.5 – 6.0</td><td class="num">39 – 52</td></tr>
+      <tr><th scope="row">Mid-size petrol car</th><td class="num">6.5 – 8.0</td><td class="num">29 – 36</td></tr>
+      <tr><th scope="row">Compact SUV</th><td class="num">7.5 – 9.0</td><td class="num">26 – 31</td></tr>
+      <tr><th scope="row">Hybrid</th><td class="num">4.0 – 5.5</td><td class="num">43 – 59</td></tr>
+      <tr><th scope="row">Large SUV / pickup</th><td class="num">10.0 – 13.0</td><td class="num">18 – 24</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Ranges, not guarantees. A loaded car, a roof box or a cold winter can move any of these by 10 to 25%.</p>
+
+  <h2>Why your figure is higher than the brochure</h2>
+  <p>
+    Official consumption tests are run in a lab-like cycle with moderate speeds and no air conditioning. They are useful for
+    comparing cars, not for predicting your commute. Short trips are the biggest culprit: the engine runs rich while cold,
+    and a 3 km school run may never reach efficient operating temperature.
+  </p>
+  <p>
+    Other common causes: tyre pressure below the door-jamb figure, a roof rack left on all year, repeated hard acceleration,
+    and long idling in traffic. The <a href="/guides/reduce-fuel-consumption/">fuel-saving guide</a> ranks the fixes by
+    realistic impact.
+  </p>
+
+  <h2>L/100km and cost per kilometre</h2>
+  <p>
+    Divide the L/100km figure by 100 and multiply by the price per litre to get cost per km. At 7 L/100km and $1.70/L, that
+    is 7 ÷ 100 × 1.70 = <strong>$0.119 per km</strong>, or about $11.90 per 100 km. Multiply by your annual distance for a
+    fuel budget. The <a href="/monthly-fuel-cost/">monthly fuel cost calculator</a> does it by week and month.
+  </p>
+  <p>
+    If your car displays km/L instead, the <a href="/km-l-calculator/">km/L calculator</a> will convert it. If you think in
+    miles and gallons, start with the <a href="/mpg-calculator/">MPG calculator</a>.
+  </p>
+</CalcPage>

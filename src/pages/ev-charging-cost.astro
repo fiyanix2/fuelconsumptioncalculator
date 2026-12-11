@@ -1,0 +1,77 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("ev-charging-cost");
+
+const faqs = [
+  {
+    q: "How much does it cost to charge an EV?",
+    a: "It depends on battery size, how empty it is and the price per kWh. A 75 kWh battery charged from 20% to 80% needs 45 kWh at the battery, about 50 kWh from the grid, which costs $8.50 at $0.17/kWh or $25 at $0.50/kWh.",
+  },
+  {
+    q: "Why does charging use more energy than the battery holds?",
+    a: "Charging is not perfectly efficient. Some energy is lost as heat in the cable, the onboard charger and the battery. Home AC charging is typically 85 to 92% efficient; DC rapid charging is often a little lower. The calculator applies the efficiency you enter.",
+  },
+  {
+    q: "How long does it take to charge?",
+    a: "Divide the energy drawn from the grid by the charger power. A 50 kWh charge on an 11 kW home wallbox takes about 4.5 hours. The same charge on a 150 kW rapid charger is much faster in theory, but the car's charging curve slows the last 20%.",
+  },
+  {
+    q: "Is it cheaper to charge at home or in public?",
+    a: "Home is usually much cheaper. Public rapid chargers can cost two to three times as much per kWh. If you cannot charge at home, the running cost advantage of an EV shrinks quickly.",
+  },
+  {
+    q: "Should I charge to 100%?",
+    a: "For daily driving, many manufacturers recommend an 80% limit for lithium-ion batteries to reduce wear. Charge to 100% before a long trip. Follow your car's manual rather than a general rule.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: home charging", url: "https://afdc.energy.gov/fuels/electricity_charging_home.html" },
+  { label: "US EIA: electricity prices", url: "https://www.eia.gov/electricity/monthly/" },
+  { label: "US EPA: EV fuel economy", url: "https://www.fueleconomy.gov/feg/evtech.shtml" },
+];
+---
+
+<CalcPage calc={calc} lead="What a charge costs, how much range it adds and how long it takes. Enter battery size, charge window, electricity price and charger power." faqs={faqs} sources={sources}>
+  <h2>The three calculations behind a charge</h2>
+  <p>
+    <strong>Energy added = battery size × (target − start) ÷ 100.</strong>
+    <strong>Grid energy = energy added ÷ charging efficiency.</strong>
+    <strong>Cost = grid energy × price per kWh.</strong> Time is grid energy ÷ charger power.
+  </p>
+  <p>
+    Example: 75 kWh battery, 20% to 80%, 90% efficiency, $0.17/kWh. Energy added is 45 kWh; grid energy is 50 kWh; cost is
+    <strong>$8.50</strong>. At 11 kW, the session takes about 4.5 hours.
+  </p>
+
+  <h2>What each charger type costs</h2>
+  <table>
+    <thead><tr><th scope="col">Charger</th><th scope="col">Typical power</th><th scope="col">Cost per kWh</th><th scope="col">Best for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Home wallbox</th><td>7 – 11 kW</td><td>$0.10 – $0.25</td><td>Overnight charging</td></tr>
+      <tr><th scope="row">Public AC</th><td>7 – 22 kW</td><td>$0.20 – $0.40</td><td>Work, hotels, car parks</td></tr>
+      <tr><th scope="row">Public rapid DC</th><td>50 – 150 kW</td><td>$0.35 – $0.70</td><td>En-route top-ups</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Indicative ranges. Some networks charge per minute or add a session fee, which can matter more than the kWh price on a slow-charging car.</p>
+
+  <h2>Why the last 20% is slow</h2>
+  <p>
+    Rapid charging follows a curve. A car might accept 150 kW at 10%, 80 kW at 60%, and 30 kW at 85%. The battery management
+    system slows the charge to protect the cells. That is why the 10% to 80% window is the practical road-trip habit, and why
+    “0 to 100% in 30 minutes” claims rarely match a real session.
+  </p>
+
+  <h2>Range added is an estimate</h2>
+  <p>
+    The rated range on the screen is not a promise. Cold weather, motorway speed, headwinds, heating and a full car all reduce
+    it. In winter, plan on 70 to 80% of the summer range for the same battery percentage. The range figure in this calculator
+    is linear with charge, which is a reasonable planning approximation but not a guarantee.
+  </p>
+  <p>
+    For the annual energy bill, use the <a href="/ev-vs-petrol/">EV vs petrol calculator</a>. For the full cost of ownership,
+    the <a href="/cost-per-mile/">cost per mile calculator</a> adds insurance, tyres and depreciation.
+  </p>
+</CalcPage>

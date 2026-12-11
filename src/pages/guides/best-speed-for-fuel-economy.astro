@@ -1,0 +1,99 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("best-speed-for-fuel-economy");
+
+const faqs = [
+  {
+    q: "Is 55 mph really the most efficient speed?",
+    a: "It is a useful rule of thumb for most cars, not a law. The efficient band is roughly 45 to 60 mph. A tall-geared sedan may peak near 60; a boxy van or SUV may peak closer to 45. The common pattern is that economy falls quickly above 65.",
+  },
+  {
+    q: "Does slowing from 70 to 60 mph save a lot?",
+    a: "Typically 10 to 15% of fuel on that stretch. On a 300-mile trip at 40 MPG and $3.50 a gallon, that is roughly $4 to $6. The time cost is about 43 minutes. Whether it is worth it depends on how you value the time.",
+  },
+  {
+    q: "Is it dangerous to drive slower than traffic?",
+    a: "Driving far below the flow can be unsafe. The efficient band is usually close to the speed limit on secondary roads and below it on motorways. Match the traffic, keep right, and do not become a rolling chicane to save a few dollars.",
+  },
+  {
+    q: "Does tyre pressure change the best speed?",
+    a: "It changes the baseline, not the shape of the curve much. Correct pressure reduces rolling resistance at all speeds. Under-inflation costs more at low speed proportionally, but the drag penalty at high speed remains the dominant effect.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: driving more efficiently", url: "https://www.fueleconomy.gov/feg/driveHabits.jsp" },
+  { label: "US EPA: fuel economy and speed", url: "https://www.epa.gov/fuel-economy" },
+  { label: "Argonne National Laboratory: vehicle energy research", url: "https://www.anl.gov/energy-systems" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    The best speed for fuel economy is usually somewhere between 45 and 60 mph. That is not a secret tuning trick; it is the
+    point where engine efficiency, gearing and aerodynamic drag balance. Above it, drag wins quickly.
+  </p>
+
+  <h2>Why speed hurts economy</h2>
+  <p>
+    A car faces rolling resistance, which is roughly constant, and aerodynamic drag, which rises with the square of speed.
+    The power needed to overcome drag rises with the cube. At 70 mph, a typical car spends more than half its engine output
+    pushing air. At 50 mph, the share is much smaller. That is why the economy curve is flat at low speed and steep at high
+    speed.
+  </p>
+  <p>
+    Engine efficiency also matters. At very low speed, the engine runs at low load and low efficiency. At moderate speed in a
+    tall gear, it runs near its sweet spot. The result is a broad plateau, not a single magic number.
+  </p>
+
+  <h2>What the curve looks like</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Cruising speed</th><th scope="col">Economy vs 55 mph</th><th scope="col">300-mile fuel</th><th scope="col">Time</th></tr></thead>
+      <tbody>
+        <tr><td>45 mph</td><td>about equal</td><td>~7.4 gal</td><td>6 h 40 m</td></tr>
+        <tr><td>55 mph</td><td>baseline</td><td>7.5 gal</td><td>5 h 27 m</td></tr>
+        <tr><td>65 mph</td><td>−15%</td><td>8.8 gal</td><td>4 h 37 m</td></tr>
+        <tr><td>75 mph</td><td>−26%</td><td>10.1 gal</td><td>4 h 00 m</td></tr>
+        <tr><td>85 mph</td><td>−35%</td><td>11.5 gal</td><td>3 h 32 m</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">
+    Illustrative model for a car returning 40 MPG at 55 mph. Real cars differ; the shape is what matters. Use the
+    <a href="/speed-vs-fuel-economy/">speed calculator</a> with your own baseline.
+  </p>
+
+  <h2>The time-money trade</h2>
+  <p>
+    From 55 to 75 mph on 300 miles, you save about 87 minutes and spend roughly 2.6 extra gallons. At $3.50 a gallon that is
+    about $9, or roughly $6 per hour saved. If your time is worth more, drive faster. If not, the slower speed is the better
+    deal. This is a personal calculation, not a moral one.
+  </p>
+  <p>
+    The trade changes with the car. A pickup or motorhome loses far more at speed, so the effective price of saved time is
+    higher. A slippery sedan loses less, so the time is cheaper. Fuel price scales the money side without changing the time.
+  </p>
+
+  <h2>What matters more than the perfect speed</h2>
+  <ol>
+    <li><strong>Smoothness.</strong> A steady 65 with no surges beats a variable 55 with hard acceleration.</li>
+    <li><strong>Roof load.</strong> A roof box can cost more than 10 mph of speed. Remove it when not in use.</li>
+    <li><strong>Tyre pressure.</strong> Check monthly, when cold. It is free and it affects every mile.</li>
+    <li><strong>Trip planning.</strong> Fewer cold starts and less idling beat a marginal speed change.</li>
+    <li><strong>Route.</strong> A slightly longer route without traffic lights can use less fuel and less time.</li>
+  </ol>
+
+  <h2>How to find your own sweet spot</h2>
+  <p>
+    Pick a familiar route of at least 50 miles. Run it at a steady 60 and record the tank-to-tank figure, then repeat at 70 on
+    a similar day. Two runs will not be perfect science, but they will show your car's slope better than any generic table.
+    Keep the tyre pressure, load and weather as similar as you can.
+  </p>
+  <p>
+    For the money, use the <a href="/fuel-cost-calculator/">fuel cost calculator</a>. For the full list of fuel-saving tactics,
+    read <a href="/guides/reduce-fuel-consumption/">22 ways to reduce fuel consumption</a>.
+  </p>
+</GuidePage>

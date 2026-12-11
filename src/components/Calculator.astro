@@ -1,0 +1,115 @@
+---
+import type { Calculator } from "../data/calculators";
+
+interface Props {
+  calc: Calculator;
+}
+
+const { calc } = Astro.props;
+---
+
+<section class="calc-shell" aria-label={`${calc.name} inputs and results`}>
+  <div class="calc-grid">
+    <form data-calculator={calc.id} class="calc-form" novalidate>
+      <div class="calc-form-head">
+        <span class="calc-form-title">Your numbers</span>
+        <span class="live-dot">Live results</span>
+      </div>
+      <div class="calc-fields">
+        {calc.fields.map((field) => {
+          if (field.type === "checkbox") {
+            return (
+              <div class="field full">
+                <label class="checkbox-row">
+                  <input type="checkbox" name={field.key} id={`${calc.id}-${field.key}`} checked={Boolean(field.default)} />
+                  <span>{field.label}</span>
+                </label>
+              </div>
+            );
+          }
+          if (field.type === "select") {
+            return (
+              <div class:list={["field", { full: field.width === "full" }]}>
+                <label for={`${calc.id}-${field.key}`}>{field.label}</label>
+                <select name={field.key} id={`${calc.id}-${field.key}`}>
+                  {field.options?.map((o) => <option value={o.value} selected={o.value === field.default}>{o.label}</option>)}
+                </select>
+                {field.hint && <p class="hint">{field.hint}</p>}
+              </div>
+            );
+          }
+          return (
+            <div class:list={["field", { full: !field.unitKey }]}>
+              <label for={`${calc.id}-${field.key}`}>{field.label}</label>
+              {field.unitKey ? (
+                <div class="field-unit">
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    name={field.key}
+                    id={`${calc.id}-${field.key}`}
+                    value={String(field.default)}
+                    min={field.min}
+                    max={field.max}
+                    step={field.step ?? "any"}
+                    autocomplete="off"
+                  />
+                  <select name={field.unitKey} aria-label={`Unit for ${field.label.toLowerCase()}`}>
+                    {field.unitOptions?.map((o) => <option value={o.value} selected={o.value === field.default}>{o.label}</option>)}
+                  </select>
+                </div>
+              ) : (
+                <input
+                  type="number"
+                  inputmode="decimal"
+                  name={field.key}
+                  id={`${calc.id}-${field.key}`}
+                  value={String(field.default)}
+                  min={field.min}
+                  max={field.max}
+                  step={field.step ?? "any"}
+                  autocomplete="off"
+                />
+              )}
+              {field.hint && <p class="hint">{field.hint}</p>}
+            </div>
+          );
+        })}
+      </div>
+      <div class="calc-actions">
+        <button type="submit" class="btn btn-primary">Calculate</button>
+        <button type="reset" class="btn-reset">Reset</button>
+      </div>
+    </form>
+    <div class="calc-out">
+      <div data-results aria-live="polite" aria-atomic="true">
+        <p class="result-placeholder">Enter your numbers to see the result.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCalculators } from "../scripts/calcs";
+  initCalculators();
+</script>
+
+<style>
+  .checkbox-row {
+    display: flex !important;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    color: var(--color-ink) !important;
+    margin: 0 !important;
+    cursor: pointer;
+  }
+  .checkbox-row input {
+    width: 1.15rem;
+    height: 1.15rem;
+    min-height: 0;
+    accent-color: var(--color-green);
+    margin: 0;
+  }
+</style>

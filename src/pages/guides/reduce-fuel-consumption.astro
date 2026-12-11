@@ -1,0 +1,125 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("reduce-fuel-consumption");
+
+const faqs = [
+  {
+    q: "What is the single best way to save fuel?",
+    a: "Slow down. Reducing a steady motorway cruise by 10 mph typically saves 10 to 20% of fuel on that stretch, with no purchase and no maintenance. Removing a roof box is the next biggest free win if you use one.",
+  },
+  {
+    q: "Do fuel-saving devices work?",
+    a: "Magnets, vortex generators, acetone additives and plug-in “chips” do not produce repeatable savings in independent testing. A car's engine management already controls fuel mixture far more precisely than any bolt-on can. Save your money for tyres and servicing.",
+  },
+  {
+    q: "Does premium fuel improve economy?",
+    a: "Only if the engine is designed for higher octane and was retarding timing on regular. For most cars, premium costs more without a measurable economy gain. Check the owner's manual; use the octane it specifies.",
+  },
+  {
+    q: "How much does air conditioning cost?",
+    a: "Roughly 5 to 20% in city driving, less at a steady motorway cruise. At high speed, closing the windows and using AC is usually more efficient than open windows, because open windows add drag.",
+  },
+  {
+    q: "Will a clean air filter save fuel?",
+    a: "A little on older cars with carburettors or early fuel injection. Modern engines meter fuel by airflow sensor, so a slightly dirty filter has less effect than the internet suggests. Change it at the service interval anyway.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: driving more efficiently", url: "https://www.fueleconomy.gov/feg/driveHabits.jsp" },
+  { label: "US EPA: fuel economy", url: "https://www.epa.gov/fuel-economy" },
+  { label: "US DOE: vehicle maintenance and fuel economy", url: "https://www.fueleconomy.gov/feg/maintain.jsp" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    Most fuel-saving lists mix real physics with wishful thinking. This one is ranked by realistic impact for a normal driver.
+    The top five are worth more than the next fifteen combined, and none of them require buying a gadget.
+  </p>
+
+  <h2>The ranking</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">#</th><th scope="col">Change</th><th scope="col">Realistic effect</th><th scope="col">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><th scope="row">Reduce motorway speed by 10 mph</th><td>10 – 20%</td><td>Time</td></tr>
+        <tr><td>2</td><th scope="row">Remove roof box or bars</th><td>10 – 25% at speed</td><td>Free</td></tr>
+        <tr><td>3</td><th scope="row">Accelerate and brake smoothly</th><td>10 – 20% urban</td><td>Free</td></tr>
+        <tr><td>4</td><th scope="row">Set tyre pressure correctly</th><td>1 – 3% per 10 psi</td><td>Free</td></tr>
+        <tr><td>5</td><th scope="row">Stop unnecessary idling</th><td>0.6 L/h per litre of engine</td><td>Free</td></tr>
+        <tr><td>6</td><th scope="row">Combine short cold trips</th><td>10 – 30% on those trips</td><td>Planning</td></tr>
+        <tr><td>7</td><th scope="row">Use cruise on flat motorways</th><td>3 – 7%</td><td>Free</td></tr>
+        <tr><td>8</td><th scope="row">Choose a less congested route</th><td>5 – 15%</td><td>Time</td></tr>
+        <tr><td>9</td><th scope="row">Carry less weight</th><td>1 – 2% per 50 kg</td><td>Free</td></tr>
+        <tr><td>10</td><th scope="row">Fix a dragging brake</th><td>2 – 10%</td><td>Repair</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The big five, explained</h2>
+  <h3>1. Slow down</h3>
+  <p>
+    Drag rises with the square of speed, so the last 10 mph is the most expensive. Dropping from 75 to 65 mph typically saves
+    10 to 15% of fuel, and from 80 to 70 a similar amount. You do not need to crawl; just join the slower lane.
+  </p>
+  <h3>2. Remove the roof box</h3>
+  <p>
+    A roof box or empty bike rack adds frontal area and turbulence. At 70 mph it can cost 10 to 25% of fuel. If you use it twice
+    a year, take it off between trips. This is the biggest no-cost win for many families.
+  </p>
+  <h3>3. Drive smoothly</h3>
+  <p>
+    Hard acceleration enriches the mixture and then wastes the energy at the next brake. Look further ahead, ease off early and
+    keep a steady speed. In town, this is worth more than any motorway trick. It also makes the car more comfortable.
+  </p>
+  <h3>4. Check tyre pressure</h3>
+  <p>
+    Use the door-jamb figure, not the maximum on the sidewall. Check when cold, once a month. A tyre 10 psi low can cost 2 to
+    3% and wears faster. This is the cheapest maintenance item on the list.
+  </p>
+  <h3>5. Stop idling</h3>
+  <p>
+    A 2.0 L engine burns roughly 1.2 litres an hour at idle. Ten minutes a day for a year is about 50 litres, or a tank and a
+    half, for zero distance. Switch off when you are parked and waiting. The
+    <a href="/idle-fuel-calculator/">idling calculator</a> prices your own habit.
+  </p>
+
+  <h2>Eleven more that help</h2>
+  <ol start="6">
+    <li><strong>Combine cold trips.</strong> The first few miles are the thirstiest. One longer trip beats three short ones.</li>
+    <li><strong>Use cruise control on flat roads.</strong> It prevents unconscious surges; on hills, a careful foot can do better.</li>
+    <li><strong>Pick the smoother route.</strong> A longer motorway route can beat a shorter stop-start route.</li>
+    <li><strong>Empty the boot.</strong> 50 kg of unused kit is a small but free saving.</li>
+    <li><strong>Fix brake drag.</strong> A sticking caliper smells hot and costs fuel. Get it checked if a wheel runs hot.</li>
+    <li><strong>Service on schedule.</strong> Plugs, filters and fluids keep the engine in its efficient window.</li>
+    <li><strong>Use the specified oil.</strong> A high-viscosity oil in a modern engine adds friction.</li>
+    <li><strong>Check wheel alignment.</strong> Misalignment scrubs tyres and wastes energy.</li>
+    <li><strong>Choose low-rolling-resistance tyres next time.</strong> A small gain, but they last the life of the tyre.</li>
+    <li><strong>Replace tired spark plugs.</strong> A misfire wastes fuel and can damage the catalytic converter.</li>
+    <li><strong>Use AC deliberately.</strong> At low speed, windows are cheaper; at motorway speed, AC is usually better than open windows.</li>
+    <li><strong>Share the trip.</strong> Two people in one car halves the fuel per person, which is the largest “saving” available.</li>
+  </ol>
+
+  <h2>What does not work</h2>
+  <ul>
+    <li><strong>Magnetic fuel savers.</strong> No repeatable effect in controlled tests.</li>
+    <li><strong>Acetone or solvent additives.</strong> Can damage seals and sensors; no credible economy gain.</li>
+    <li><strong>“Chip” modules that alter the intake sensor.</strong> They usually make the engine run richer, not leaner.</li>
+    <li><strong>Premium fuel in a car designed for regular.</strong> Costs more, no measurable gain.</li>
+    <li><strong>Drafting a truck.</strong> Dangerous, illegal in many places, and not a fuel strategy.</li>
+  </ul>
+
+  <h2>How to test a change fairly</h2>
+  <p>
+    Use three tanks before and three tanks after, on similar routes and weather. A single tank is noise. If you change tyres,
+    speed and route at the same time, you will not know what worked. The
+    <a href="/guides/measure-real-fuel-economy/">measurement guide</a> has the method.
+  </p>
+  <p>
+    Start with the free changes and the <a href="/fuel-consumption-calculator/">consumption calculator</a> to see your baseline.
+    The <a href="/monthly-fuel-cost/">monthly fuel calculator</a> turns any percentage into money.
+  </p>
+</GuidePage>

@@ -1,0 +1,49 @@
+---
+import { calculators } from "../data/calculators";
+
+interface Props {
+  slugs: string[];
+  title?: string;
+  intro?: string;
+}
+const { slugs, title = "Related calculators", intro } = Astro.props;
+const items = slugs.map((s) => calculators.find((c) => c.slug === s)).filter(Boolean) as typeof calculators;
+---
+
+<section class="related" aria-labelledby="related-title">
+  <div class="related-head">
+    <h2 id="related-title">{title}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+  <div class="related-grid">
+    {items.map((c) => (
+      <a class="rel-card" href={`/${c.slug}/`}>
+        <span class="rel-cat">{c.category}</span>
+        <span class="rel-name">{c.name}</span>
+        <span class="rel-blurb">{c.blurb}</span>
+        <span class="rel-go" aria-hidden="true">Open →</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .related { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--color-line); }
+  .related-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .related-head h2 { font-size: 1.5rem; margin: 0; }
+  .related-head p { margin: 0; color: var(--color-ink-soft); font-size: 0.9rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+  .rel-card {
+    display: flex; flex-direction: column; gap: 0.3rem;
+    background: #fffdf7; border: 1px solid var(--color-line); border-radius: 0.45rem;
+    padding: 1rem; text-decoration: none; color: var(--color-ink);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .rel-card:hover { border-color: var(--color-green); text-decoration: none; transform: translateY(-2px); }
+  .rel-cat { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-green); }
+  .rel-name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+  .rel-blurb { font-size: 0.82rem; color: var(--color-ink-soft); line-height: 1.45; flex: 1; }
+  .rel-go { font-size: 0.78rem; font-weight: 650; color: var(--color-green); margin-top: 0.35rem; }
+  @media (max-width: 900px) { .related-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .related-grid { grid-template-columns: 1fr; } }
+</style>

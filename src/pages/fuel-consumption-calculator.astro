@@ -1,0 +1,131 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("fuel-consumption-calculator");
+
+const faqs = [
+  {
+    q: "What is a good fuel consumption figure?",
+    a: "For a modern petrol car, 5 to 7 L/100km (34 to 47 US MPG) is good in mixed driving. Small hatchbacks often beat 5.5 L/100km, while large SUVs and pickups commonly sit between 10 and 13 L/100km. Compare within the same class rather than against a hybrid.",
+  },
+  {
+    q: "How do I calculate L/100km from litres and kilometres?",
+    a: "Divide litres by kilometres, then multiply by 100. For 38 litres over 520 km: 38 ÷ 520 × 100 = 7.3 L/100km. The calculator above does this and shows US MPG, UK MPG and km/L at the same time.",
+  },
+  {
+    q: "Why is US MPG different from UK MPG?",
+    a: "A US gallon is 3.785 litres and an imperial gallon is 4.546 litres, about 20% larger. The same car therefore returns a UK MPG figure roughly 20% higher than its US MPG figure. Neither number is wrong; they use different gallons.",
+  },
+  {
+    q: "Should I use the trip computer or a fill-up calculation?",
+    a: "Use a fill-up calculation for truth and the trip computer for convenience. Tank-to-tank figures include cold starts, idling and the pump's actual delivery, while many trip computers are optimistic by 3 to 10%.",
+  },
+  {
+    q: "Does air conditioning really change fuel consumption?",
+    a: "Yes, but the size depends on conditions. Air conditioning can add roughly 5 to 20% in city driving. At highway speed, using AC is usually cheaper than opening the windows because open windows add aerodynamic drag.",
+  },
+  {
+    q: "How many fill-ups do I need for an accurate figure?",
+    a: "One tank-to-tank measurement gives a usable figure. Three consecutive tanks give a fair average, and five smooth out weather, traffic and motorway bias. Keep using the same pump and the same fill level if you want consistency.",
+  },
+];
+
+const sources = [
+  { label: "US Department of Energy: fuel economy data", url: "https://www.fueleconomy.gov/" },
+  { label: "US EPA: fuel economy testing and trends", url: "https://www.epa.gov/fuel-economy" },
+  { label: "Argonne National Laboratory: GREET model", url: "https://greet.es.anl.gov/" },
+];
+---
+
+<CalcPage calc={calc} lead="Enter the distance you drove and the fuel you put in. You get real consumption in L/100km, US MPG, UK MPG and km/L, plus what 100 km costs you." faqs={faqs} sources={sources}>
+  <h2>The formula, in one line</h2>
+  <p>
+    <strong>L/100km = litres used ÷ kilometres driven × 100.</strong> That is the whole calculation. Everything else on this
+    page is a conversion of that single ratio.
+  </p>
+  <div class="formula">
+    <p>Litres per 100 km</p>
+    <code>(fuel ÷ distance) × 100</code>
+    <p>US MPG</p>
+    <code>miles ÷ US gallons</code>
+    <p>UK MPG</p>
+    <code>miles ÷ imperial gallons</code>
+    <p>km per litre</p>
+    <code>distance ÷ fuel</code>
+  </div>
+
+  <h2>A worked example you can check</h2>
+  <p>
+    You drive 412 km and the pump puts 29.6 litres in the tank. 29.6 ÷ 412 = 0.0718 litres per km. Multiply by 100 and you
+    get <strong>7.18 L/100km</strong>. In American units that is 235.2 ÷ 7.18 = <strong>32.8 US MPG</strong>. In British
+    units it is 282.5 ÷ 7.18 = <strong>39.3 UK MPG</strong>.
+  </p>
+  <p>
+    If fuel costs $1.70 a litre, 100 km costs 7.18 × 1.70 = <strong>$12.21</strong>. That is the number worth remembering,
+    because it stays useful when fuel prices change.
+  </p>
+
+  <h2>How to get a number you can trust</h2>
+  <ol>
+    <li><strong>Fill until the pump clicks once.</strong> Do not top off; the extra dribble is not repeatable.</li>
+    <li><strong>Reset the trip meter.</strong> Write down the distance at the next fill-up, not from memory later.</li>
+    <li><strong>Record the fuel from the same visit.</strong> The litres on the receipt are the litres you burned.</li>
+    <li><strong>Divide, then repeat.</strong> Three tanks in a row is a realistic average; one tank is a snapshot.</li>
+  </ol>
+  <p>
+    If you only know miles and gallons, the <a href="/mpg-calculator/">MPG calculator</a> handles that direction. If your car
+    shows km/L, use the <a href="/km-l-calculator/">km/L calculator</a>. Both feed the same conversions.
+  </p>
+
+  <h2>What changes your result</h2>
+  <table>
+    <caption class="sr-only">Factors that increase fuel consumption and their typical effect</caption>
+    <thead><tr><th scope="col">Factor</th><th scope="col">Typical effect</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Highway speed above 65 mph</th><td>+10 to 25%</td><td>Aerodynamic drag rises with the square of speed</td></tr>
+      <tr><th scope="row">Cold weather</th><td>+10 to 20%</td><td>Thicker fluids, longer warm-up, heater and defroster load</td></tr>
+      <tr><th scope="row">Roof box or bike rack</th><td>+10 to 25%</td><td>Extra frontal area and turbulence</td></tr>
+      <tr><th scope="row">Under-inflated tyres</th><td>+1 to 3% per 10 psi low</td><td>More rolling resistance</td></tr>
+      <tr><th scope="row">Aggressive acceleration</th><td>+15 to 30% in town</td><td>Repeated enrichment and braking losses</td></tr>
+      <tr><th scope="row">Towing</th><td>+20 to 50%</td><td>Weight, drag and extra drivetrain load</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Is your number good, average or high?</h2>
+  <p>
+    The honest answer depends on the vehicle. A 2.0 L petrol estate at 7.5 L/100km is doing well; a 1.0 L city car at
+    7.5 L/100km is thirsty. Compare against the <a href="/guides/what-is-good-fuel-consumption/">benchmarks by vehicle
+    type</a>, then compare your own figure across seasons. A sudden 15% jump with no change in driving usually points to
+    tyre pressure, a dragging brake, a failing thermostat or a dirty mass airflow sensor.
+  </p>
+
+  <h3>One tank is not a trend</h3>
+  <p>
+    A single motorway trip can flatter a car by 20%. A week of short school runs can do the opposite. Measure over at least
+    three tanks, and note whether the driving was mostly urban, rural or motorway. The <a href="/guides/measure-real-fuel-economy/">tank-to-tank guide</a>
+    explains how to keep a simple log without an app.
+  </p>
+
+  <h2>Converting without doing the maths</h2>
+  <p>
+    The <a href="/fuel-unit-converter/">unit converter</a> turns any MPG, L/100km or km/L value into the other three, with a
+    chart from 1 to 60 MPG. Remember the direction: with L/100km a lower number is better; with MPG a higher number is
+    better. That single difference causes most of the confusion in car reviews.
+  </p>
+
+  <h2>What this calculator does not know</h2>
+  <p>
+    It cannot separate urban from motorway driving, and it cannot account for a partially filled tank if you did not fill to
+    the same level. It also uses petrol's CO2 factor; for diesel, the CO2 figure is about 16% higher for the same volume.
+    Use the <a href="/co2-emissions-calculator/">CO2 calculator</a> if emissions are your main question. For the money side of
+    a specific journey, use the <a href="/fuel-cost-calculator/">fuel cost calculator</a>.
+  </p>
+</CalcPage>
+
+<style>
+  .formula { background: var(--color-paper-2); border: 1px solid var(--color-line); border-radius: 0.4rem; padding: 1rem 1.1rem; margin: 1.2rem 0; }
+  .formula p { margin: 0.5rem 0 0.1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); }
+  .formula p:first-child { margin-top: 0; }
+  .formula code { display: block; background: none; padding: 0; font-size: 0.95rem; color: var(--color-green-deep); font-weight: 600; }
+</style>

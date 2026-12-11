@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { breadcrumbSchema, organizationSchema, websiteSchema } from "../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about/" },
+];
+const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout title="About FuelConsumptionCalculator: Independent Fuel Calculators" description="FuelConsumptionCalculator is an independent fuel calculator site. Learn how we build and check the tools." path="/about/" schema={schema}>
+  <div class="wrap page">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow">About</p>
+    <h1>Fuel maths without the sales pitch</h1>
+    <p class="lead">
+      FuelConsumptionCalculator is a straight-reference site for drivers who want a clear answer about fuel use and running costs.
+    </p>
+
+    <div class="prose">
+      <h2>Why this site exists</h2>
+      <p>
+        Most fuel calculators are buried under advertising, pop-ups and vague assumptions. Many quote a single “average” figure
+        without saying where it came from. We wanted the opposite: a fast page, a clear formula, and a result you can check by
+        hand.
+      </p>
+      <p>
+        Every calculator on FuelConsumptionCalculator uses the same unit definitions and shows the working below the tool. If a number looks
+        wrong, you can reproduce it with a calculator and a receipt.
+      </p>
+
+      <h2>How we work</h2>
+      <ul>
+        <li><strong>Primary sources first.</strong> Unit definitions, emission factors and efficiency data come from standards bodies and government agencies, not from competitor blogs.</li>
+        <li><strong>Formulas in the open.</strong> The <a href="/methodology/">methodology page</a> lists the equations, constants and assumptions behind every tool.</li>
+        <li><strong>Ranges, not false precision.</strong> Where real-world data varies, we give a range and say why. A calculator that claims two decimal places of certainty about your commute is lying.</li>
+        <li><strong>No tracking.</strong> We do not run analytics, advertising pixels or affiliate scripts. There is no cookie banner because there are no tracking cookies.</li>
+        <li><strong>Corrections welcome.</strong> If you find an error, email us and we will fix it and note the change.</li>
+      </ul>
+
+      <h2>What we do not do</h2>
+      <p>
+        We do not sell cars, insurance or fuel cards. We do not accept paid placements in calculator results. We do not use
+        invented author biographies or fake review scores to look authoritative. The work should stand on the maths.
+      </p>
+
+      <h2>Editorial independence</h2>
+      <p>
+        FuelConsumptionCalculator is self-funded. That means the content is driven by reader needs and the method, not by ad revenue or
+        affiliate commission. The trade-off is simple: the site stays small and focused on honest fuel maths.
+      </p>
+
+      <h2>Who writes it</h2>
+      <p>
+        Pages are written and maintained by the FuelConsumptionCalculator editorial team, with formulas checked against published standards and
+        government data. We do not publish personal profiles because the useful credential here is the method, not a headshot.
+        You can inspect the method on the <a href="/methodology/">methodology page</a> and judge it yourself.
+      </p>
+
+      <h2>Get in touch</h2>
+      <p>
+        Corrections, questions and calculator requests are welcome at <a href="mailto:hello@fuelconsumptioncalculator.com">hello@fuelconsumptioncalculator.com</a>.
+        We read everything, though we cannot promise a reply to every message.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-top: 1.5rem; max-width: 54rem; }
+  .eyebrow { margin: 1.5rem 0 0.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 1rem; }
+  .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0 0 1.5rem; }
+</style>

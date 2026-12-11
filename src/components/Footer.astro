@@ -1,0 +1,103 @@
+---
+import { site, nav } from "../data/site";
+import { calculators } from "../data/calculators";
+
+const core = calculators.filter((c) => ["Core", "Cost & budget"].includes(c.category)).slice(0, 6);
+const vehicles = calculators.filter((c) => c.category === "Vehicles").slice(0, 6);
+const work = calculators.filter((c) => ["Work & equipment", "Impact"].includes(c.category));
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" class="brand" aria-label={`${site.name} home`}>
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <rect width="32" height="32" rx="8" fill="#d8f27c"></rect>
+            <path d="M16 6.5c3.9 4.4 6.2 7.6 6.2 10.9a6.2 6.2 0 0 1-12.4 0c0-3.3 2.3-6.5 6.2-10.9Z" fill="#083d2b"></path>
+            <path d="m12.8 17.6 2.3 2.3 4.4-4.6" stroke="#d8f27c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="brand-name">Fuel<span>ConsumptionCalculator</span></span>
+        </a>
+        <p class="foot-desc">Plain-number fuel maths for drivers, fleets and anyone tired of optimistic dashboards.</p>
+        <p class="foot-note">Independent. Supported by readers.</p>
+      </div>
+      <nav class="foot-col" aria-label="Core calculators">
+        <h2>Core calculators</h2>
+        <ul>{core.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}</ul>
+      </nav>
+      <nav class="foot-col" aria-label="Vehicle calculators">
+        <h2>Vehicles</h2>
+        <ul>{vehicles.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}</ul>
+      </nav>
+      <nav class="foot-col" aria-label="Work and equipment calculators">
+        <h2>Work &amp; impact</h2>
+        <ul>{work.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}</ul>
+      </nav>
+      <nav class="foot-col" aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/accessibility/">Accessibility</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span data-year>2026</span> {site.name}. Estimates only; your right foot has the final say.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-green-ink);
+    color: #d7e0d7;
+    margin-top: 5rem;
+    padding: 3.5rem 0 2rem;
+    font-size: 0.92rem;
+  }
+  .foot-top {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; }
+  .brand-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+  .brand-name span { color: var(--color-lime); }
+  .foot-desc { margin: 1rem 0 0.6rem; max-width: 24rem; color: #b9c7bd; }
+  .foot-note { color: #93a69a; font-size: 0.82rem; margin: 0; }
+  .foot-col h2 {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-lime);
+    margin: 0 0 0.9rem;
+  }
+  .foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .foot-col a { color: #d7e0d7; text-decoration: none; }
+  .foot-col a:hover { color: #fff; text-decoration: underline; }
+  .foot-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    color: #93a69a;
+    font-size: 0.8rem;
+  }
+  .foot-bottom p { margin: 0; }
+  @media (max-width: 860px) {
+    .foot-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) {
+    .foot-top { grid-template-columns: 1fr; }
+  }
+</style>
