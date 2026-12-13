@@ -1,0 +1,284 @@
+---
+import { currency } from "../data/calculators";
+
+const nf = (n: number, d: number) =>
+  new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+
+const money = (n: number, cur: string) => `${cur}${nf(n, Math.abs(n) >= 100 ? 0 : 2)}`;
+
+// Defaults shown before any typing: 8 and 5.5 L/100 km over 15,000 km at 1.70 a litre.
+const pricePerLitre = 1.7;
+const km = 15000;
+const aL100 = 8;
+const bL100 = 5.5;
+const aCost = (km / 100) * aL100 * pricePerLitre;
+const bCost = (km / 100) * bL100 * pricePerLitre;
+const aLitres = (km / 100) * aL100;
+const bLitres = (km / 100) * bL100;
+const gap = Math.abs(aCost - bCost);
+const maxCost = Math.max(aCost, bCost);
+
+const rows = [
+  { key: "a", name: "Car A", l100: aL100, litres: aLitres, cost: aCost, per100: aL100 * pricePerLitre, width: (aCost / maxCost) * 100 },
+  { key: "b", name: "Car B", l100: bL100, litres: bLitres, cost: bCost, per100: bL100 * pricePerLitre, width: (bCost / maxCost) * 100 },
+];
+---
+
+<section class="wrap section cmp-section" id="compare-two-cars" aria-labelledby="cmp-title">
+  <div class="cmp-head">
+    <div>
+      <p class="eyebrow">Side by side</p>
+      <h2 id="cmp-title">Compare two cars on fuel use and cost</h2>
+      <p class="cmp-lede">
+        Enter each car's fuel figure, your yearly distance and the fuel price. You get both yearly fuel bills and the gap
+        between them, in the units you already use.
+      </p>
+    </div>
+  </div>
+
+  <div class="cmp-shell">
+    <form class="cmp-form" data-compare novalidate>
+      <div class="cmp-cars">
+        <div class="cmp-car">
+          <p class="cmp-car-head"><span class="cmp-dot a" aria-hidden="true"></span>Car A</p>
+          <div class="field">
+            <label for="cmp-a">Fuel figure</label>
+            <div class="field-unit">
+              <input id="cmp-a" name="a" type="number" inputmode="decimal" value="8" min="0.1" step="0.1" autocomplete="off" />
+              <select name="aUnit" aria-label="Unit for Car A fuel figure">
+                <option value="l100" selected>L/100 km</option>
+                <option value="mpgUS">US MPG</option>
+                <option value="mpgUK">UK MPG</option>
+                <option value="kml">km/L</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmp-car">
+          <p class="cmp-car-head"><span class="cmp-dot b" aria-hidden="true"></span>Car B</p>
+          <div class="field">
+            <label for="cmp-b">Fuel figure</label>
+            <div class="field-unit">
+              <input id="cmp-b" name="b" type="number" inputmode="decimal" value="5.5" min="0.1" step="0.1" autocomplete="off" />
+              <select name="bUnit" aria-label="Unit for Car B fuel figure">
+                <option value="l100" selected>L/100 km</option>
+                <option value="mpgUS">US MPG</option>
+                <option value="mpgUK">UK MPG</option>
+                <option value="kml">km/L</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmp-shared">
+        <div class="field">
+          <label for="cmp-dist">Distance per year</label>
+          <div class="field-unit">
+            <input id="cmp-dist" name="dist" type="number" inputmode="decimal" value="15000" min="0" step="500" autocomplete="off" />
+            <select name="distUnit" aria-label="Unit for yearly distance">
+              <option value="km" selected>km</option>
+              <option value="mi">miles</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cmp-price">Fuel price</label>
+          <div class="field-unit">
+            <input id="cmp-price" name="price" type="number" inputmode="decimal" value="1.7" min="0" step="0.01" autocomplete="off" />
+            <select name="priceUnit" aria-label="Fuel price unit">
+              <option value="L" selected>per litre</option>
+              <option value="galUS">per US gal</option>
+              <option value="galUK">per UK gal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cmp-currency">Currency</label>
+          <select id="cmp-currency" name="currency">
+            {currency.map((c) => <option value={c.value} selected={c.value === "$"}>{c.label}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <p class="cmp-note">Fuel only. Insurance, servicing, tyres and depreciation stay out of this number.</p>
+    </form>
+
+    <div class="cmp-out" data-cmp-results aria-live="polite" aria-atomic="true">
+      <p class="cmp-verdict">Car B costs <strong>{money(gap, "$")}</strong> less each year.</p>
+      <ul class="cmp-rows">
+        {rows.map((r) => (
+          <li class:list={["cmp-row", { "is-winner": r.cost < maxCost }]}>
+            <span class="cmp-row-top">
+              <span class="cmp-row-name"><i class:list={["cmp-dot", r.key]} aria-hidden="true"></i>{r.name}</span>
+              <span class="cmp-row-cost">{money(r.cost, "$")}</span>
+            </span>
+            <span class="cmp-row-bar"><i style={`width:${Math.max(8, r.width).toFixed(1)}%`}></i></span>
+            <span class="cmp-row-meta">
+              {nf(r.l100, 1)} L/100 km · {nf(r.litres, 0)} L a year · {money(r.per100, "$")} per 100 km
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="cmp-foot">
+        Five-year gap: <strong>{money(gap * 5, "$")}</strong>. Same maths as the
+        <a href="/gas-mileage-calculator/">gas mileage comparison</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const US_GAL = 3.785411784;
+  const UK_GAL = 4.54609;
+  const MI = 1.609344;
+
+  const nf = (n: number, d: number) =>
+    new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+
+  const money = (n: number, cur: string) => `${cur}${nf(n, Math.abs(n) >= 100 ? 0 : 2)}`;
+
+  const num = (form: HTMLFormElement, name: string) => {
+    const el = form.elements.namedItem(name) as HTMLInputElement | null;
+    if (!el) return 0;
+    const n = Number.parseFloat(el.value.trim().replace(/\s/g, "").replace(",", "."));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+
+  const pick = (form: HTMLFormElement, name: string) => {
+    const el = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+    return el ? el.value : "";
+  };
+
+  const L100 = (value: number, unit: string) => {
+    if (!value) return 0;
+    if (unit === "mpgUS") return 235.214583 / value;
+    if (unit === "mpgUK") return 282.480936 / value;
+    if (unit === "kml") return 100 / value;
+    return value;
+  };
+
+  const render = (form: HTMLFormElement) => {
+    const out = form.closest(".cmp-shell")?.querySelector<HTMLElement>("[data-cmp-results]");
+    if (!out) return;
+
+    const cur = pick(form, "currency") || "$";
+    const dist = num(form, "dist");
+    const km = pick(form, "distUnit") === "mi" ? dist * MI : dist;
+    const price = num(form, "price");
+    const priceUnit = pick(form, "priceUnit");
+    const pricePerLitre = priceUnit === "galUS" ? price / US_GAL : priceUnit === "galUK" ? price / UK_GAL : price;
+
+    const rows = [
+      { key: "a", name: "Car A", l100: L100(num(form, "a"), pick(form, "aUnit")) },
+      { key: "b", name: "Car B", l100: L100(num(form, "b"), pick(form, "bUnit")) },
+    ].map((r) => {
+      const litres = (km / 100) * r.l100;
+      return { ...r, litres, cost: litres * pricePerLitre, per100: r.l100 * pricePerLitre };
+    });
+
+    if (!km || !pricePerLitre || rows.every((r) => !r.cost)) {
+      out.innerHTML = `<p class="cmp-empty">Add a distance and a fuel price to see which car costs less.</p>`;
+      return;
+    }
+
+    const maxCost = Math.max(...rows.map((r) => r.cost)) || 1;
+    const sorted = [...rows].sort((x, y) => x.cost - y.cost);
+    const diff = sorted[1].cost - sorted[0].cost;
+    const same = diff < Math.max(1, sorted[1].cost * 0.005);
+
+    const verdict = same
+      ? `Both cars cost about the same each year.`
+      : `${sorted[0].name} costs <strong>${money(diff, cur)}</strong> less each year.`;
+
+    const items = rows
+      .map(
+        (r) => `
+      <li class="cmp-row${r.cost === sorted[0].cost && !same ? " is-winner" : ""}">
+        <span class="cmp-row-top">
+          <span class="cmp-row-name"><i class="cmp-dot ${r.key}" aria-hidden="true"></i>${r.name}</span>
+          <span class="cmp-row-cost">${money(r.cost, cur)}</span>
+        </span>
+        <span class="cmp-row-bar"><i style="width:${Math.max(8, (r.cost / maxCost) * 100).toFixed(1)}%"></i></span>
+        <span class="cmp-row-meta">
+          ${nf(r.l100, 1)} L/100 km · ${nf(r.litres, 0)} L a year · ${money(r.per100, cur)} per 100 km
+        </span>
+      </li>`
+      )
+      .join("");
+
+    out.innerHTML = `
+      <p class="cmp-verdict">${verdict}</p>
+      <ul class="cmp-rows">${items}</ul>
+      <p class="cmp-foot">
+        Five-year gap: <strong>${money(same ? 0 : diff * 5, cur)}</strong>. Same maths as the
+        <a href="/gas-mileage-calculator/">gas mileage comparison</a>.
+      </p>`;
+  };
+
+  document.querySelectorAll<HTMLFormElement>("[data-compare]").forEach((form) => {
+    form.addEventListener("input", () => render(form));
+    form.addEventListener("change", () => render(form));
+    render(form);
+  });
+</script>
+
+<style is:global>
+  .cmp-section { scroll-margin-top: 6rem; }
+  .cmp-head { margin-bottom: 1.4rem; }
+  .cmp-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 0.2rem 0 0.6rem; }
+  .cmp-lede { color: var(--color-ink-soft); max-width: 78ch; margin: 0; }
+
+  .cmp-shell {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background: #fffdf7;
+    border: 1px solid var(--color-ink);
+    border-radius: 0.6rem;
+    box-shadow: 6px 6px 0 0 rgba(8, 61, 43, 0.12);
+    overflow: hidden;
+  }
+  .cmp-form { padding: 1.3rem; }
+  .cmp-cars { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .cmp-car { border: 1px solid var(--color-line); border-radius: 0.45rem; padding: 0.85rem; background: var(--color-paper); }
+  .cmp-car-head {
+    display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.6rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft);
+  }
+  .cmp-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+  .cmp-dot.a { background: var(--color-amber); }
+  .cmp-dot.b { background: var(--color-green); }
+
+  .cmp-shared { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.9rem; margin-top: 0.9rem; }
+  .cmp-note { font-size: 0.75rem; color: #6b7a72; margin: 0.9rem 0 0; }
+
+  .cmp-out { background: var(--color-green-deep); color: #fff; padding: 1.3rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .cmp-verdict { margin: 0; font-size: 1.02rem; line-height: 1.45; color: #e6f3ec; }
+  .cmp-verdict strong { color: var(--color-lime); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+  .cmp-empty { margin: 0; color: #cfe2d8; font-size: 0.95rem; }
+
+  .cmp-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+  .cmp-row { display: flex; flex-direction: column; gap: 0.35rem; }
+  .cmp-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+  .cmp-row-name { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 650; letter-spacing: 0.01em; }
+  .cmp-row-cost { font-family: var(--font-display); font-size: 1.25rem; }
+  .cmp-row-bar { display: block; height: 0.5rem; border-radius: 99px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+  .cmp-row-bar i { display: block; height: 100%; border-radius: 99px; background: rgba(255, 255, 255, 0.45); transition: width 0.25s ease; }
+  .cmp-row.is-winner .cmp-row-bar i { background: var(--color-lime); }
+  .cmp-row-meta { font-size: 0.75rem; color: #b9d3c8; font-variant-numeric: tabular-nums; }
+  .cmp-foot { margin: 0; font-size: 0.8rem; color: #b9d3c8; }
+  .cmp-foot strong { color: #fff; }
+  .cmp-foot a { color: var(--color-lime); }
+
+  @media (max-width: 900px) {
+    .cmp-shell { grid-template-columns: 1fr; }
+    .cmp-shared { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .cmp-form { padding: 1rem; }
+    .cmp-cars, .cmp-shared { grid-template-columns: 1fr; }
+  }
+</style>

@@ -6,6 +6,7 @@ import { calculators, bySlug, calcHref } from "../data/calculators";
 import { calculatorIcons } from "../data/calculator-icons";
 import { guides, site } from "../data/site";
 import { appSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
+import CompareCars from "../components/CompareCars.astro";
 
 const heroCalc = bySlug("fuel-consumption-calculator");
 
@@ -69,6 +70,10 @@ const faqs = [
   {
     q: "How far can I drive on a full tank?",
     a: "Divide your tank size by your fuel consumption. A 45 litre tank at 6 L/100km gives about 750 km, and it is safer to plan a stop at around 90% of that.",
+  },
+  {
+    q: "How do I compare fuel consumption between two cars?",
+    a: "Use the same unit for both cars and the same yearly distance. Multiply each car's L/100km by the distance in hundreds of kilometres, then by the fuel price. The comparison box on this page does it side by side and converts US MPG, UK MPG and km/L for you.",
   },
 ];
 
@@ -134,6 +139,7 @@ const schema = [
       </p>
       <div class="meta-row">
         <span>Reviewed {site.updated}</span>
+        <a href="#compare-two-cars">Compare two cars</a>
         <a href="/methodology/">Methodology and sources</a>
         <button type="button" class="print-btn" data-print>Print this page</button>
       </div>
@@ -148,6 +154,8 @@ const schema = [
       <p><strong>24 tools</strong> from commuting to towing and CO2</p>
     </div>
   </section>
+
+  <CompareCars />
 
   <section class="wrap section narrow prose home-prose" aria-labelledby="what-is-title">
     <p class="eyebrow">The short version</p>

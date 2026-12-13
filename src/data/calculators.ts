@@ -30,7 +30,7 @@ export type Calculator = {
   updated: string;
 };
 
-const currency: FieldOption[] = [
+export const currency: FieldOption[] = [
   { value: "$", label: "USD ($)" },
   { value: "£", label: "GBP (£)" },
   { value: "€", label: "EUR (€)" },
