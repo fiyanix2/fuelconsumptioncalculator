@@ -9,7 +9,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.includes("/404") && !page.includes("fuelconsumptioncalculator.com/how-to-save-fuel-while-driving"),
+        !page.includes("/404") &&
+        !page.includes("fuelconsumptioncalculator.com/how-to-save-fuel-while-driving") &&
+        !page.includes("fuelconsumptioncalculator.com/guides/average-fuel-consumption-per-km/"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
@@ -17,5 +19,6 @@ export default defineConfig({
   vite: { plugins: [tailwindcss()] },
   redirects: {
     "/how-to-save-fuel-while-driving": "/guides/how-to-save-fuel-while-driving/",
+    "/guides/average-fuel-consumption-per-km": "/guides/average-fuel-consumption-per-km-for-cars/",
   },
 });

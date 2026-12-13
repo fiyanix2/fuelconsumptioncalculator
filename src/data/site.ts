@@ -66,7 +66,7 @@ export const guides: Guide[] = [
     calculators: ["fuel-consumption-calculator", "fuel-cost-calculator", "cost-per-mile", "mpg-calculator", "trip-fuel-calculator"],
   },
   {
-    slug: "average-fuel-consumption-per-km",
+    slug: "average-fuel-consumption-per-km-for-cars",
     title: "Average Fuel Consumption per km for Cars: L/100km Benchmarks 2026",
     h1: "Average fuel consumption per km for cars",
     description:
