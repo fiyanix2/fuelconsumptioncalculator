@@ -1,0 +1,178 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("how-to-save-fuel-while-driving");
+
+const faqs = [
+  {
+    q: "Is it better to coast in neutral or in gear?",
+    a: "In gear, for a modern fuel-injected car. When you lift off the accelerator with the car in gear and moving, the engine management usually cuts fuel almost entirely while the wheels keep the engine turning. In neutral the engine has to idle, so it burns fuel the whole time. Coasting in gear also keeps engine braking, which is the safer way to slow down. Rolling to a stop in neutral saves nothing on a modern car.",
+  },
+  {
+    q: "Does accelerating very slowly always save fuel?",
+    a: "No. The goal is a firm, smooth acceleration that gets you to your cruising speed and highest sensible gear without drama, then ease off. Deriving along in a low gear for a long time wastes fuel too, because the engine is working hard at the wrong speed. Think brisk and calm, not foot-down and not asleep.",
+  },
+  {
+    q: "Should I use cruise control to save fuel?",
+    a: "On a flat motorway or highway, yes. Cruise control holds a steady speed and stops the small surges most drivers make without noticing. On rolling hills, a steady foot that lets speed rise slightly uphill and fall slightly downhill can do better, because the car trades a little speed for a little less throttle. Never use cruise control in heavy rain, ice or stop-start queues.",
+  },
+  {
+    q: "Windows down or air conditioning: which uses less fuel?",
+    a: "It depends on speed. Around town, open windows are usually cheaper, because the air conditioning load is a bigger cost than the drag. At motorway speed, open windows create a lot of drag, so closing them and using the air conditioning is normally the better choice. Either way, use the fan or a lower setting when you can instead of maximum cold all the time.",
+  },
+  {
+    q: "Does switching the engine off at lights wear the starter out?",
+    a: "Cars with factory start-stop systems have starters, batteries and engine parts designed for far more starts than a conventional car. On a car without start-stop, switching off for a genuinely long wait, such as a level-crossing stop or a long queue that is not moving, still saves the fuel you would burn idling. Short stops in flowing traffic are not worth restarting for. Your <a href=\"/idle-fuel-calculator/\">idling calculator</a> shows what your own waiting costs.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: driving more efficiently", url: "https://www.fueleconomy.gov/feg/driveHabits.jsp" },
+  { label: "US EPA: fuel economy", url: "https://www.epa.gov/fuel-economy" },
+  { label: "US DOE: idle reduction", url: "https://afdc.energy.gov/conserve/idle_reduction.html" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    You cannot change the car you own today, but you change how much fuel it burns every time you
+    press the pedals. Driving habits are the cheapest fuel saving there is: no parts, no gadgets, and
+    most of them make the journey calmer as a side effect. This guide covers only what happens while
+    you are behind the wheel, in the order it happens on a trip.
+  </p>
+  <p>
+    First, get a baseline. A couple of tanks measured properly tell you where you stand, and the
+    <a href="/guides/measure-real-fuel-economy/">tank-to-tank method</a> takes five minutes. Without a
+    baseline, every saving below is a guess.
+  </p>
+
+  <h2>1. Read the road further ahead</h2>
+  <p>
+    The single biggest habit is looking past the car in front of you. Aim your eyes past the next few
+    brake lights, across the junction you are approaching and toward the second set of lights beyond
+    it. When you can see a queue forming, a red light or a car turning, lift off early and let the car
+    roll toward it. Fuel you never burn is the only fuel that is 100% saving.
+  </p>
+  <p>
+    Keeping a generous gap does the same job. A gap is a shock absorber for your speed: traffic slows,
+    you slow gently in the space you left, and traffic speeds up again without you ever touching the
+    brake. Drivers who tailgate turn every small slowdown into a stop. They also arrive later, because
+    stop-start driving averages less speed than smooth driving.
+  </p>
+  <p>
+    The US Department of Energy puts aggressive driving, meaning hard acceleration and hard braking,
+    at roughly 10 to 20% more fuel in city driving and 3 to 6% at highway speeds. Anticipation is how
+    you avoid most of it without driving slowly.
+  </p>
+
+  <h2>2. Accelerate firmly, then stop accelerating</h2>
+  <p>
+    Every start from rest is a small fuel bill. A heavy foot asks the engine for a rich, powerful
+    mixture and then throws that energy away at the next brake pedal. The efficient pattern is a
+    smooth, moderately firm press that brings the car up to speed and into a higher gear, followed by
+    easing right off the moment you are there.
+  </p>
+  <p>
+  Two mistakes waste the start. The first is flooring it, which spends fuel to gain a few seconds
+    before the next light. The second is being too gentle for too long, dawdling along in a low gear
+    at high engine speed while the car behind you wonders what you are doing. Aim for calm, not timid: get to
+    cruising speed, get into the highest gear the speed allows, and settle.
+  </p>
+
+  <h2>3. Brake less, and let the engine help</h2>
+  <p>
+    Brakes convert fuel you already bought into heat and noise. Each time you brake hard, the next
+    acceleration has to buy that speed again. Lifting off early, as above, is the main tool. The
+    second is using the engine to slow the car: in a modern fuel-injected car, lifting off in gear
+    usually cuts fuel delivery almost to zero while the engine turns with the wheels. You slow with
+    no fuel flow, and the brakes stay cool for when you truly need them.
+  </p>
+  <p>
+    Coasting in neutral feels like saving fuel, but on a modern car it does the opposite: the engine
+    must idle to keep itself running, burning fuel the whole way down. Stay in gear, lift off, and let
+    the car roll. Keep it safe, though. Never roll through junctions relying on momentum, and never
+    slow traffic behind you by braking mysteriously early for no reason.
+  </p>
+
+  <h2>4. Pick the efficient cruising speed</h2>
+  <p>
+    Most cars are happiest between about 45 and 60 mph (roughly 70 to 95 km/h). Below that, the engine
+    is underworked; above about 65 mph, air drag takes over and fuel use climbs steeply. The last few
+    miles per hour are the most expensive ones on the road.
+  </p>
+  <p>
+    You do not need to drive at the perfect number. Joining the slower lane flow instead of pressing
+    on at the top of the speedometer is usually worth 10 to 15% on that stretch, and it often arrives
+    only minutes later because traffic limits your real average speed anyway. The full maths, including
+    what faster driving costs in money per hour saved, is in the
+    <a href="/guides/best-speed-for-fuel-economy/">best speed for fuel economy guide</a>, and the
+    <a href="/speed-vs-fuel-economy/">speed vs fuel economy calculator</a> prices it with your own car.
+  </p>
+
+  <h2>5. Use the highest gear, and cruise properly</h2>
+  <ul>
+    <li><strong>Change up early.</strong> On a manual car, shifting up once the car is moving steadily keeps engine speed in its efficient band. On an automatic, a gentle throttle lets it shift up sooner.</li>
+    <li><strong>Cruise on the flat.</strong> Cruise control removes the unconscious surging most feet do. On a level motorway it typically saves a few percent.</li>
+    <li><strong>Use your foot on hills.</strong> Letting speed drift up a little on a climb and down a little on the descent, instead of forcing the set speed, can use less. Adaptive cruise with a longer following gap also smooths your speed without effort.</li>
+    <li><strong>Never cruise in bad weather or queues.</strong> Rain, ice and stop-start traffic are foot-control situations, full stop.</li>
+  </ul>
+
+  <h2>6. Stop burning fuel while standing still</h2>
+  <p>
+    An idling engine moves you nowhere. A typical 2.0 litre car burns roughly a litre of fuel an hour
+    doing nothing, more with the air conditioning running. Ten minutes of waiting a day adds up to
+    around 40 to 50 litres a year, burned at zero miles per gallon.
+  </p>
+  <p>
+    Switch off when you are parked and waiting for someone, stuck at a long-stop barrier, or stopped
+    for well over half a minute with no movement ahead. If your car has start-stop, trust it: it was
+    built for exactly that job. The <a href="/idle-fuel-calculator/">idling calculator</a> turns your
+    waiting time into money.
+  </p>
+
+  <h2>7. Make small choices while you drive</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Choice</th><th scope="col">Cheaper option</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Windows or air conditioning</th><td>Windows in town, AC at motorway speed</td><td>Open windows add drag that grows with speed</td></tr>
+        <tr><th scope="row">Air conditioning setting</th><td>Lower fan, warmer setting than maximum</td><td>The compressor is an extra engine load</td></tr>
+        <tr><th scope="row">Lane choice</th><td>The lane that keeps moving</td><td>Stopping and restarting costs more than a slightly longer route</td></tr>
+        <tr><th scope="row">Weaving to pass</th><td>Hold a steady lane</td><td>Each surge and brake is fuel bought twice</td></tr>
+        <tr><th scope="row">Cold first miles</th><td>Gentle driving until the engine warms</td><td>A cold engine runs rich and thirsty</td></tr>
+        <tr><th scope="row">Heated seats and screens</th><td>Use them, then switch off</td><td>Small electrical loads, best used briefly</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    None of these is large on its own. Together they are the difference between a car that returns
+    its brochure figure and one that returns 20% less.
+  </p>
+
+  <h2>What driving-smooth does not mean</h2>
+  <ul>
+    <li><strong>Driving far below the flow of traffic.</strong> It can be unsafe and it frustrates everyone. Save fuel inside the speed the road is actually moving at.</li>
+    <li><strong>Drafting close behind trucks.</strong> Dangerous, illegal in many places, and a terrible place to be if they brake.</li>
+    <li><strong>Rolling up to junctions in neutral at speed.</strong> You lose engine braking and engine response exactly when you might need it.</li>
+    <li><strong>Pulse-and-glide in traffic.</strong> A technique for empty roads and steady-state testing. In real traffic it surges the cars behind you.</li>
+    <li><strong>Turning off the engine downhill at speed.</strong> You lose power steering assistance feel, brake vacuum reserve and engine braking. It is not a fuel strategy, it is a hazard.</li>
+  </ul>
+
+  <h2>What it is worth, in money</h2>
+  <p>
+    Illustrative example: a car doing 12,000 miles a year at 35 US MPG uses about 343 gallons. A
+    steady 10% saving from smoother, slower driving is about 34 gallons a year, roughly $119 a year
+    at $3.50 a gallon, or around 130 litres and a similar saving in metric money at local prices. The
+    <a href="/fuel-cost-calculator/">fuel cost calculator</a> does the same sum with your mileage, your
+    MPG and your price. For longer trips, the
+    <a href="/trip-fuel-calculator/">trip fuel calculator</a> shows what the whole journey should cost
+    before you set off.
+  </p>
+  <p>
+    Habits compound. One tank of gentle anticipation is hard to measure; a month of it shows up as a
+    longer gap between fill-ups. Measure a few tanks, change one habit at a time, and keep the ones
+    that work. For the car-side list, tyres, roof boxes and servicing, read
+    <a href="/guides/reduce-fuel-consumption/">22 ways to reduce fuel consumption</a>.
+  </p>
+</GuidePage>

@@ -30,6 +30,18 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    slug: "how-to-save-fuel-while-driving",
+    title: "How to Save Fuel While Driving: Habits That Work",
+    h1: "How to save fuel while driving",
+    description:
+      "Save fuel while driving with habits that actually work: anticipate the road ahead, accelerate gently, pick the efficient speed, and stop wasting fuel in queues.",
+    excerpt: "The cheapest fuel saving is behind the wheel. Anticipate, drive smoothly, and let the road do the work.",
+    updated: "2026-12-14",
+    minutes: 8,
+    topic: "Saving fuel",
+    calculators: ["speed-vs-fuel-economy", "fuel-consumption-calculator", "idle-fuel-calculator", "trip-fuel-calculator", "fuel-cost-calculator"],
+  },
+  {
     slug: "how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline",
     title: "E10 Ethanol Fuel Economy: E10 vs Pure Gasoline MPG",
     h1: "E10 ethanol vs pure gasoline: fuel economy compared",
