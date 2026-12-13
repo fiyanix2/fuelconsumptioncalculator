@@ -1,0 +1,150 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("do-winter-tyres-affect-fuel-consumption");
+
+const faqs = [
+  {
+    q: "How much extra fuel do winter tyres use?",
+    a: "Usually a little, and it depends more on the specific model than on the season. In ADAC's 2024 16-inch winter tyre test, all twelve tyres finished within about 3% of each other on fuel, a spread of roughly 0.1 L/100km at a steady 100 km/h. Against an efficient summer tyre, a typical winter tyre might cost somewhere around 0 to 0.3 L/100km, while a low rolling-resistance winter tyre can match a mid-range summer tyre. Treat those as test ranges, not promises for your car.",
+  },
+  {
+    q: "Do narrower winter tyres save fuel?",
+    a: "Often a little. A narrower tyre usually has lower rolling resistance and cuts through slush better, which is one reason winter fitments are often one size narrower than summer. Only fit sizes your car's documentation allows, and check the load and speed ratings. Do not go narrower than approved just to chase a fuel saving.",
+  },
+  {
+    q: "Should I inflate winter tyres above the placard pressure?",
+    a: "No. Inflate to the pressure in the car's handbook or door jamb, checked when the tyres are cold. Cold weather drops tyre pressure by roughly 1 to 2 psi (0.07 to 0.14 bar) for every 10°C fall, so check every couple of weeks in winter and top up to the placard figure. Overinflating beyond the placard figure reduces grip and does not help you.",
+  },
+  {
+    q: "Are all-season tyres a fuel saving compromise?",
+    a: "They can be. A modern all-season tyre with the three-peak mountain snowflake (3PMSF) symbol is tested for snow grip and can stay on the car all year, which avoids a second set of wheels and gives fuel economy between a summer and a dedicated winter tyre. In hard winter conditions a dedicated winter tyre still grips better, so the choice depends on how much snow and ice you actually drive on.",
+  },
+  {
+    q: "When should winter tyres come off?",
+    a: "A common rule of thumb is when temperatures stay consistently above about 7°C (45°F). Above that, a winter tyre's softer compound wears faster and grips less well on warm dry roads than a summer tyre. Local rules vary, and in some places winter tyres are legally required in the winter months regardless of temperature, so follow the rules where you drive.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: fuel economy in cold weather", url: "https://fueleconomy.gov/feg/coldweather.shtml" },
+  { label: "US DOE: keeping tyres properly inflated", url: "https://www.fueleconomy.gov/feg/maintain.jsp" },
+  { label: "European Commission: tyre properties and rolling resistance", url: "https://energy-efficient-products.ec.europa.eu/product-list/tyres/tyres-properties-introduction_en" },
+  { label: "ADAC 2024 winter tyre test fuel results", url: "https://www.tyrereviews.com/Tyre-Tests/2024-ADAC-16-inch-Winter-Tyre-Test.htm/Charts/" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    Short answer: yes, a little, usually less than the weather itself costs you. Winter tyres are not
+    magic fuel sinks, and a good one can be as frugal as an ordinary summer tyre. The honest answer
+    depends on which tyre, which car and which month, so this guide separates the tyre effect from
+    the winter effect.
+  </p>
+
+  <h2>Why winter tyres can use more fuel</h2>
+  <p>
+    Fuel use goes up when rolling resistance goes up, meaning the energy lost every time the tyre
+    flexes as it rolls. Winter tyres flex in ways that lose a bit more energy:
+  </p>
+  <ul>
+    <li><strong>Softer rubber.</strong> Winter compound stays flexible in the cold. That is the point for grip, but softer rubber deforms more, and deformation turns into heat instead of forward motion.</li>
+    <li><strong>Deeper, blockier tread.</strong> Winter tread blocks are taller and more deeply cut, with extra sipes (thin slits) for icy grip. More flexing tread means more energy lost per wheel turn.</li>
+    <li><strong>Studs, where fitted.</strong> Studded tyres measured slightly higher rolling resistance as a group in road studies, though the difference was small and not consistent.</li>
+  </ul>
+  <p>
+    A useful rule from tyre research is the "return factor": a 10% change in rolling resistance
+    typically changes a car's fuel use by roughly 2 to 3%. So even a noticeably higher-resistance
+    winter tyre does not produce a dramatic fuel bill, because rolling resistance is only part of
+    what the engine does, especially at higher speeds where air drag takes over.
+  </p>
+
+  <h2>Why the effect is smaller and messier than the headlines</h2>
+  <p>
+    Large road tests that measured dozens of tyres found wide overlap between summer, all-season and
+    winter tyres. Some winter models rolled easier than some summer models. In other words, the
+    spread <em>within</em> each category is often bigger than the average gap <em>between</em>
+    categories. You are not buying "winter" as a fuel figure, you are buying a specific model.
+  </p>
+  <p>
+    ADAC's 2024 test of twelve 16-inch winter tyres is a good example. Measured at a steady
+    100 km/h on a real car, the best and worst tyres were about 0.1 L/100km apart, under 3%. That
+    is the kind of difference you would struggle to notice tank to tank, even though it adds up over
+    a winter.
+  </p>
+
+  <h2>The EU tyre label tells you the rolling resistance</h2>
+  <p>
+    In Europe, every car tyre carries a fuel efficiency grade from A (lowest rolling resistance) to
+    E (highest). The grade is based on a measured rolling resistance coefficient: class A is at or
+    below 6.5 N/kN for passenger cars, class C runs from 7.8 to 9.0, and class E is 10.6 or above.
+    Each step down the scale is often quoted as roughly 0.1 L/100km, which makes it a handy
+    comparison tool when two winter tyres both grip well.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">EU fuel grade</th><th scope="col">Rolling resistance (car tyres)</th><th scope="col">What it means</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A</th><td>6.5 N/kN or less</td><td>Lowest resistance, rare on winter tyres</td></tr>
+        <tr><th scope="row">B</th><td>6.6 to 7.7 N/kN</td><td>Good winter choice if grip tests agree</td></tr>
+        <tr><th scope="row">C</th><td>7.8 to 9.0 N/kN</td><td>Typical for many winter tyres</td></tr>
+        <tr><th scope="row">D</th><td>9.1 to 10.5 N/kN</td><td>Noticeably thirstier</td></tr>
+        <tr><th scope="row">E</th><td>10.6 N/kN or more</td><td>Highest resistance, avoid if alternatives exist</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Read the label alongside wet grip and the three-peak mountain snowflake symbol, which means the
+    tyre passed a snow grip test. A tyre that saves fuel but stops late in the wet is not a saving.
+  </p>
+
+  <h2>The bigger winter penalty is the winter, not the tyres</h2>
+  <p>
+    The US Department of Energy estimates that a conventional petrol car's city fuel economy is
+    roughly 15% lower at 20°F (about -7°C) than at 77°F (25°C), and up to about 24% lower on short
+    trips of 3 to 4 miles. Winter tyres are only a small slice of that. The rest comes from:
+  </p>
+  <ul>
+    <li><strong>Lower tyre pressure.</strong> Air contracts in the cold, dropping pressure by about 1 to 2 psi per 10°C. Soft tyres roll harder.</li>
+    <li><strong>Cold oil and fluids.</strong> A cold engine and gearbox are stiff, and the engine runs rich until it warms up.</li>
+    <li><strong>Winter fuel blends.</strong> Winter-grade petrol can carry slightly less energy per litre or gallon than summer blends.</li>
+    <li><strong>Denser air.</strong> Cold air is thicker, so the car pushes harder at motorway speed.</li>
+    <li><strong>Idling to warm up, heaters and defrosters.</strong> All of it burns fuel at zero miles per gallon.</li>
+    <li><strong>Slower, shorter trips.</strong> Snow, traffic and short hops keep the car in its least efficient state.</li>
+  </ul>
+  <p>
+    That is why blaming the tyres for a bad January tank is usually wrong. The same car on summer
+    tyres in January would still be thirsty, and considerably less safe.
+  </p>
+
+  <h2>What it adds up to over a winter</h2>
+  <p>
+    Illustrative arithmetic, not a promise: if a winter tyre costs your car an extra 0.2 L/100km
+    and you drive 10,000 km on them, that is 20 extra litres over the season. At your local pump
+    price you can price it in seconds with the
+    <a href="/fuel-cost-calculator/">fuel cost calculator</a>, and the
+    <a href="/co2-emissions-calculator/">CO2 calculator</a> shows the emissions side. Put your summer
+    and winter figures into the <a href="/#fuel-consumption-calculator">fuel consumption calculator</a>
+    to see your own gap, ideally measured over several tanks each way using the
+    <a href="/guides/measure-real-fuel-economy/">tank-to-tank method</a>.
+  </p>
+
+  <h2>Offsetting the cost without giving up grip</h2>
+  <ol>
+    <li><strong>Check pressures every two weeks in cold weather,</strong> when cold, and inflate to the placard figure. This is the cheapest recovery of winter fuel losses.</li>
+    <li><strong>Pick an efficient winter model.</strong> Look for a B-rated fuel grade with strong wet grip and the snowflake symbol, ideally backed by independent test results.</li>
+    <li><strong>Use the approved narrower size if offered.</strong> Many cars allow a narrower winter fitment, which usually helps both rolling resistance and slush driving.</li>
+    <li><strong>Drive for the season.</strong> Smooth anticipation and gentle acceleration help more in winter than any tyre choice. See <a href="/guides/how-to-save-fuel-while-driving/">how to save fuel while driving</a>.</li>
+    <li><strong>Do not idle to warm up.</strong> Drive gently after starting; the car warms faster moving, and idling gets zero efficiency.</li>
+    <li><strong>Take the roof box off.</strong> In winter wind and spray it costs more than the tyres do.</li>
+  </ol>
+  <p>
+    And keep perspective. Winter tyres brake far shorter on snow than summer tyres: in TÜV SÜD tests
+    cited by manufacturers, the average saving from 50 km/h on snow was around 30 metres. No fuel
+    saving on offer is worth trading that away. Fit the right tyres for the weather, choose an
+    efficient model, keep the pressures right, and let the fuel penalty stay the small number it is.
+    For the wider list of things that move your consumption, see
+    <a href="/guides/reduce-fuel-consumption/">22 ways to reduce fuel consumption</a>.
+  </p>
+</GuidePage>

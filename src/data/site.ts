@@ -30,6 +30,18 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    slug: "do-winter-tyres-affect-fuel-consumption",
+    title: "Do Winter Tyres Affect Fuel Consumption? Costs Explained",
+    h1: "Do winter tyres affect fuel consumption?",
+    description:
+      "Do winter tyres use more fuel? Yes, a little: softer rubber and deeper tread raise rolling resistance. See typical figures and how to offset the cost.",
+    excerpt: "A little, usually. The specific tyre matters more than the season, and winter itself costs far more fuel than the tyres do.",
+    updated: "2026-12-14",
+    minutes: 8,
+    topic: "Vehicles",
+    calculators: ["fuel-consumption-calculator", "l-100km-calculator", "mpg-calculator", "fuel-cost-calculator", "co2-emissions-calculator"],
+  },
+  {
     slug: "how-to-save-fuel-while-driving",
     title: "How to Save Fuel While Driving: Habits That Work",
     h1: "How to save fuel while driving",
