@@ -22,6 +22,16 @@ const fullTitle = path === "/" ? (title && title !== site.name ? title : `${site
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Apply the saved theme before first paint so there is no flash of the wrong colours.
+      // is:inline keeps Astro from deferring this to the end of the page.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("fuelcalc-theme"); } catch (e) {}
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -30,7 +40,7 @@ const fullTitle = path === "/" ? (title && title !== site.name ? title : `${site
     <meta name="msvalidate.01" content="52CC533113AFD74366179609E51B5E80" />
     <meta name="google-site-verification" content="dVZB1gUxJ2xjyJg1lEJtV9W_lg4-poCHNRl_Fy23tAM" />
     <meta name="theme-color" content="#083d2b" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />

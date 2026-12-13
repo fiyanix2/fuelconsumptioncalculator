@@ -1,0 +1,347 @@
+---
+import { currency } from "../data/calculators";
+
+// Defaults shown before any typing: two legs totalling 300 km and 20 litres at 1.70 a litre.
+const defaultLegs = [
+  { distance: "120", distUnit: "km", fuel: "8", fuelUnit: "L" },
+  { distance: "180", distUnit: "km", fuel: "12", fuelUnit: "L" },
+];
+---
+
+<div class="trp-panel" data-trp-panel>
+  <div class="trp-intro">
+    <h2 id="trp-title">Plan a trip with several stops</h2>
+    <p>
+      Add each leg of your journey, its distance and the fuel you used on it. You get the trip
+      totals, the average consumption for the whole trip, and what each leg cost.
+    </p>
+  </div>
+
+  <div class="trp-grid">
+    <form class="trp-form" data-trip-planner novalidate aria-labelledby="trp-title">
+      <div class="live-row">
+        <span class="live-dot">Live results</span>
+      </div>
+
+      <div class="trp-legs" id="trp-legs">
+        {defaultLegs.map((leg, i) => (
+          <fieldset class="trp-leg" data-leg>
+            <legend class="trp-leg-label">Leg {i + 1}</legend>
+            <button type="button" class="trp-remove" aria-label={`Remove leg ${i + 1}`}>−</button>
+            <div class="trp-leg-row">
+              <div class="field">
+                <label for={`trp-leg-${i}-dist`}>Distance</label>
+                <div class="field-unit">
+                  <input id={`trp-leg-${i}-dist`} name={`leg${i}Dist`} type="number" inputmode="decimal" value={leg.distance} min="0" step="any" autocomplete="off" placeholder="e.g. 120" />
+                  <select name={`leg${i}DistUnit`} aria-label={`Distance unit for leg ${i + 1}`}>
+                    <option value="km" selected={leg.distUnit === "km"}>km</option>
+                    <option value="mi" selected={leg.distUnit === "mi"}>miles</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for={`trp-leg-${i}-fuel`}>Fuel used</label>
+                <div class="field-unit">
+                  <input id={`trp-leg-${i}-fuel`} name={`leg${i}Fuel`} type="number" inputmode="decimal" value={leg.fuel} min="0" step="any" autocomplete="off" placeholder="e.g. 8" />
+                  <select name={`leg${i}FuelUnit`} aria-label={`Fuel unit for leg ${i + 1}`}>
+                    <option value="L" selected={leg.fuelUnit === "L"}>litres</option>
+                    <option value="galUS" selected={leg.fuelUnit === "galUS"}>US gal</option>
+                    <option value="galUK" selected={leg.fuelUnit === "galUK"}>UK gal</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        ))}
+      </div>
+
+      <div class="trp-actions">
+        <button type="button" class="trp-add-leg" id="trp-add-leg">+ Add leg</button>
+      </div>
+
+      <div class="trp-shared">
+        <div class="field">
+          <label for="trp-price">Fuel price</label>
+          <div class="field-unit">
+            <input id="trp-price" name="price" type="number" inputmode="decimal" value="1.7" min="0" step="0.01" autocomplete="off" />
+            <select name="priceUnit" aria-label="Fuel price unit">
+              <option value="L" selected>per litre</option>
+              <option value="galUS">per US gal</option>
+              <option value="galUK">per UK gal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="trp-currency">Currency</label>
+          <select id="trp-currency" name="currency">
+            {currency.map((c) => <option value={c.value} selected={c.value === "$"}>{c.label}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div class="trp-actions trp-final-actions">
+        <button type="button" class="btn btn-primary" data-print>
+          <span class="btn-icon" aria-hidden="true">🖨️</span>Print results
+        </button>
+        <button type="button" class="btn-reset" id="trp-reset">Reset</button>
+      </div>
+    </form>
+
+    <div class="trp-out" data-trp-results aria-live="polite" aria-atomic="true">
+      <p class="trp-empty">Add a distance and fuel used for at least one leg to see your trip totals.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const US_GAL = 3.785411784;
+  const UK_GAL = 4.54609;
+  const MI = 1.609344;
+
+  const nf = (n: number, d: number) =>
+    new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+
+  const money = (n: number, cur: string) => `${cur}${nf(n, Math.abs(n) >= 100 ? 0 : 2)}`;
+
+  const num = (el: HTMLInputElement | null) => {
+    if (!el) return 0;
+    const n = Number.parseFloat(el.value.trim().replace(/\s/g, "").replace(",", "."));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+
+  const litresFrom = (amount: number, unit: string) =>
+    unit === "galUS" ? amount * US_GAL : unit === "galUK" ? amount * UK_GAL : amount;
+
+  const kmFrom = (amount: number, unit: string) => (unit === "mi" ? amount * MI : amount);
+
+  const panel = document.querySelector<HTMLElement>("[data-trp-panel]");
+  if (panel) {
+    const form = panel.querySelector<HTMLFormElement>("[data-trip-planner]")!;
+    const legsBox = panel.querySelector<HTMLElement>("#trp-legs")!;
+    const out = panel.querySelector<HTMLElement>("[data-trp-results]")!;
+
+    const defaultLegs = [
+      { distance: "120", fuel: "8" },
+      { distance: "180", fuel: "12" },
+    ];
+
+    const legHTML = (distance = "", fuel = "") => `
+      <fieldset class="trp-leg" data-leg>
+        <legend class="trp-leg-label">Leg</legend>
+        <button type="button" class="trp-remove" aria-label="Remove leg">−</button>
+        <div class="trp-leg-row">
+          <div class="field">
+            <label>Distance</label>
+            <div class="field-unit">
+              <input type="number" inputmode="decimal" value="${distance}" min="0" step="any" autocomplete="off" placeholder="e.g. 120" />
+              <select aria-label="Distance unit">
+                <option value="km" selected>km</option>
+                <option value="mi">miles</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Fuel used</label>
+            <div class="field-unit">
+              <input type="number" inputmode="decimal" value="${fuel}" min="0" step="any" autocomplete="off" placeholder="e.g. 8" />
+              <select aria-label="Fuel unit">
+                <option value="L" selected>litres</option>
+                <option value="galUS">US gal</option>
+                <option value="galUK">UK gal</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </fieldset>`;
+
+    const reindex = () => {
+      const legs = Array.from(legsBox.querySelectorAll<HTMLElement>("[data-leg]"));
+      legs.forEach((leg, i) => {
+        const label = leg.querySelector<HTMLElement>(".trp-leg-label");
+        if (label) label.textContent = `Leg ${i + 1}`;
+        const remove = leg.querySelector<HTMLButtonElement>(".trp-remove");
+        if (remove) {
+          remove.setAttribute("aria-label", `Remove leg ${i + 1}`);
+          remove.hidden = legs.length <= 1;
+        }
+        const dist = leg.querySelector<HTMLInputElement>('input[type="number"]');
+        const fuel = leg.querySelectorAll<HTMLInputElement>('input[type="number"]')[1];
+        const distLabel = leg.querySelector<HTMLLabelElement>("label");
+        const fuelLabel = leg.querySelectorAll<HTMLLabelElement>("label")[1];
+        if (distLabel && dist) { distLabel.htmlFor = `trp-leg-${i}-dist`; dist.id = `trp-leg-${i}-dist`; }
+        if (fuelLabel && fuel) { fuelLabel.htmlFor = `trp-leg-${i}-fuel`; fuel.id = `trp-leg-${i}-fuel`; }
+        const selects = leg.querySelectorAll<HTMLSelectElement>("select");
+        selects[0]?.setAttribute("aria-label", `Distance unit for leg ${i + 1}`);
+        selects[1]?.setAttribute("aria-label", `Fuel unit for leg ${i + 1}`);
+      });
+    };
+
+    const render = () => {
+      const legs = Array.from(legsBox.querySelectorAll<HTMLElement>("[data-leg]"));
+      const cur = (form.elements.namedItem("currency") as HTMLSelectElement | null)?.value || "$";
+      const price = num(form.elements.namedItem("price") as HTMLInputElement | null);
+      const priceUnit = (form.elements.namedItem("priceUnit") as HTMLSelectElement | null)?.value || "L";
+      const pricePerLitre =
+        priceUnit === "galUS" ? price / US_GAL : priceUnit === "galUK" ? price / UK_GAL : price;
+
+      let totalKm = 0;
+      let totalLitres = 0;
+      const rows: { index: number; km: number; litres: number; l100: number; cost: number }[] = [];
+
+      legs.forEach((leg, i) => {
+        const inputs = leg.querySelectorAll<HTMLInputElement>('input[type="number"]');
+        const selects = leg.querySelectorAll<HTMLSelectElement>("select");
+        const distRaw = num(inputs[0] ?? null);
+        const fuelRaw = num(inputs[1] ?? null);
+        if (!distRaw || !fuelRaw) return;
+        const km = kmFrom(distRaw, selects[0]?.value || "km");
+        const litres = litresFrom(fuelRaw, selects[1]?.value || "L");
+        totalKm += km;
+        totalLitres += litres;
+        rows.push({ index: i + 1, km, litres, l100: (litres / km) * 100, cost: litres * pricePerLitre });
+      });
+
+      if (!totalKm || !totalLitres) {
+        out.innerHTML = `<p class="trp-empty">Add a distance and fuel used for at least one leg to see your trip totals.</p>`;
+        return;
+      }
+
+      const avgL100 = (totalLitres / totalKm) * 100;
+      const totalCost = totalLitres * pricePerLitre;
+      const costValue = (n: number) => (pricePerLitre ? money(n, cur) : "—");
+
+      const items = [
+        { label: "Total distance", value: `${nf(totalKm, 0)} km`, unit: `${nf(totalKm / MI, 0)} miles` },
+        { label: "Total fuel", value: `${nf(totalLitres, 1)} litres`, unit: "" },
+        { label: "Average consumption", value: `${nf(avgL100, 2)}`, unit: "L/100 km" },
+        { label: "Average US MPG", value: nf(235.214583 / avgL100, 1), unit: "mpg" },
+        { label: "Average UK MPG", value: nf(282.480936 / avgL100, 1), unit: "mpg" },
+        { label: "Total cost", value: costValue(totalCost), unit: pricePerLitre ? "" : "add a fuel price" },
+        { label: "Cost per 100 km", value: costValue(avgL100 * pricePerLitre), unit: pricePerLitre ? "" : "add a fuel price" },
+        { label: "CO2 emitted", value: `${nf(totalLitres * 2.31, 1)} kg`, unit: "" },
+      ];
+
+      const legRows = rows
+        .map(
+          (r) => `
+        <li class="trp-leg-row-result">
+          <span class="trp-leg-result-name">Leg ${r.index}</span>
+          <span class="trp-leg-result-meta">${nf(r.km, 0)} km · ${nf(r.litres, 1)} L · ${nf(r.l100, 1)} L/100 km${pricePerLitre ? ` · ${money(r.cost, cur)}` : ""}</span>
+        </li>`
+        )
+        .join("");
+
+      out.innerHTML = `
+        <p class="trp-result-label">Trip totals</p>
+        <p class="trp-headline">${nf(totalKm, 0)} km <span>·</span> ${nf(avgL100, 1)} L/100 km average</p>
+        <ul class="trp-rows">
+          ${items
+            .map(
+              (item) => `
+          <li class="trp-row">
+            <span class="trp-row-label">${item.label}</span>
+            <span class="trp-row-value">${item.value}${item.unit ? ` <span class="trp-row-unit">${item.unit}</span>` : ""}</span>
+          </li>`
+            )
+            .join("")}
+        </ul>
+        <p class="trp-result-label trp-legs-label">By leg</p>
+        <ul class="trp-leg-results">${legRows}</ul>
+        <p class="trp-note">Tip: enter the actual litres or gallons you put in at each fill-up for the most accurate average.</p>`;
+    };
+
+    form.addEventListener("input", render);
+    form.addEventListener("change", render);
+    form.addEventListener("submit", (event) => event.preventDefault());
+
+    panel.querySelector<HTMLButtonElement>("#trp-add-leg")?.addEventListener("click", () => {
+      legsBox.insertAdjacentHTML("beforeend", legHTML());
+      reindex();
+      render();
+      legsBox.querySelectorAll<HTMLInputElement>("[data-leg] input[type='number']")[legsBox.querySelectorAll("[data-leg]").length * 2 - 2]?.focus();
+    });
+
+    legsBox.addEventListener("click", (event) => {
+      const btn = (event.target as HTMLElement).closest<HTMLButtonElement>(".trp-remove");
+      if (!btn) return;
+      if (legsBox.querySelectorAll("[data-leg]").length <= 1) return;
+      btn.closest("[data-leg]")?.remove();
+      reindex();
+      render();
+    });
+
+    panel.querySelector<HTMLButtonElement>("#trp-reset")?.addEventListener("click", () => {
+      legsBox.innerHTML = defaultLegs.map((l) => legHTML(l.distance, l.fuel)).join("");
+      const price = form.elements.namedItem("price") as HTMLInputElement | null;
+      if (price) price.value = "1.7";
+      const priceUnit = form.elements.namedItem("priceUnit") as HTMLSelectElement | null;
+      if (priceUnit) priceUnit.value = "L";
+      const cur = form.elements.namedItem("currency") as HTMLSelectElement | null;
+      if (cur) cur.value = "$";
+      reindex();
+      render();
+    });
+
+    reindex();
+    render();
+  }
+</script>
+
+<style is:global>
+  .trp-panel { display: block; }
+  .trp-intro { padding: 1.35rem 1.4rem 0; }
+  .trp-intro h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin: 0 0 0.4rem; letter-spacing: -0.015em; }
+  .trp-intro p { margin: 0; color: var(--color-ink-soft); max-width: 82ch; font-size: 0.95rem; }
+
+  .trp-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; }
+  .trp-form { padding: 1.1rem 1.4rem 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .trp-form .live-row { display: flex; justify-content: flex-end; }
+  .trp-legs { display: flex; flex-direction: column; gap: 0.7rem; }
+  .trp-leg { border: 1px solid var(--color-line); border-radius: 0.45rem; padding: 0.85rem; background: var(--color-surface); display: flex; flex-direction: column; gap: 0.6rem; position: relative; margin: 0; min-width: 0; }
+  .trp-leg-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); padding: 0; }
+  .trp-remove { appearance: none; border: 1px solid var(--color-line); background: transparent; color: var(--color-ink-soft); width: 1.9rem; height: 1.9rem; border-radius: 50%; cursor: pointer; font-size: 1.1rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; position: absolute; top: 0.55rem; right: 0.65rem; }
+  .trp-remove:hover { border-color: var(--color-green); color: var(--color-green); background: var(--color-surface-2); }
+  .trp-remove[hidden] { display: none; }
+  .trp-leg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .trp-leg-row .field { margin: 0; min-width: 0; }
+
+  .trp-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .trp-add-leg { appearance: none; border: 1.5px solid var(--color-line); background: var(--color-surface); color: var(--color-ink); border-radius: 0.4rem; padding: 0.55rem 0.9rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+  .trp-add-leg:hover { border-color: var(--color-green); color: var(--color-green); }
+  .trp-final-actions .btn { flex: 1 1 auto; min-height: 2.7rem; font-size: 0.92rem; }
+  .trp-final-actions .btn-reset { flex: 0 0 auto; }
+  .btn-icon { font-size: 1.05em; line-height: 1; }
+
+  .trp-shared { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.9rem; }
+  .trp-shared .field { min-width: 0; }
+
+  .trp-out { background: var(--color-green-deep); color: #fff; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .trp-empty { margin: 0; color: #cfe2d8; font-size: 0.95rem; }
+  .trp-result-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #a9c4b3; margin: 0.9rem 0 0.35rem; }
+  .trp-out .trp-result-label:first-child { margin-top: 0; }
+  .trp-headline { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; margin: 0 0 0.7rem; color: var(--color-lime); }
+  .trp-headline span { color: #a9c4b3; }
+  .trp-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .trp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .trp-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .trp-row-label { font-size: 0.9rem; color: #cfe0d4; }
+  .trp-row-value { font-family: var(--font-display); font-size: 1.15rem; font-weight: 650; color: var(--color-lime); text-align: right; }
+  .trp-row-unit { font-size: 0.75rem; color: #b9cfc1; font-weight: 500; margin-left: 0.2rem; }
+  .trp-legs-label { margin-top: 1rem; }
+  .trp-leg-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .trp-leg-row-result { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .trp-leg-result-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #a9c4b3; }
+  .trp-leg-result-meta { font-size: 0.9rem; color: #e6f3ec; font-variant-numeric: tabular-nums; }
+  .trp-note { margin: 0.9rem 0 0; font-size: 0.8rem; color: #b9cfc8; max-width: 82ch; }
+
+  @media (max-width: 860px) {
+    .trp-grid { grid-template-columns: 1fr; }
+    .trp-intro { padding: 1.2rem 1.15rem 0; }
+    .trp-form { padding: 1rem 1.15rem 1.2rem; }
+    .trp-out { padding: 1.2rem 1.15rem; }
+  }
+  @media (max-width: 560px) {
+    .trp-leg-row, .trp-shared { grid-template-columns: 1fr; }
+  }
+</style>

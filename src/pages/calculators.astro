@@ -93,7 +93,7 @@ const schema = [
   .cat-head h2 { font-size: 1.35rem; margin: 0; }
   .cat-head p { margin: 0; font-size: 0.9rem; color: var(--color-ink-soft); }
   .calc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .cc { position: relative; display: flex; flex-direction: column; gap: 0.5rem; background: #fffdf7; border: 1px solid var(--color-line); border-radius: 1rem; padding: 1.25rem; min-height: 240px; text-decoration: none; color: var(--color-ink); transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+  .cc { position: relative; display: flex; flex-direction: column; gap: 0.5rem; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 1rem; padding: 1.25rem; min-height: 240px; text-decoration: none; color: var(--color-ink); transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
   .cc:hover { border-color: var(--color-green); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(8,61,43,0.08); }
   .cc-arrow { position: absolute; top: 1rem; right: 1rem; font-size: 1.15rem; color: var(--color-ink-soft); line-height: 1; }
   .cc-icon { font-size: 2.2rem; line-height: 1; margin-bottom: 0.6rem; display: block; }
@@ -105,7 +105,7 @@ const schema = [
   @media (max-width: 900px) { .calc-cards { grid-template-columns: 1fr 1fr; } .cat-head { grid-template-columns: 1fr; gap: 0.2rem; } }
   @media (max-width: 560px) { .calc-cards { grid-template-columns: 1fr; } }
   .search-section { margin: 2rem auto 1.5rem; max-width: 42rem; }
-  .search-input { width: 100%; max-width: 42rem; padding: 0.8rem 1rem; border: 1px solid var(--color-line); border-radius: 0.5rem; font-size: 1rem; background: #fffdf7; color: var(--color-ink); box-sizing: border-box; }
+  .search-input { width: 100%; max-width: 42rem; padding: 0.8rem 1rem; border: 1px solid var(--color-line); border-radius: 0.5rem; font-size: 1rem; background: var(--color-surface); color: var(--color-ink); box-sizing: border-box; }
   .search-input:focus { outline: none; border-color: var(--color-green); box-shadow: 0 0 0 3px rgba(8,61,43,0.1); }
   .search-results { margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-ink-soft); min-height: 1.2rem; }
 </style>

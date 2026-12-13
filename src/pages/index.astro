@@ -139,6 +139,7 @@ const schema = [
       <div class="meta-row">
         <span>Reviewed {site.updated}</span>
         <a href="#fuel-consumption-calculator" data-tab-link="compare">Compare two cars</a>
+        <a href="#fuel-consumption-calculator" data-tab-link="trip">Plan a trip</a>
         <a href="/methodology/">Methodology and sources</a>
       </div>
     </div>
@@ -455,7 +456,7 @@ const schema = [
   .home-prose h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 2.6rem 0 1rem; }
   .home-prose h2:first-child, .home-prose .eyebrow + h2 { margin-top: 0.2rem; }
   .home-prose h3 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
-  .home-prose table { background: #fffdf7; }
+  .home-prose table { background: var(--color-surface); }
   .formula { background: var(--color-paper-2); border: 1px solid var(--color-line); border-radius: 0.4rem; padding: 1rem 1.1rem; margin: 1.2rem 0; }
   .formula p { margin: 0.5rem 0 0.1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); }
   .formula p:first-child { margin-top: 0; }
@@ -466,7 +467,7 @@ const schema = [
   .hero-side { padding-bottom: 0.3rem; }
   .dial {
     border: 1px solid var(--color-ink);
-    background: #fffdf7;
+    background: var(--color-surface);
     border-radius: 0.5rem;
     padding: 1.1rem 1.2rem;
     display: flex;
@@ -510,7 +511,7 @@ const schema = [
   .band-copy h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin: 0.2rem 0 0.8rem; }
   .band-copy p { color: var(--color-ink-soft); font-size: 0.97rem; }
   .band-link { margin-top: 1.2rem; font-weight: 650; font-size: 0.9rem; }
-  .band-table table { background: #fffdf7; border: 1px solid var(--color-line); font-size: 0.88rem; }
+  .band-table table { background: var(--color-surface); border: 1px solid var(--color-line); font-size: 0.88rem; }
   .band-table th, .band-table td { padding: 0.55rem 0.7rem; }
   .band-table tbody th { font-weight: 600; }
   .table-note { font-size: 0.75rem; color: #6b7a72; margin: 0.6rem 0 0; }
@@ -523,7 +524,7 @@ const schema = [
   .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
   .guide-card {
     display: flex; flex-direction: column; gap: 0.5rem;
-    background: #fffdf7; border: 1px solid var(--color-line); border-radius: 0.45rem;
+    background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.45rem;
     padding: 1.3rem; text-decoration: none; color: var(--color-ink);
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
@@ -570,6 +571,7 @@ const schema = [
   printRoot.id = "print-result";
 
   const visibleResult = () =>
+    document.querySelector<HTMLElement>("#panel-trip:not([hidden]) .trp-out") ??
     document.querySelector<HTMLElement>("#panel-compare:not([hidden]) .cmp-out") ??
     document.querySelector<HTMLElement>("#panel-consumption .calc-out");
 

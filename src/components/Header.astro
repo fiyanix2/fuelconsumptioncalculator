@@ -42,6 +42,10 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
         ))}
       </ul>
     </details>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Dark mode">
+      <span class="theme-icon sun" aria-hidden="true">☀️</span>
+      <span class="theme-icon moon" aria-hidden="true">🌙</span>
+    </button>
   </div>
 </header>
 
@@ -50,7 +54,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(247, 243, 234, 0.94);
+    background: color-mix(in srgb, var(--color-paper) 94%, transparent);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--color-line);
   }
@@ -99,7 +103,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
     font-size: 0.85rem;
     font-weight: 650;
     color: var(--color-ink);
-    background: #fffdf7;
+    background: var(--color-surface);
   }
   .nav-mobile summary::-webkit-details-marker { display: none; }
   .nav-mobile summary:hover { border-color: var(--color-green); }
@@ -111,7 +115,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
     list-style: none;
     margin: 0;
     padding: 0.35rem;
-    background: #fffdf7;
+    background: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: 0.45rem;
     box-shadow: 0 12px 30px rgba(8, 61, 43, 0.16);
@@ -149,4 +153,52 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
   @media (max-width: 420px) {
     .brand-name { font-size: 1rem; }
   }
+
+  .theme-toggle {
+    appearance: none;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border-radius: 0.35rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    flex: 0 0 auto;
+  }
+  .theme-toggle:hover { border-color: var(--color-green); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--color-green); outline-offset: 2px; }
+  .theme-icon { display: none; line-height: 1; }
+  /* Light theme (the default): show the moon, inviting a switch to dark. */
+  :global(html:not([data-theme="dark"])) .theme-toggle .moon { display: block; }
+  /* Dark theme: show the sun, inviting a switch back to light. */
+  :global([data-theme="dark"]) .theme-toggle .sun { display: block; }
+  :global([data-theme="dark"]) .theme-toggle { background: var(--color-surface-2); border-color: var(--color-line); }
+  :global([data-theme="dark"]) .nav-link.active,
+  :global([data-theme="dark"]) .nav-mobile ul a.active { color: var(--color-green); }
 </style>
+
+<script>
+  // The theme is applied early in BaseLayout; this only wires up the toggle button.
+  const themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    const syncToggle = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.title = dark ? "Light mode" : "Dark mode";
+    };
+    syncToggle();
+    themeToggle.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      try {
+        localStorage.setItem("fuelcalc-theme", dark ? "light" : "dark");
+      } catch (e) {}
+      syncToggle();
+    });
+  }
+</script>

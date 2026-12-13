@@ -6,6 +6,9 @@
   --color-ink: #10201a;
   --color-ink-soft: #43544c;
   --color-line: #d9d2c2;
+  --color-surface: #fffdf7;
+  --color-surface-2: #f2ede1;
+  --color-input-bg: #ffffff;
   --color-green: #0a6e4a;
   --color-green-deep: #083d2b;
   --color-green-ink: #062a1e;
@@ -13,6 +16,142 @@
   --color-amber: #b45309;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0e1410;
+  --color-paper-2: #161e19;
+  --color-ink: #e8f0ea;
+  --color-ink-soft: #a8bfb2;
+  --color-line: #33463a;
+  --color-surface: #141d17;
+  --color-surface-2: #1d2820;
+  --color-input-bg: #141d17;
+  /* A lighter green reads well on dark surfaces; deep green stays for result panels. */
+  --color-green: #5cc48f;
+  --color-amber: #f0a35e;
+}
+
+[data-theme="dark"] body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .calc-shell {
+  background: var(--color-surface);
+  border-color: var(--color-ink);
+}
+
+[data-theme="dark"] .card {
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field select {
+  background: var(--color-input-bg);
+  color: var(--color-ink);
+  border-color: #5c6b60;
+}
+
+[data-theme="dark"] .field input:focus,
+[data-theme="dark"] .field select:focus {
+  border-color: var(--color-green);
+}
+
+[data-theme="dark"] .field-unit select {
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  border-color: #5c6b60;
+}
+
+[data-theme="dark"] .btn-reset {
+  border-color: #5c6b60;
+  color: var(--color-ink-soft);
+}
+
+[data-theme="dark"] .btn-reset:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .calc-tabs {
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] .site-header {
+  background: rgba(14, 20, 16, 0.94);
+}
+
+[data-theme="dark"] .nav-mobile summary {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .nav-mobile summary:hover {
+  border-color: var(--color-green);
+}
+
+[data-theme="dark"] .nav-mobile ul {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+}
+
+[data-theme="dark"] .nav-mobile ul a {
+  color: var(--color-ink-soft);
+}
+
+[data-theme="dark"] .nav-mobile ul a:hover {
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .nav-link {
+  color: var(--color-ink-soft);
+}
+
+[data-theme="dark"] .nav-link:hover {
+  color: var(--color-ink);
+  background: var(--color-surface-2);
+}
+
+[data-theme="dark"] .nav-link.active,
+[data-theme="dark"] .nav-mobile ul a.active,
+[data-theme="dark"] .calc-tab.is-active,
+[data-theme="dark"] .prose blockquote {
+  color: var(--color-green);
+}
+
+[data-theme="dark"] .calc-tab:hover {
+  background: rgba(92, 196, 143, 0.12);
+}
+
+[data-theme="dark"] .calc-tab.is-active {
+  background: rgba(92, 196, 143, 0.14);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: #14532d;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: #1a6b3c;
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .cc,
+[data-theme="dark"] .contact-card,
+[data-theme="dark"] .nf-card,
+[data-theme="dark"] .search-input {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .dial-bar i,
+[data-theme="dark"] .eff-track,
+[data-theme="dark"] .cmp-row-bar {
+  filter: none;
 }
 
 @layer base {
@@ -90,7 +229,7 @@
   .btn-ghost:hover { background: var(--color-ink); color: var(--color-paper); }
 
   .card {
-    background: #fffdf7;
+    background: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: 0.5rem;
   }
@@ -99,14 +238,14 @@
   .field .hint { font-size: 0.75rem; color: #6b7a72; margin-top: 0.3rem; }
   .field input, .field select {
     width: 100%; min-height: 2.75rem; padding: 0.55rem 0.7rem;
-    background: #fff; color: var(--color-ink);
+    background: var(--color-input-bg); color: var(--color-ink);
     border: 1.5px solid #bdb5a3; border-radius: 0.375rem;
     font-variant-numeric: tabular-nums;
   }
   .field input:focus, .field select:focus { border-color: var(--color-green); }
   .field-unit { display: flex; }
   .field-unit input { border-radius: 0.375rem 0 0 0.375rem; }
-  .field-unit select { width: auto; flex: 0 0 auto; border-radius: 0 0.375rem 0.375rem 0; border-left: 0; background: #f2ede1; font-size: 0.85rem; }
+  .field-unit select { width: auto; flex: 0 0 auto; border-radius: 0 0.375rem 0.375rem 0; border-left: 0; background: var(--color-surface-2); font-size: 0.85rem; }
 
   .prose { color: var(--color-ink); }
   .prose > * + * { margin-top: 1.15em; }
@@ -134,7 +273,7 @@
 
   /* Calculator shell */
   .calc-shell {
-    background: #fffdf7;
+    background: var(--color-surface);
     border: 1px solid var(--color-ink);
     border-radius: 0.6rem;
     box-shadow: 6px 6px 0 0 rgba(8, 61, 43, 0.12);
@@ -203,11 +342,11 @@
 }
 
 @media print {
-  header, .site-footer, .skip-link, .strip, .band, .closing, .guide-grid, .calc-form, .calc-actions, .meta-row, .search-section, .cmp-section, .calc-tabs, [data-compare-panel] { display: none !important; }
+  header, .site-footer, .skip-link, .strip, .band, .closing, .guide-grid, .calc-form, .calc-actions, .meta-row, .search-section, .cmp-section, .calc-tabs, [data-compare-panel], .trp-form { display: none !important; }
   body { background: #fff; }
   .calc-shell { box-shadow: none; border: 1px solid #999; }
   .calc-grid { grid-template-columns: 1fr; }
-  .calc-out, .cmp-out { background: #083d2b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .calc-out, .cmp-out, .trp-out { background: #083d2b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; }
 }
 
@@ -217,7 +356,8 @@
   body.printing-result > *:not(#print-result) { display: none !important; }
   body.printing-result #print-result { display: block !important; }
   #print-result .calc-out,
-  #print-result .cmp-out {
+  #print-result .cmp-out,
+  #print-result .trp-out {
     min-height: 0;
     border-radius: 0.4rem;
     background: #083d2b !important;

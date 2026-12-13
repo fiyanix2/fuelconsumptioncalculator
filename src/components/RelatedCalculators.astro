@@ -35,7 +35,7 @@ const items = slugs.map((s) => calculators.find((c) => c.slug === s)).filter(Boo
   .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
   .rel-card {
     display: flex; flex-direction: column; gap: 0.3rem;
-    background: #fffdf7; border: 1px solid var(--color-line); border-radius: 0.45rem;
+    background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.45rem;
     padding: 1rem; text-decoration: none; color: var(--color-ink);
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
