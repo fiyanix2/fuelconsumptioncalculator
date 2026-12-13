@@ -11,7 +11,8 @@ export default defineConfig({
       filter: (page) =>
         !page.includes("/404") &&
         !page.includes("fuelconsumptioncalculator.com/how-to-save-fuel-while-driving") &&
-        !page.includes("fuelconsumptioncalculator.com/guides/average-fuel-consumption-per-km/"),
+        !page.includes("fuelconsumptioncalculator.com/guides/average-fuel-consumption-per-km/") &&
+        !page.includes("fuelconsumptioncalculator.com/average-fuel-consumption-per-km-for-cars"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
@@ -20,5 +21,6 @@ export default defineConfig({
   redirects: {
     "/how-to-save-fuel-while-driving": "/guides/how-to-save-fuel-while-driving/",
     "/guides/average-fuel-consumption-per-km": "/guides/average-fuel-consumption-per-km-for-cars/",
+    "/average-fuel-consumption-per-km-for-cars": "/guides/average-fuel-consumption-per-km-for-cars/",
   },
 });
