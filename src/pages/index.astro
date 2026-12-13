@@ -1,12 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Calculator from "../components/Calculator.astro";
+import CalcTabs from "../components/CalcTabs.astro";
 import FAQ from "../components/FAQ.astro";
 import { calculators, bySlug, calcHref } from "../data/calculators";
 import { calculatorIcons } from "../data/calculator-icons";
 import { guides, site } from "../data/site";
 import { appSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
-import CompareCars from "../components/CompareCars.astro";
 
 const heroCalc = bySlug("fuel-consumption-calculator");
 
@@ -133,13 +132,13 @@ const schema = [
     </div>
 
     <div class="wrap calc-anchor" id="fuel-consumption-calculator">
-      <Calculator calc={heroCalc} />
+      <CalcTabs calc={heroCalc} />
       <p class="caption">
         Distance and fuel from one fill-up is enough. The result appears on the right as you type.
       </p>
       <div class="meta-row">
         <span>Reviewed {site.updated}</span>
-        <a href="#compare-two-cars">Compare two cars</a>
+        <a href="#fuel-consumption-calculator" data-tab-link="compare">Compare two cars</a>
         <a href="/methodology/">Methodology and sources</a>
         <button type="button" class="print-btn" data-print>Print this page</button>
       </div>
@@ -154,8 +153,6 @@ const schema = [
       <p><strong>24 tools</strong> from commuting to towing and CO2</p>
     </div>
   </section>
-
-  <CompareCars />
 
   <section class="wrap section narrow prose home-prose" aria-labelledby="what-is-title">
     <p class="eyebrow">The short version</p>

@@ -3,12 +3,14 @@ import type { Calculator } from "../data/calculators";
 
 interface Props {
   calc: Calculator;
+  /** Render without the shell frame, for use inside the tabbed homepage calculator. */
+  bare?: boolean;
 }
 
-const { calc } = Astro.props;
+const { calc, bare = false } = Astro.props;
 ---
 
-<section class="calc-shell" aria-label={`${calc.name} inputs and results`}>
+<section class:list={["calc-shell", { "calc-bare": bare }]} aria-label={`${calc.name} inputs and results`}>
   <div class="calc-grid">
     <form data-calculator={calc.id} class="calc-form" novalidate>
       <div class="calc-form-head">
@@ -95,6 +97,13 @@ const { calc } = Astro.props;
 </script>
 
 <style>
+  .calc-shell.calc-bare {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
   .checkbox-row {
     display: flex !important;
     align-items: center;

@@ -24,20 +24,17 @@ const rows = [
 ];
 ---
 
-<section class="wrap section cmp-section" id="compare-two-cars" aria-labelledby="cmp-title">
-  <div class="cmp-head">
-    <div>
-      <p class="eyebrow">Side by side</p>
-      <h2 id="cmp-title">Compare two cars on fuel use and cost</h2>
-      <p class="cmp-lede">
-        Enter each car's fuel figure, your yearly distance and the fuel price. You get both yearly fuel bills and the gap
-        between them, in the units you already use.
-      </p>
-    </div>
+<div class="cmp-panel" data-cmp-panel>
+  <div class="cmp-intro">
+    <h2 id="cmp-title">Compare two cars on fuel use and cost</h2>
+    <p>
+      Enter each car's fuel figure, your yearly distance and the fuel price. You get both yearly bills and the gap between
+      them, in the units you already use.
+    </p>
   </div>
 
-  <div class="cmp-shell">
-    <form class="cmp-form" data-compare novalidate>
+  <div class="cmp-grid">
+    <form class="cmp-form" data-compare novalidate aria-labelledby="cmp-title">
       <div class="cmp-cars">
         <div class="cmp-car">
           <p class="cmp-car-head"><span class="cmp-dot a" aria-hidden="true"></span>Car A</p>
@@ -129,7 +126,7 @@ const rows = [
       </p>
     </div>
   </div>
-</section>
+</div>
 
 <script>
   const US_GAL = 3.785411784;
@@ -162,7 +159,7 @@ const rows = [
   };
 
   const render = (form: HTMLFormElement) => {
-    const out = form.closest(".cmp-shell")?.querySelector<HTMLElement>("[data-cmp-results]");
+    const out = form.closest("[data-cmp-panel]")?.querySelector<HTMLElement>("[data-cmp-results]");
     if (!out) return;
 
     const cur = pick(form, "currency") || "$";
@@ -227,21 +224,13 @@ const rows = [
 </script>
 
 <style is:global>
-  .cmp-section { scroll-margin-top: 6rem; }
-  .cmp-head { margin-bottom: 1.4rem; }
-  .cmp-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 0.2rem 0 0.6rem; }
-  .cmp-lede { color: var(--color-ink-soft); max-width: 78ch; margin: 0; }
+  .cmp-panel { display: block; }
+  .cmp-intro { padding: 1.35rem 1.4rem 0; }
+  .cmp-intro h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin: 0 0 0.4rem; letter-spacing: -0.015em; }
+  .cmp-intro p { margin: 0; color: var(--color-ink-soft); max-width: 82ch; font-size: 0.95rem; }
 
-  .cmp-shell {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    background: #fffdf7;
-    border: 1px solid var(--color-ink);
-    border-radius: 0.6rem;
-    box-shadow: 6px 6px 0 0 rgba(8, 61, 43, 0.12);
-    overflow: hidden;
-  }
-  .cmp-form { padding: 1.3rem; }
+  .cmp-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; }
+  .cmp-form { padding: 1.1rem 1.4rem 1.4rem; }
   .cmp-cars { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
   .cmp-car { border: 1px solid var(--color-line); border-radius: 0.45rem; padding: 0.85rem; background: var(--color-paper); }
   .cmp-car-head {
@@ -255,7 +244,7 @@ const rows = [
   .cmp-shared { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.9rem; margin-top: 0.9rem; }
   .cmp-note { font-size: 0.75rem; color: #6b7a72; margin: 0.9rem 0 0; }
 
-  .cmp-out { background: var(--color-green-deep); color: #fff; padding: 1.3rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .cmp-out { background: var(--color-green-deep); color: #fff; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
   .cmp-verdict { margin: 0; font-size: 1.02rem; line-height: 1.45; color: #e6f3ec; }
   .cmp-verdict strong { color: var(--color-lime); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
   .cmp-empty { margin: 0; color: #cfe2d8; font-size: 0.95rem; }
@@ -263,7 +252,7 @@ const rows = [
   .cmp-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
   .cmp-row { display: flex; flex-direction: column; gap: 0.35rem; }
   .cmp-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
-  .cmp-row-name { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 650; letter-spacing: 0.01em; }
+  .cmp-row-name { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 650; }
   .cmp-row-cost { font-family: var(--font-display); font-size: 1.25rem; }
   .cmp-row-bar { display: block; height: 0.5rem; border-radius: 99px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
   .cmp-row-bar i { display: block; height: 100%; border-radius: 99px; background: rgba(255, 255, 255, 0.45); transition: width 0.25s ease; }
@@ -273,12 +262,13 @@ const rows = [
   .cmp-foot strong { color: #fff; }
   .cmp-foot a { color: var(--color-lime); }
 
-  @media (max-width: 900px) {
-    .cmp-shell { grid-template-columns: 1fr; }
-    .cmp-shared { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) {
+    .cmp-grid { grid-template-columns: 1fr; }
+    .cmp-intro { padding: 1.2rem 1.15rem 0; }
+    .cmp-form { padding: 1rem 1.15rem 1.2rem; }
+    .cmp-out { padding: 1.2rem 1.15rem; }
   }
   @media (max-width: 560px) {
-    .cmp-form { padding: 1rem; }
     .cmp-cars, .cmp-shared { grid-template-columns: 1fr; }
   }
 </style>
