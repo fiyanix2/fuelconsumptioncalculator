@@ -207,6 +207,23 @@
   body { background: #fff; }
   .calc-shell { box-shadow: none; border: 1px solid #999; }
   .calc-grid { grid-template-columns: 1fr; }
-  .calc-out { background: #083d2b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .calc-out, .cmp-out { background: #083d2b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; }
+}
+
+/* Print button: put only the result card on paper */
+#print-result { display: none; }
+@media print {
+  body.printing-result > *:not(#print-result) { display: none !important; }
+  body.printing-result #print-result { display: block !important; }
+  #print-result .calc-out,
+  #print-result .cmp-out {
+    min-height: 0;
+    border-radius: 0.4rem;
+    background: #083d2b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #print-result .result-value { font-size: 3rem; }
+  @page { margin: 14mm; }
 }

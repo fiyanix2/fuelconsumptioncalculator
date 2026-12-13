@@ -140,7 +140,7 @@ const schema = [
         <span>Reviewed {site.updated}</span>
         <a href="#fuel-consumption-calculator" data-tab-link="compare">Compare two cars</a>
         <a href="/methodology/">Methodology and sources</a>
-        <button type="button" class="print-btn" data-print>Print this page</button>
+        <button type="button" class="print-btn" data-print>Print results</button>
       </div>
     </div>
   </section>
@@ -571,6 +571,27 @@ const schema = [
 </style>
 
 <script>
+  // Print only the result panel of whichever tab is open, not the whole page.
   const printBtn = document.querySelector("[data-print]");
+  const printRoot = document.createElement("div");
+  printRoot.id = "print-result";
+
+  const visibleResult = () =>
+    document.querySelector<HTMLElement>("#panel-compare:not([hidden]) .cmp-out") ??
+    document.querySelector<HTMLElement>("#panel-consumption .calc-out");
+
+  window.addEventListener("beforeprint", () => {
+    const source = visibleResult();
+    if (!source) return;
+    printRoot.replaceChildren(source.cloneNode(true));
+    document.body.append(printRoot);
+    document.body.classList.add("printing-result");
+  });
+
+  window.addEventListener("afterprint", () => {
+    printRoot.remove();
+    document.body.classList.remove("printing-result");
+  });
+
   printBtn?.addEventListener("click", () => window.print());
 </script>
