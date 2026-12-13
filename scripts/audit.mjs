@@ -34,6 +34,8 @@ for (const file of files) {
   const words = text.split(" ").length;
   const row = { url, title: title.length, desc: desc.length, h1: h1s, words, ld: ld.length, ldOk, canon: !!canon, noAlt };
   rows.push(row);
+  // Redirect stubs (Astro generates these for config redirects) are intentional: no H1/description/word count expected.
+  if (/http-equiv="refresh"/.test(html)) continue;
   if (title.length < 15 || title.length > 65) { console.log("TITLE LEN", title.length, url, title); issues++; }
   if (desc.length < 70 || desc.length > 170) { console.log("DESC LEN", desc.length, url); issues++; }
   if (h1s !== 1) { console.log("H1 COUNT", h1s, url); issues++; }

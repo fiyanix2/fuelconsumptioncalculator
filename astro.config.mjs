@@ -8,10 +8,14 @@ export default defineConfig({
   build: { inlineStylesheets: "auto" },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/404"),
+      filter: (page) =>
+        !page.includes("/404") && !page.includes("fuelconsumptioncalculator.com/how-to-save-fuel-while-driving"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
   ],
   vite: { plugins: [tailwindcss()] },
+  redirects: {
+    "/how-to-save-fuel-while-driving": "/guides/how-to-save-fuel-while-driving/",
+  },
 });
