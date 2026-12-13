@@ -201,3 +201,12 @@
     .result-grid { grid-template-columns: 1fr 1fr; }
   }
 }
+
+@media print {
+  header, .site-footer, .skip-link, .strip, .band, .closing, .guide-grid, .calc-form, .calc-actions, .meta-row, .search-section { display: none !important; }
+  body { background: #fff; }
+  .calc-shell { box-shadow: none; border: 1px solid #999; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .calc-out { background: #083d2b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; }
+}

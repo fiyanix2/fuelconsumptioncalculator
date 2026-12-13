@@ -34,6 +34,18 @@ const currency: FieldOption[] = [
   { value: "$", label: "USD ($)" },
   { value: "£", label: "GBP (£)" },
   { value: "€", label: "EUR (€)" },
+  { value: "₹", label: "INR (₹)" },
+  { value: "Rs", label: "PKR (Rs)" },
+  { value: "C$", label: "CAD (C$)" },
+  { value: "A$", label: "AUD (A$)" },
+  { value: "R", label: "ZAR (R)" },
+  { value: "₱", label: "PHP (₱)" },
+  { value: "RM", label: "MYR (RM)" },
+  { value: "AED", label: "AED" },
+  { value: "SAR", label: "SAR" },
+  { value: "NZ$", label: "NZD (NZ$)" },
+  { value: "S$", label: "SGD (S$)" },
+  { value: "zł", label: "PLN (zł)" },
 ];
 
 const distanceUnit: FieldOption[] = [
