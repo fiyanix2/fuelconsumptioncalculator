@@ -1,5 +1,5 @@
 ---
-import { calculators } from "../data/calculators";
+import { calculators, calcHref } from "../data/calculators";
 
 interface Props {
   slugs: string[];
@@ -17,7 +17,7 @@ const items = slugs.map((s) => calculators.find((c) => c.slug === s)).filter(Boo
   </div>
   <div class="related-grid">
     {items.map((c) => (
-      <a class="rel-card" href={`/${c.slug}/`}>
+      <a class="rel-card" href={calcHref(c.slug)}>
         <span class="rel-cat">{c.category}</span>
         <span class="rel-name">{c.name}</span>
         <span class="rel-blurb">{c.blurb}</span>

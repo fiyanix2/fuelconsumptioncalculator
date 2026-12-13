@@ -531,4 +531,9 @@ export const calculators: Calculator[] = [
 ];
 
 export const bySlug = (slug: string) => calculators.find((c) => c.slug === slug)!;
+
+// The fuel consumption calculator lives on the homepage (it is the homepage target),
+// so every link to it goes to the homepage calculator anchor instead of a page slug.
+export const HOME_CALC_SLUG = "fuel-consumption-calculator";
+export const calcHref = (slug: string) => (slug === HOME_CALC_SLUG ? "/#fuel-consumption-calculator" : `/${slug}/`);
 export const coreCalculators = calculators.filter((c) => c.category === "Core");

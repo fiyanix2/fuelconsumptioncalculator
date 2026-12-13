@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { calculators } from "../data/calculators";
+import { calculators, calcHref } from "../data/calculators";
 
 const picks = calculators.filter((c) => ["fuel-consumption-calculator", "fuel-cost-calculator", "ev-vs-petrol", "cost-per-mile"].includes(c.slug));
 ---
@@ -11,7 +11,7 @@ const picks = calculators.filter((c) => ["fuel-consumption-calculator", "fuel-co
     <h1>This page ran out of fuel</h1>
     <p class="lead">The link is wrong, or the page moved. The calculators are all still here.</p>
     <div class="nf-links">
-      {picks.map((c) => <a class="nf-card" href={`/${c.slug}/`}><strong>{c.name}</strong><span>{c.blurb}</span></a>)}
+      {picks.map((c) => <a class="nf-card" href={calcHref(c.slug)}><strong>{c.name}</strong><span>{c.blurb}</span></a>)}
     </div>
     <p class="nf-more"><a href="/calculators/" class="link-arrow">Browse all calculators</a> or <a href="/">start from the homepage</a>.</p>
   </div>

@@ -1,4 +1,5 @@
 import { site } from "../data/site";
+import { calcHref } from "../data/calculators";
 import type { Calculator } from "../data/calculators";
 
 const ORG_ID = `${site.url}/#organization`;
@@ -43,7 +44,7 @@ export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
 export const appSchema = (calc: Calculator) => ({
   "@type": "WebApplication",
   name: calc.name,
-  url: new URL(`/${calc.slug}/`, site.url).toString(),
+  url: new URL(calcHref(calc.slug), site.url).toString(),
   description: calc.description,
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Any",

@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Calculator from "../components/Calculator.astro";
 import FAQ from "../components/FAQ.astro";
-import { calculators, bySlug } from "../data/calculators";
+import { calculators, bySlug, calcHref } from "../data/calculators";
 import { calculatorIcons } from "../data/calculator-icons";
 import { guides, site } from "../data/site";
 import { appSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
@@ -29,6 +29,30 @@ const faqs = [
   {
     q: "Which units does FuelConsumptionCalculator support?",
     a: "Litres per 100 km, kilometres per litre, US MPG, UK MPG, miles, kilometres, US gallons, UK gallons and litres. Pick the unit next to any input and the results convert automatically.",
+  },
+  {
+    q: "What is a good fuel consumption figure?",
+    a: "For a modern petrol car, 5 to 7 L/100km (34 to 47 US MPG) is good in mixed driving. Small hatchbacks often beat 5.5 L/100km, while large SUVs and pickups commonly sit between 10 and 13 L/100km. Compare within the same class rather than against a hybrid.",
+  },
+  {
+    q: "How do I calculate L/100km from litres and kilometres?",
+    a: "Divide litres by kilometres, then multiply by 100. For 38 litres over 520 km: 38 / 520 x 100 = 7.3 L/100km. The calculator above does this and shows US MPG, UK MPG and km/L at the same time.",
+  },
+  {
+    q: "Why is US MPG different from UK MPG?",
+    a: "A US gallon is 3.785 litres and an imperial gallon is 4.546 litres, about 20% larger. The same car therefore returns a UK MPG figure roughly 20% higher than its US MPG figure. Neither number is wrong; they use different gallons.",
+  },
+  {
+    q: "Should I use the trip computer or a fill-up calculation?",
+    a: "Use a fill-up calculation for truth and the trip computer for convenience. Tank-to-tank figures include cold starts, idling and the pump's actual delivery, while many trip computers are optimistic by 3 to 10%.",
+  },
+  {
+    q: "Does air conditioning really change fuel consumption?",
+    a: "Yes, but the size depends on conditions. Air conditioning can add roughly 5 to 20% in city driving. At highway speed, using AC is usually cheaper than opening the windows because open windows add aerodynamic drag.",
+  },
+  {
+    q: "How many fill-ups do I need for an accurate figure?",
+    a: "One tank-to-tank measurement gives a usable figure. Three consecutive tanks give a fair average, and five smooth out weather, traffic and motorway bias. Keep using the same pump and the same fill level if you want consistency.",
   },
 ];
 
@@ -62,18 +86,18 @@ const schema = [
       "@type": "ListItem",
       position: i + 1,
       name: c.name,
-      url: new URL(`/${c.slug}/`, site.url).toString(),
+      url: new URL(calcHref(c.slug), site.url).toString(),
     })),
   },
 ];
 ---
 
-<BaseLayout title="FuelConsumptionCalculator" description={site.description} path="/" schema={schema}>
+<BaseLayout title="Fuel Consumption Calculator: L/100km, MPG & km/L" description="Free fuel consumption calculator. Enter distance and fuel used to get L/100km, US MPG, UK MPG and km/L, plus cost per 100 km and CO2. No sign-up." path="/" schema={schema}>
   <section class="hero">
     <div class="wrap hero-top">
       <div class="hero-copy">
         <p class="eyebrow">Free fuel calculators · No sign-up</p>
-        <h1>Know what every <em>mile</em> really costs.</h1>
+        <h1>Fuel consumption calculator: know what every <em>mile</em> really costs.</h1>
         <p class="hero-sub">
           Your dashboard rounds up. The trip computer guesses. FuelConsumptionCalculator gives you the honest number, in the units you
           actually buy fuel in, with the maths written out.
@@ -96,7 +120,7 @@ const schema = [
       </div>
     </div>
 
-    <div class="wrap">
+    <div class="wrap calc-anchor" id="fuel-consumption-calculator">
       <Calculator calc={heroCalc} />
       <p class="caption">
         Distance and fuel from one fill-up is enough. The result appears on the right as you type.
@@ -131,7 +155,7 @@ const schema = [
               const c = bySlug(slug);
               return (
                 <li>
-                  <a href={`/${c.slug}/`}>
+                  <a href={calcHref(c.slug)}>
                     <span class="g-icon" aria-hidden="true">{calculatorIcons[c.slug]}</span>
                     <span class="g-name">{c.name}</span>
                     <span class="g-blurb">{c.blurb}</span>
@@ -200,6 +224,64 @@ const schema = [
     <p class="steps-link"><a href="/guides/measure-real-fuel-economy/" class="link-arrow">The full tank-to-tank method</a></p>
   </section>
 
+  <section class="wrap section narrow prose home-prose" aria-labelledby="formula-title">
+    <p class="eyebrow">The maths, written out</p>
+    <h2 id="formula-title">The fuel consumption formula, in one line</h2>
+    <p><strong>L/100km = litres used / kilometres driven x 100.</strong> That is the whole calculation. Everything else is a conversion of that single ratio:</p>
+    <div class="formula">
+      <p>Litres per 100 km</p>
+      <code>(fuel / distance) x 100</code>
+      <p>US MPG</p>
+      <code>miles / US gallons</code>
+      <p>UK MPG</p>
+      <code>miles / imperial gallons</code>
+      <p>km per litre</p>
+      <code>distance / fuel</code>
+    </div>
+    <h3>A worked example you can check</h3>
+    <p>
+      You drive 412 km and the pump puts 29.6 litres in the tank. 29.6 / 412 = 0.0718 litres per km. Multiply by 100 and you
+      get <strong>7.18 L/100km</strong>. In American units that is 235.2 / 7.18 = <strong>32.8 US MPG</strong>. In British
+      units it is 282.5 / 7.18 = <strong>39.3 UK MPG</strong>. If fuel costs $1.70 a litre, 100 km costs 7.18 x 1.70 = <strong>$12.21</strong>.
+    </p>
+    <h3>What changes your result</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Factors that increase fuel consumption and their typical effect</caption>
+        <thead><tr><th scope="col">Factor</th><th scope="col">Typical effect</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Highway speed above 65 mph</th><td class="num">+10 to 25%</td><td>Aerodynamic drag rises with the square of speed</td></tr>
+          <tr><th scope="row">Cold weather</th><td class="num">+10 to 20%</td><td>Thicker fluids, longer warm-up, heater and defroster load</td></tr>
+          <tr><th scope="row">Roof box or bike rack</th><td class="num">+10 to 25%</td><td>Extra frontal area and turbulence</td></tr>
+          <tr><th scope="row">Under-inflated tyres</th><td class="num">+1 to 3% per 10 psi low</td><td>More rolling resistance</td></tr>
+          <tr><th scope="row">Aggressive acceleration</th><td class="num">+15 to 30% in town</td><td>Repeated enrichment and braking losses</td></tr>
+          <tr><th scope="row">Towing</th><td class="num">+20 to 50%</td><td>Weight, drag and extra drivetrain load</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Is your number good, average or high?</h3>
+    <p>
+      The honest answer depends on the vehicle. A 2.0 L petrol estate at 7.5 L/100km is doing well; a 1.0 L city car at
+      7.5 L/100km is thirsty. Compare against the <a href="/guides/what-is-good-fuel-consumption/">benchmarks by vehicle type</a> above,
+      measure over at least three tanks, and note whether driving was mostly urban, rural or motorway. A sudden 15% jump usually
+      points to tyre pressure, a dragging brake, a failing thermostat or a dirty mass airflow sensor.
+    </p>
+    <h3>Converting without doing the maths</h3>
+    <p>
+      The <a href="/fuel-unit-converter/">unit converter</a> turns any MPG, L/100km or km/L value into the other three. Remember the
+      direction: with L/100km a lower number is better; with MPG a higher number is better. For the money side of a journey, use the
+      <a href="/fuel-cost-calculator/">fuel cost calculator</a>, and for emissions the <a href="/co2-emissions-calculator/">CO2 calculator</a>.
+    </p>
+    <h3>What this calculator does not know</h3>
+    <p>
+      It cannot separate urban from motorway driving, and it cannot account for a partially filled tank if you did not fill to the
+      same level. It also uses petrol's CO2 factor; for diesel, the CO2 figure is about 16% higher for the same volume. Sources:
+      <a href="https://www.fueleconomy.gov/" rel="noopener nofollow" target="_blank">US Department of Energy</a>,
+      <a href="https://www.epa.gov/fuel-economy" rel="noopener nofollow" target="_blank">US EPA</a> and
+      <a href="https://greet.es.anl.gov/" rel="noopener nofollow" target="_blank">Argonne National Laboratory</a>.
+    </p>
+  </section>
+
   <section class="wrap section">
     <div class="section-head">
       <div>
@@ -261,6 +343,13 @@ const schema = [
     position: relative;
     padding-bottom: 2.25rem;
   }
+  .calc-anchor { scroll-margin-top: 6rem; }
+  .home-prose h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 0.2rem 0 1rem; }
+  .home-prose h3 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+  .formula { background: var(--color-paper-2); border: 1px solid var(--color-line); border-radius: 0.4rem; padding: 1rem 1.1rem; margin: 1.2rem 0; }
+  .formula p { margin: 0.5rem 0 0.1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); }
+  .formula p:first-child { margin-top: 0; }
+  .formula code { display: block; background: none; padding: 0; font-size: 0.95rem; color: var(--color-green-deep); font-weight: 600; }
   .eyebrow { margin: 0 0 0.8rem; }
   h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 0.98; margin: 0 0 1.1rem; letter-spacing: -0.025em; max-width: 15ch; }
   h1 em { font-style: italic; color: var(--color-green); position: relative; }

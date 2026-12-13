@@ -15,7 +15,7 @@ interface Props {
 
 const { title, description, path, schema = [], noindex = false, ogType = "website" } = Astro.props;
 const canonical = new URL(path, site.url).toString();
-const fullTitle = path === "/" ? `${site.name}: ${site.tagline}` : title;
+const fullTitle = path === "/" ? (title && title !== site.name ? title : `${site.name}: ${site.tagline}`) : title;
 ---
 
 <!doctype html>

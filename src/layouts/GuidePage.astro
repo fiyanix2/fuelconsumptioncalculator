@@ -4,6 +4,7 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
 import RelatedCalculators from "../components/RelatedCalculators.astro";
 import { site } from "../data/site";
+import { calcHref } from "../data/calculators";
 import type { Guide } from "../data/site";
 import { articleSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
 
@@ -63,7 +64,7 @@ const schema = [
         <h2>Try it with your numbers</h2>
         <ul>
           {guide.calculators.map((slug) => (
-            <li><a href={`/${slug}/`}>{slug.replaceAll("-", " ")}</a></li>
+            <li><a href={calcHref(slug)}>{slug.replaceAll("-", " ")}</a></li>
           ))}
         </ul>
       </div>

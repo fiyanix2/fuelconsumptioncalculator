@@ -1,6 +1,6 @@
 ---
 import { site, nav } from "../data/site";
-import { calculators } from "../data/calculators";
+import { calculators, calcHref } from "../data/calculators";
 
 const core = calculators.filter((c) => ["Core", "Cost & budget"].includes(c.category)).slice(0, 6);
 const vehicles = calculators.filter((c) => c.category === "Vehicles").slice(0, 6);
@@ -24,15 +24,15 @@ const work = calculators.filter((c) => ["Work & equipment", "Impact"].includes(c
       </div>
       <nav class="foot-col" aria-label="Core calculators">
         <h2>Core calculators</h2>
-        <ul>{core.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}</ul>
+        <ul>{core.map((c) => <li><a href={calcHref(c.slug)}>{c.name}</a></li>)}</ul>
       </nav>
       <nav class="foot-col" aria-label="Vehicle calculators">
         <h2>Vehicles</h2>
-        <ul>{vehicles.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}</ul>
+        <ul>{vehicles.map((c) => <li><a href={calcHref(c.slug)}>{c.name}</a></li>)}</ul>
       </nav>
       <nav class="foot-col" aria-label="Work and equipment calculators">
         <h2>Work &amp; impact</h2>
-        <ul>{work.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}</ul>
+        <ul>{work.map((c) => <li><a href={calcHref(c.slug)}>{c.name}</a></li>)}</ul>
       </nav>
       <nav class="foot-col" aria-label="Site">
         <h2>Site</h2>

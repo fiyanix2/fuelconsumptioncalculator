@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import { calculators } from "../data/calculators";
+import { calculators, calcHref } from "../data/calculators";
 import { calculatorIcons } from "../data/calculator-icons";
 import { site } from "../data/site";
 import { breadcrumbSchema, organizationSchema, websiteSchema } from "../lib/schema";
@@ -28,7 +28,7 @@ const schema = [
     name: "Fuel calculators",
     description: "Every FuelConsumptionCalculator calculator, grouped by what you need to work out.",
     url: `${site.url}/calculators/`,
-    hasPart: calculators.map((c) => ({ "@type": "WebApplication", name: c.name, url: `${site.url}/${c.slug}/` })),
+    hasPart: calculators.map((c) => ({ "@type": "WebApplication", name: c.name, url: new URL(calcHref(c.slug), site.url).toString() })),
   },
 ];
 ---
@@ -59,7 +59,7 @@ const schema = [
         </div>
         <div class="calc-cards">
           {calculators.filter((c) => c.category === cat).map((c) => (
-            <a class="cc" href={`/${c.slug}/`} aria-label={`Open ${c.name}`}>
+            <a class="cc" href={calcHref(c.slug)} aria-label={`Open ${c.name}`}>
               <span class="cc-arrow" aria-hidden="true">↗</span>
               <span class="cc-icon" aria-hidden="true">{calculatorIcons[c.slug]}</span>
               <span class="cc-name">{c.name}</span>
@@ -75,7 +75,7 @@ const schema = [
     <div class="hub-note">
       <h2>Not sure where to start?</h2>
       <p>
-        If you have one fill-up receipt, use the <a href="/fuel-consumption-calculator/">fuel consumption calculator</a>. If you
+        If you have one fill-up receipt, use the <a href="/#fuel-consumption-calculator">fuel consumption calculator</a> on the homepage. If you
         are planning a journey, use the <a href="/fuel-cost-calculator/">fuel cost calculator</a>. If you are buying a car, start
         with <a href="/guides/cost-to-run-a-car/">what it costs to run a car</a>.
       </p>
