@@ -102,6 +102,12 @@ const rows = [
       </div>
 
       <p class="cmp-note">Fuel only. Insurance, servicing, tyres and depreciation stay out of this number.</p>
+
+      <div class="cmp-actions">
+        <button type="button" class="btn btn-primary" data-print>
+          <span class="btn-icon" aria-hidden="true">🖨️</span>Print results
+        </button>
+      </div>
     </form>
 
     <div class="cmp-out" data-cmp-results aria-live="polite" aria-atomic="true">
@@ -243,6 +249,9 @@ const rows = [
 
   .cmp-shared { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.9rem; margin-top: 0.9rem; }
   .cmp-note { font-size: 0.75rem; color: #6b7a72; margin: 0.9rem 0 0; }
+  .cmp-actions { margin-top: 1rem; }
+  .cmp-actions .btn { width: 100%; min-height: 2.7rem; font-size: 0.92rem; }
+  .cmp-actions .btn-icon { font-size: 1.05em; line-height: 1; }
 
   .cmp-out { background: var(--color-green-deep); color: #fff; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
   .cmp-verdict { margin: 0; font-size: 1.02rem; line-height: 1.45; color: #e6f3ec; }

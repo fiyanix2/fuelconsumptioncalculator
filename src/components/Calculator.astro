@@ -5,9 +5,11 @@ interface Props {
   calc: Calculator;
   /** Render without the shell frame, for use inside the tabbed homepage calculator. */
   bare?: boolean;
+  /** Swap the submit button for a print button, since results already update live. */
+  printAction?: boolean;
 }
 
-const { calc, bare = false } = Astro.props;
+const { calc, bare = false, printAction = false } = Astro.props;
 ---
 
 <section class:list={["calc-shell", { "calc-bare": bare }]} aria-label={`${calc.name} inputs and results`}>
@@ -79,7 +81,13 @@ const { calc, bare = false } = Astro.props;
         })}
       </div>
       <div class="calc-actions">
-        <button type="submit" class="btn btn-primary">Calculate</button>
+        {printAction ? (
+          <button type="button" class="btn btn-primary" data-print>
+            <span class="btn-icon" aria-hidden="true">🖨️</span>Print results
+          </button>
+        ) : (
+          <button type="submit" class="btn btn-primary">Calculate</button>
+        )}
         <button type="reset" class="btn-reset">Reset</button>
       </div>
     </form>
@@ -104,6 +112,7 @@ const { calc, bare = false } = Astro.props;
     box-shadow: none;
     overflow: visible;
   }
+  .btn-icon { font-size: 1.05em; line-height: 1; }
   .checkbox-row {
     display: flex !important;
     align-items: center;
