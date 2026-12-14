@@ -1,0 +1,114 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("nyc-taxi-fare-calculator");
+
+const faqs = [
+  {
+    q: "How much is a taxi from JFK to Manhattan?",
+    a: "The metered fare is replaced by a flat $70 between Manhattan and JFK in either direction, set by the NYC Taxi and Limousine Commission. On top of that come the $0.50 MTA state surcharge, the $1.00 improvement surcharge, the $2.50 congestion surcharge and the $0.75 MTA congestion toll where they apply, plus a $5.00 rush hour surcharge on weekday evenings and any tolls and tip.",
+  },
+  {
+    q: "Is the flat fare the same from LaGuardia?",
+    a: "No. LaGuardia trips use the standard meter plus a $5.00 surcharge. There is also a $2.00 airport access fee when a taxi picks you up at LaGuardia or JFK. Newark uses the meter plus a $20.00 surcharge, and passengers pay the tolls both ways.",
+  },
+  {
+    q: "How much should I tip a New York taxi driver?",
+    a: "There is no legal rule, but 15 to 20% of the fare is the usual range, and the card machine suggests similar figures. Tips are not included in the meter. This calculator defaults to 20% and applies it to the fare and surcharges, not to tolls.",
+  },
+  {
+    q: "Why does the meter jump when the taxi is stopped?",
+    a: "The meter charges 70 cents for each 60 seconds in slow traffic or at a standstill, and 70 cents for each fifth of a mile when moving above 12 mph. A traffic jam costs money at roughly the same rate as driving, which is why the same distance can cost very different amounts at different times.",
+  },
+  {
+    q: "Do extra passengers or luggage cost more?",
+    a: "No. New York yellow taxis do not charge extra for additional passengers, luggage, bags, or for paying by credit card. The TLC lists all of these as free. Only the meter, the listed surcharges, tolls and your tip make up the fare.",
+  },
+];
+
+const sources = [
+  { label: "NYC TLC: taxi fares and surcharges", url: "https://www.nyc.gov/site/tlc/passengers/taxi-fare.page" },
+  { label: "MTA: congestion relief zone taxi tolls", url: "https://new.mta.info/tolls/congestion-relief-zone/taxi-fhv-tolls" },
+];
+---
+
+<CalcPage calc={calc} lead="Estimate a New York yellow cab fare from distance, time and time of day, with current TLC metered rates, airport flat fares, surcharges, tip and tolls." faqs={faqs} sources={sources}>
+  <h2>How a New York taxi meter works</h2>
+  <p>
+    A yellow taxi does not charge a price per mile. The meter starts at <strong>$3.00</strong> and then adds
+    <strong>70 cents</strong> for each fifth of a mile while the cab is moving above 12 mph, or for each 60 seconds while it
+    is crawling in traffic or stopped. That second rule is the one visitors forget: a standstill in Midtown costs the same
+    as driving.
+  </p>
+  <p>
+    <strong>Metered fare = $3.00 + (units x $0.70).</strong> One unit is either 0.2 miles or one minute. The calculator uses
+    your average speed to decide which one dominates: above 12 mph it counts distance, below 12 mph it counts time. Real
+    trips mix the two, so treat the answer as a close estimate rather than a receipt.
+  </p>
+
+  <h2>Current TLC rates and surcharges</h2>
+  <table>
+    <thead><tr><th scope="col">Charge</th><th scope="col">Amount</th><th scope="col">When it applies</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Initial charge</th><td>$3.00</td><td>Every metered trip</td></tr>
+      <tr><th scope="row">Meter rate</th><td>$0.70</td><td>Per 1/5 mile above 12 mph, or per 60 seconds slow or stopped</td></tr>
+      <tr><th scope="row">MTA state surcharge</th><td>$0.50</td><td>Trips ending in NYC and nearby counties</td></tr>
+      <tr><th scope="row">Improvement surcharge</th><td>$1.00</td><td>Every trip</td></tr>
+      <tr><th scope="row">Overnight surcharge</th><td>$1.00</td><td>8pm to 6am</td></tr>
+      <tr><th scope="row">Rush hour surcharge</th><td>$2.50</td><td>4pm to 8pm on weekdays, excluding holidays</td></tr>
+      <tr><th scope="row">Congestion surcharge</th><td>$2.50</td><td>Trips beginning, ending or passing through Manhattan south of 96th St</td></tr>
+      <tr><th scope="row">MTA congestion toll</th><td>$0.75</td><td>Manhattan south of and including 60th St</td></tr>
+      <tr><th scope="row">LaGuardia surcharge</th><td>$5.00</td><td>Trips to or from LGA, on top of the meter</td></tr>
+      <tr><th scope="row">Newark surcharge</th><td>$20.00</td><td>Trips to or from EWR, on top of the meter</td></tr>
+      <tr><th scope="row">JFK flat fare</th><td>$70.00</td><td>Manhattan to or from JFK, replacing the meter</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Rates are the published NYC Taxi and Limousine Commission figures as of December 2026. Always check the rate message on the meter screen.</p>
+
+  <h2>A worked example</h2>
+  <p>
+    Five miles across lower Manhattan in 18 minutes averages 16.7 mph, so the meter counts distance. Five miles is 25 units
+    at 70 cents, which is $17.50, plus the $3.00 start gives <strong>$20.50</strong>. Add the $0.50 state surcharge, the
+    $1.00 improvement surcharge and the $2.50 congestion surcharge, and the fare before tip is <strong>$24.50</strong>. A
+    20% tip adds $4.90, for a total of <strong>$29.40</strong>, or about $5.88 a mile.
+  </p>
+  <p>
+    The same journey at 9pm adds the $1.00 overnight surcharge. On a weekday at 5pm it adds $2.50 instead. In heavy traffic
+    the average speed drops below 12 mph, the meter switches to time, and a slow five-mile crawl can easily pass $30 before
+    the tip.
+  </p>
+
+  <h2>Airport trips are different</h2>
+  <p>
+    JFK is the exception to metered pricing. A trip between Manhattan and JFK costs a flat $70 in either direction, before
+    surcharges, tolls and tip; the overnight surcharge does not apply, but the weekday rush hour charge becomes $5.00.
+    LaGuardia has no flat fare: it uses the meter plus $5.00. Newark uses the meter plus $20.00, and passengers pay the
+    return tolls as well.
+  </p>
+  <p>
+    If your trip starts or ends outside Manhattan, JFK is metered rather than flat. The calculator handles that when you
+    choose “Outside Manhattan” as the zone. A $2.00 airport access fee is charged when a taxi picks you up at JFK or
+    LaGuardia; add it to the tolls box if it applies to your trip.
+  </p>
+
+  <h2>Taxi or your own car?</h2>
+  <p>
+    A taxi is expensive per mile because you pay someone else to drive, fuel the car and carry the insurance. The
+    <a href="/cost-per-mile-calculator/">cost per mile calculator</a> works out what your own car costs all-in, including
+    depreciation and insurance. Compare that figure with the per-mile result above before deciding whether a cab is worth
+    it for a regular commute.
+  </p>
+  <p>
+    For a road trip where you drive yourself, the <a href="/trip-fuel-calculator/">trip fuel calculator</a> covers fuel
+    only, and the <a href="/fuel-cost-calculator/">fuel cost calculator</a> turns a route into a petrol bill.
+  </p>
+
+  <h2>What the estimate leaves out</h2>
+  <ul>
+    <li><strong>Mixed traffic.</strong> A trip that is fast for part of the route and jammed for the rest can bill both distance and time.</li>
+    <li><strong>Airport pickup fees.</strong> The $2.00 access fee at JFK and LaGuardia is not added automatically.</li>
+    <li><strong>E-ZPass tolls.</strong> Bridge and tunnel tolls are passed on at the discounted E-ZPass rate, and vary by crossing.</li>
+    <li><strong>E-hail quotes.</strong> Apps such as Curb can offer a binding upfront price instead of the meter, and set their own rates.</li>
+  </ul>
+</CalcPage>

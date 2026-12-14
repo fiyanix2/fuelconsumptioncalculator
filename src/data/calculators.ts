@@ -540,6 +540,42 @@ export const calculators: Calculator[] = [
     related: ["truck-fuel-calculator", "cost-per-mile-calculator", "idle-fuel-calculator", "generator-fuel-calculator"],
     updated: "2026-12-11",
   },
+  {
+    id: "nyc-taxi",
+    slug: "nyc-taxi-fare-calculator",
+    name: "NYC taxi fare calculator",
+    h1: "NYC taxi fare calculator",
+    title: "NYC Taxi Fare Calculator: Metered Fare and Surcharges",
+    description:
+      "Estimate a New York yellow taxi fare from distance and time. Includes current TLC metered rates, surcharges, airport flat fares, tips and tolls.",
+    category: "Cost & budget",
+    blurb: "Estimate a New York yellow cab fare, surcharges and tip.",
+    fields: [
+      { key: "distance", label: "Trip distance (miles)", type: "number", default: 5, min: 0, step: 0.1 },
+      { key: "minutes", label: "Trip time (minutes)", type: "number", default: 18, min: 0, step: 1, hint: "Include waiting at lights and in traffic." },
+      { key: "period", label: "Time of day", type: "select", default: "day", options: [
+        { value: "day", label: "Daytime (6am to 8pm)" },
+        { value: "overnight", label: "Overnight (8pm to 6am)" },
+        { value: "rush", label: "Weekday rush hour (4pm to 8pm)" },
+      ] },
+      { key: "zone", label: "Manhattan zone", type: "select", default: "south96", options: [
+        { value: "south96", label: "South of 96th St" },
+        { value: "south60", label: "South of 60th St" },
+        { value: "north", label: "Manhattan north of 96th St" },
+        { value: "other", label: "Outside Manhattan" },
+      ] },
+      { key: "airport", label: "Airport trip", type: "select", default: "none", options: [
+        { value: "none", label: "No airport" },
+        { value: "jfk", label: "JFK (flat fare from Manhattan)" },
+        { value: "lga", label: "LaGuardia (metered + $5)" },
+        { value: "ewr", label: "Newark (metered + $20)" },
+      ] },
+      { key: "tolls", label: "Tolls on the route", type: "number", default: 0, min: 0, step: 0.01, hint: "Bridge and tunnel tolls are added to the fare." },
+      { key: "tip", label: "Tip (%)", type: "number", default: 20, min: 0, max: 100, step: 1 },
+    ],
+    related: ["cost-per-mile-calculator", "trip-fuel-calculator", "fuel-cost-calculator", "monthly-fuel-cost-calculator"],
+    updated: "2026-12-15",
+  },
 ];
 
 export const bySlug = (slug: string) => calculators.find((c) => c.slug === slug)!;

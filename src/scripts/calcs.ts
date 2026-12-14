@@ -629,6 +629,57 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     };
   }
 
+  if (id === "nyc-taxi") {
+    const distance = toNum(val(form, "distance"));
+    const minutes = toNum(val(form, "minutes"));
+    const period = (val(form, "period")?.value as string) || "day";
+    const zone = (val(form, "zone")?.value as string) || "south96";
+    const airport = (val(form, "airport")?.value as string) || "none";
+    const tolls = Math.max(0, toNum(val(form, "tolls")));
+    const tipPct = Math.min(100, Math.max(0, toNum(val(form, "tip"), 20)));
+    if (!distance && !minutes) return null;
+
+    const usd = (n: number) => `$${n.toFixed(2)}`;
+    // The meter charges per 1/5 mile above 12 mph, or per 60 seconds below it.
+    // Without a speed profile we use the average speed to pick the dominant mode.
+    const speed = minutes > 0 ? distance / (minutes / 60) : 0;
+    const units = speed >= 12 ? Math.ceil(distance / 0.2) : Math.ceil(minutes);
+    const metered = 3 + units * 0.7;
+
+    const inManhattan = zone !== "other";
+    const jfkFlat = airport === "jfk" && inManhattan;
+    const base = jfkFlat ? 70 : metered;
+
+    let surcharges = 0.5 + 1; // MTA state surcharge + improvement surcharge
+    if (airport === "lga") surcharges += 5;
+    if (airport === "ewr") surcharges += 20;
+    if (!jfkFlat && period === "overnight") surcharges += 1;
+    if (period === "rush") surcharges += jfkFlat ? 5 : 2.5;
+    if (zone === "south96" || zone === "south60") surcharges += 2.5;
+    if (zone === "south60") surcharges += 0.75;
+
+    const tip = ((base + surcharges) * tipPct) / 100;
+    const total = base + surcharges + tip + tolls;
+    const beforeTip = base + surcharges + tolls;
+
+    return {
+      results: [
+        {
+          label: "Estimated total fare",
+          value: usd(total),
+          primary: true,
+          hint: `${usd(beforeTip)} before tip, at ${fmt(tipPct, 0)}%`,
+        },
+        { label: jfkFlat ? "JFK flat fare" : "Metered fare", value: usd(base), hint: jfkFlat ? "Manhattan to or from JFK" : `${fmt(units, 0)} meter units at $0.70` },
+        { label: "Surcharges", value: usd(surcharges) },
+        { label: "Tip", value: usd(tip) },
+        { label: "Tolls", value: usd(tolls) },
+        { label: "Cost per mile", value: distance > 0 ? usd(total / distance) : "—", hint: "All-in, including tip and tolls" },
+      ],
+      note: "Estimate only. The real meter bills each 1/5 mile above 12 mph or each 60 seconds in slow traffic, so mixed trips can land higher. Airport pickup fees and extra passengers are not added.",
+    };
+  }
+
   return null;
 }
 
