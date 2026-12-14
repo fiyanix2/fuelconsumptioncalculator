@@ -6,86 +6,139 @@ const calc = bySlug("taxi-fare-calculator");
 
 const faqs = [
   {
+    q: "How do I calculate a Melbourne taxi fare?",
+    a: "Melbourne rank and hail fares use a flag fall plus a rate per kilometre and a rate per minute in slow traffic. From 1 July 2026 the maximum day rate is $5.40 flag fall, $2.10 a kilometre and $0.70 a minute, with higher overnight and Friday and Saturday night peak rates. Choose Kilometres in the calculator and enter those figures.",
+  },
+  {
+    q: "Does this work as an NSW taxi fare calculator?",
+    a: "Yes. Sydney and other NSW urban areas use a $5.17 hire charge, $2.61 a kilometre for the first 12 km and $2.37 after that, plus $1.13 a minute in slow traffic. Night trips and Friday and Saturday nights cost more. Enter the figures for your trip, and remember the $1.32 Passenger Service Levy and the 5% cap on card surcharges.",
+  },
+  {
+    q: "How much is a Brisbane taxi fare?",
+    a: "South East Queensland taxis charge a $3.80 flag fall from 7am to 7pm on weekdays, or $6.20 at other times, then $2.77 a kilometre and $1.04 for each minute the taxi is not moving. Those are the maximum fares from 1 July 2026, and GST is included.",
+  },
+  {
     q: "How is a taxi fare calculated?",
-    a: "Most meters add four things: a fixed flag fall when the meter starts, a charge for distance, a charge for time spent waiting or crawling in traffic, and any fixed extras such as an airport fee or night rate. Tolls and a tip are added on top. Enter your local tariff into the calculator to see the total.",
+    a: "Most meters add a fixed flag fall when the meter starts, a charge for distance, a charge for time spent waiting or crawling in traffic, and any fixed extras such as an airport fee or night rate. Tolls and a tip are added on top. Enter your local tariff into the calculator to see the total.",
   },
   {
-    q: "What is a flag fall?",
-    a: "The flag fall is the amount already on the meter when you get in, before the car moves. It covers the first part of the journey in some cities and is a pure fixed charge in others. It is sometimes called the base fare, start rate or initial charge.",
-  },
-  {
-    q: "Should I tip a taxi driver?",
-    a: "It depends on the country. In the United States and Canada, 15 to 20% is customary. In much of Europe and Asia a tip is optional and often just rounding up. In some countries tipping is not expected at all. The calculator defaults to 15% so you can adjust it to local habits.",
+    q: "Should I tip a taxi driver in Australia?",
+    a: "Tipping is optional in Australia and not expected. Many passengers round up or leave a few dollars, but a 15 to 20% tip is a North American habit. Set the tip field to 0 for a typical Australian fare, or to whatever you choose.",
   },
   {
     q: "Why is the final fare higher than the estimate?",
-    a: "Traffic is the usual reason. Waiting time is charged by the minute, so a journey that takes twice as long can cost much more than the distance suggests. Extra stops, luggage, airport pickup fees, night rates, booking fees and tolls also add to the meter.",
+    a: "Traffic is the usual reason. Waiting time is charged by the minute, so a journey that takes twice as long can cost much more than the distance suggests. Extra stops, luggage, airport pickup fees, night rates, levies, card surcharges and tolls also add to the meter.",
   },
   {
-    q: "Is a taxi cheaper than a rideshare app?",
-    a: "Sometimes. App prices move with demand, so at busy times a metered taxi can be far cheaper, while at quiet times the app may undercut it. A taxi also avoids booking fees and surge pricing. Compare the app quote with the estimate here before you decide.",
+    q: "How do I convert a rate per kilometre to a rate per mile?",
+    a: "Multiply the price per kilometre by 1.609 to get the price per mile, then choose Miles in the calculator and enter the distance in miles. The result also shows cost per mile and cost per kilometre, so you can check either way.",
   },
 ];
 
 const sources = [
+  { label: "Safe Transport Victoria: Melbourne maximum fares", url: "https://safetransport.vic.gov.au/on-the-road/cpv-driver-accreditation/fares-and-levies/" },
+  { label: "Transport for NSW: rank and hail taxi fares", url: "https://transportnsw.info/travel-info/ways-to-get-around/taxi-hire-vehicle/rank-hail-taxi-fares-charges" },
+  { label: "Queensland TMR: taxi fares and service areas", url: "https://www.tmr.qld.gov.au/business-industry/Taxi-and-limousine/Industry-information/Taxi/Taxi-fares-service-areas-and-maps/" },
   { label: "Example meter rules: NYC TLC taxi fares", url: "https://www.nyc.gov/site/tlc/passengers/taxi-fare.page" },
 ];
 ---
 
-<CalcPage calc={calc} lead="Estimate a cab fare for any city. Enter the local flag fall, distance rate, waiting charge, extras, tolls and tip, and see the total before you get in." faqs={faqs} sources={sources}>
+<CalcPage calc={calc} lead="Estimate a cab fare in Melbourne, Sydney, Brisbane or anywhere in NSW. Enter the local flag fall, rate per kilometre, waiting charge, extras, tolls and tip, and see the total before you get in." faqs={faqs} sources={sources}>
   <h2>How a taxi meter is built</h2>
   <p>
     A taxi fare is rarely one simple rate per mile. Most tariffs combine a fixed start charge with a distance rate and a time
     rate, and then add fixed extras for things like airports, nights, luggage or booking. The formula this calculator uses is:
   </p>
   <p>
-    <strong>Fare = flag fall + (miles x rate per mile) + (minutes x waiting rate) + fixed extras + tolls + tip.</strong>
+    <strong>Fare = flag fall + (distance x distance rate) + (minutes x waiting rate) + fixed extras + tolls + tip.</strong>
     Every one of those figures is editable, because the amounts differ from city to city and change over time.
   </p>
   <p>
-    The example defaults are illustrative, not a real tariff: a $3.50 flag fall, $2.60 a mile, $0.45 a minute waiting, five
+    The default example is illustrative, not a real tariff: a $3.50 flag fall, $2.60 a mile, $0.45 a minute waiting, five
     miles and 15 minutes of slow traffic. That gives $3.50 + $13.00 + $6.75 = <strong>$23.25</strong> on the meter. A 15%
     tip adds $3.49, for a total of <strong>$26.74</strong>, or about $5.35 a mile.
   </p>
 
-  <h2>What to enter from your local tariff</h2>
+  <h2>Australian taxi fare rates: Melbourne, Sydney and Brisbane</h2>
+  <p>
+    Australia regulates the maximum fare for taxis hailed on the street or taken from a rank. The three biggest cities use
+    different structures, and all of them changed on 1 July 2026 except NSW, which changed on 1 June 2026. The table shows
+    the published maximums. Operators may charge less.
+  </p>
   <table>
-    <thead><tr><th scope="col">Charge</th><th scope="col">What it covers</th><th scope="col">Where to find it</th></tr></thead>
+    <thead><tr><th scope="col">City</th><th scope="col">Flag fall</th><th scope="col">Per km</th><th scope="col">Waiting</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Flag fall</th><td>The fixed start on the meter</td><td>Posted inside the cab or on the regulator's website</td></tr>
-      <tr><th scope="row">Distance rate</th><td>Price per mile or kilometre</td><td>Often printed on the window sticker</td></tr>
-      <tr><th scope="row">Waiting rate</th><td>Slow traffic, queues and stops</td><td>Usually per minute or per hour</td></tr>
-      <tr><th scope="row">Fixed extras</th><td>Airport, night, luggage, booking</td><td>Listed separately from the meter rate</td></tr>
-      <tr><th scope="row">Tolls</th><td>Bridges, tunnels and motorways</td><td>Passed on at cost, sometimes with a fee</td></tr>
-      <tr><th scope="row">Tip</th><td>Driver gratuity</td><td>Custom, not usually regulated</td></tr>
+      <tr><th scope="row">Melbourne (day, 9am to 5pm)</th><td>$5.40</td><td>$2.10</td><td>$0.70/min</td></tr>
+      <tr><th scope="row">Melbourne (overnight, 5pm to 9am)</th><td>$6.75</td><td>$2.30</td><td>$0.80/min</td></tr>
+      <tr><th scope="row">Melbourne (peak, Fri and Sat 10pm to 4am)</th><td>$8.00</td><td>$2.55</td><td>$0.85/min</td></tr>
+      <tr><th scope="row">Sydney and NSW urban (day)</th><td>$5.17</td><td>$2.61 first 12 km, then $2.37</td><td>$1.13/min</td></tr>
+      <tr><th scope="row">Sydney and NSW urban (night, 10pm to 6am)</th><td>$5.17</td><td>$3.10 first 12 km, then $2.82</td><td>$1.13/min</td></tr>
+      <tr><th scope="row">Brisbane and South East QLD (weekday day)</th><td>$3.80</td><td>$2.77</td><td>$1.04/min stopped</td></tr>
+      <tr><th scope="row">Brisbane and South East QLD (other times)</th><td>$6.20</td><td>$2.77</td><td>$1.04/min stopped</td></tr>
     </tbody>
   </table>
-  <p class="note">If your city uses kilometres, either convert the distance to miles or convert the rate: a price per kilometre multiplied by 1.609 gives the price per mile.</p>
+  <p class="note">Maximum fares published by Safe Transport Victoria, Transport for NSW and Queensland TMR, checked December 2026. Extras, levies, tolls and card surcharges can be added on top.</p>
 
-  <h2>Flat fares and minimum charges</h2>
+  <h2>Melbourne taxi fare calculator</h2>
   <p>
-    Some journeys ignore the meter. Airport runs are the classic case: a city may set a flat price between the airport and
-    the centre, with surcharges and tolls added. Other places apply a minimum fare for very short trips, or a fixed charge
-    for pre-booked pickups. If your trip has a flat price, use the fixed extras box for the difference and set the distance
-    rate to zero, or simply compare the flat price with the estimate.
+    Melbourne charges by time or distance: when the taxi is moving above 21 km/h, the distance rate applies; below that, the
+    time rate applies. Choose <strong>Kilometres</strong> in the calculator, enter the day, overnight or peak flag fall, the
+    matching per-kilometre rate and the per-minute rate, then add extras.
   </p>
   <p>
-    For New York specifically, the <a href="/nyc-taxi-fare-calculator/">NYC taxi fare calculator</a> already applies the
-    official TLC meter, surcharges and JFK flat fare, so you do not need to look them up.
+    A 10 km weekday daytime trip with 8 minutes of slow traffic costs $5.40 + $21.00 + $5.60 = <strong>$32.00</strong>. Add
+    the $1.25 CPV levy if it is passed on, and $33.25 is a realistic total. Tipping is not expected in Australia, so set the
+    tip to 0. Melbourne extras include a high occupancy fee of $18.35, airport rank fees passed through, up to 4% on card
+    payments and 6% on Cabcharge-style devices.
   </p>
 
-  <h2>Tipping without the guesswork</h2>
+  <h2>Sydney and NSW taxi fare calculator</h2>
   <p>
-    A tip is the one line on the bill with no official rate. In the US and Canada, 15 to 20% of the fare is normal, and card
-    machines often suggest 20, 25 or 30%. In the UK and much of Europe, rounding up or adding around 10% is common. In Japan,
-    Australia and many other places, tipping is not expected. Set the tip field to whatever fits the local habit, including
-    zero.
+    NSW charges a hire charge, a distance rate for the first 12 km with a lower rate after that, and a waiting rate whenever
+    the taxi is slower than 26 km/h. Night fares from 10pm to 6am use a higher distance rate. On Friday, Saturday and
+    pre-public-holiday nights, a $2.65 peak time charge is added to the hire charge.
+  </p>
+  <p>
+    Example: a 10 km daytime Sydney trip with 4 minutes in traffic is $5.17 + $26.10 + $4.52 = $35.79, plus the $1.32
+    Passenger Service Levy, for <strong>$37.11</strong> before any card surcharge. The maximum card surcharge is 5%. A
+    non-booked trip from Sydney Airport to central Sydney has a fixed maximum of $60.
+  </p>
+  <p>
+    Country NSW uses different rates: $5.29 hire charge, $2.49 a kilometre for the first 12 km and $3.41 after that, with
+    higher night and Sunday rates. If you are outside Sydney, Newcastle, Wollongong or the other listed urban areas, use the
+    country figures.
+  </p>
+
+  <h2>Brisbane taxi fare calculator</h2>
+  <p>
+    South East Queensland, which covers Brisbane, Ipswich, the Gold Coast and the Sunshine Coast, uses one distance rate at
+    all hours: $2.77 a kilometre. The flag fall is $3.80 from 7am to 7pm on weekdays, excluding public holidays, and $6.20
+    at all other times. Waiting is $1.04 a minute while the taxi is not moving.
+  </p>
+  <p>
+    A 10 km weekday daytime trip with 5 minutes stopped costs $3.80 + $27.70 + $5.20 = <strong>$36.70</strong>, GST included.
+    A booking fee of $1.90 applies only to Taxi Subsidy Scheme members and wheelchair users on rank and hail trips. Tolls
+    and airport access fees are extra.
+  </p>
+
+  <h2>Using the calculator with a local tariff</h2>
+  <p>
+    Start with the flag fall, then the distance rate, then the waiting rate. Set the distance unit to match the rate card:
+    miles in the US and UK, kilometres in Australia, New Zealand and most of Europe. Fixed extras cover airport fees, night
+    charges, luggage, booking fees and levies. Add tolls separately, and set the tip to fit local habit, which is 0 for
+    Australia and 15 to 20% in North America.
+  </p>
+  <p>
+    Some cities set a flat airport fare or a minimum charge. If the trip is a flat fare, compare it with the estimate, or put
+    the difference in fixed extras. For New York, the dedicated
+    <a href="/nyc-taxi-fare-calculator/">NYC taxi fare calculator</a> already applies the official TLC meter, surcharges and
+    JFK flat fare.
   </p>
 
   <h2>Taxi, app or your own car?</h2>
   <p>
     A cab makes sense when parking is expensive, the trip is short, or you are somewhere unfamiliar. For a regular commute,
-    compare the per-mile result here with the true cost of driving. The
+    compare the per-kilometre result here with the true cost of driving. The
     <a href="/cost-per-mile-calculator/">cost per mile calculator</a> includes fuel, insurance, servicing and depreciation,
     while the <a href="/trip-fuel-calculator/">trip fuel calculator</a> covers the fuel for a single journey. Many drivers
     are surprised that their own car costs less per mile than they assumed, once the fixed costs are spread over a year.
@@ -95,7 +148,7 @@ const sources = [
   <ul>
     <li><strong>Real traffic.</strong> Waiting time is charged by the minute, and a jam can double the time on the meter.</li>
     <li><strong>Route choice.</strong> A longer but faster route can be cheaper, or the opposite, depending on the tariff.</li>
-    <li><strong>Local quirks.</strong> Minimum fares, night rates, luggage charges and airport fees vary widely.</li>
-    <li><strong>App pricing.</strong> Rideshare quotes change with demand and are not tied to the metered tariff.</li>
+    <li><strong>Local quirks.</strong> Minimum fares, night rates, luggage charges, levies and airport fees vary widely.</li>
+    <li><strong>App pricing.</strong> Rideshare quotes change with demand and are not tied to the regulated meter.</li>
   </ul>
 </CalcPage>

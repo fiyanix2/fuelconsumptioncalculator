@@ -684,6 +684,7 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     const base = Math.max(0, toNum(val(form, "baseFare")));
     const perMile = Math.max(0, toNum(val(form, "perMile")));
     const perMinute = Math.max(0, toNum(val(form, "perMinute")));
+    const unit = (val(form, "unit")?.value as string) || "mi";
     const distance = Math.max(0, toNum(val(form, "distance")));
     const minutes = Math.max(0, toNum(val(form, "minutes")));
     const extra = Math.max(0, toNum(val(form, "extra")));
@@ -698,6 +699,8 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     const tip = (metered * tipPct) / 100;
     const total = metered + tip + tolls;
     const beforeTip = metered + tolls;
+    const miles = unit === "km" ? distance / 1.609344 : distance;
+    const km = unit === "km" ? distance : distance * 1.609344;
 
     return {
       results: [
@@ -707,12 +710,13 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
           primary: true,
           hint: `${usd(beforeTip)} before tip, at ${fmt(tipPct, 0)}%`,
         },
-        { label: "Distance charge", value: usd(distanceCharge), hint: `${fmt(distance, 1)} miles at ${usd(perMile)}` },
+        { label: "Distance charge", value: usd(distanceCharge), hint: `${fmt(distance, 1)} ${unit === "km" ? "km" : "miles"} at ${usd(perMile)}` },
         { label: "Waiting time", value: usd(timeCharge), hint: `${fmt(minutes, 0)} minutes at ${usd(perMinute)}` },
         { label: "Base fare and extras", value: usd(base + extra) },
         { label: "Tip", value: usd(tip) },
         { label: "Tolls", value: usd(tolls) },
-        { label: "Cost per mile", value: distance > 0 ? usd(total / distance) : "n/a", hint: "All-in, including tip and tolls" },
+        { label: "Cost per mile", value: miles > 0 ? usd(total / miles) : "n/a", hint: "All-in, including tip and tolls" },
+        { label: "Cost per kilometre", value: km > 0 ? usd(total / km) : "n/a" },
       ],
       note: "Estimates only. Local rate cards differ on the flag fall, distance and waiting charges, minimum fares and fixed extras. Enter the figures from your city's published tariff for a realistic result.",
     };
