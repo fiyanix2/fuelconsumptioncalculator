@@ -1,8 +1,11 @@
 ---
 import GuidePage from "../../layouts/GuidePage.astro";
+import Calculator from "../../components/Calculator.astro";
 import { guideBySlug } from "../../data/site";
+import { bySlug } from "../../data/calculators";
 
 const guide = guideBySlug("hybrid-vs-petrol-car-maintenance-cost");
+const hybridCalc = bySlug("hybrid-vs-petrol");
 
 const faqs = [
   {
@@ -124,8 +127,14 @@ const sources = [
 
   <h2>Separating the fuel saving from the maintenance saving</h2>
   <p>
-    Most hybrid comparisons are really fuel comparisons. Illustrative arithmetic with this site's
-    <a href="/hybrid-vs-petrol/">hybrid vs petrol calculator</a> at its default figures (12,000 miles a
+    Most hybrid comparisons are really fuel comparisons. Put your own annual mileage, MPG figures,
+    fuel price and the hybrid premium into the calculator below. Results update as you type, and the
+    full calculator page with the written formula is the
+    <a href="/hybrid-vs-petrol/">hybrid vs petrol calculator</a>.
+  </p>
+  <Calculator calc={hybridCalc} />
+  <p>
+    Illustrative arithmetic with the calculator above at its default figures (12,000 miles a
     year, a 32 MPG petrol car and a 50 MPG hybrid at $3.50 a gallon) puts annual fuel at about
     $1,312 for the petrol car and $840 for the hybrid, a saving of roughly $473 a year on fuel alone.
     At a $3,000 hybrid premium, fuel alone would take just over six years to pay that premium back, which
