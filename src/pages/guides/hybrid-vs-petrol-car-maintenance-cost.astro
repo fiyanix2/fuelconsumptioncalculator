@@ -1,0 +1,159 @@
+---
+import GuidePage from "../../layouts/GuidePage.astro";
+import { guideBySlug } from "../../data/site";
+
+const guide = guideBySlug("hybrid-vs-petrol-car-maintenance-cost");
+
+const faqs = [
+  {
+    q: "Are hybrids cheaper to maintain than petrol cars?",
+    a: "Usually similar, and often a little cheaper for routine running, but not dramatically cheaper like a pure electric car. A regular hybrid still has a petrol engine that needs oil, filters and spark plugs, so most servicing stays. The clearest saving is brakes: regenerative braking does much of the everyday slowing, so pads and rotors generally last longer. Against that, the hybrid battery and electronics add a low-probability but expensive repair risk once the warranty ends.",
+  },
+  {
+    q: "Do hybrids need oil changes?",
+    a: "Yes. A hybrid (and a plug-in hybrid) still has a petrol engine, and that engine still needs oil and filter changes, coolant, spark plugs and the other engine service items in the handbook. The engine runs for fewer miles than the odometer shows because the electric motor helps at low speed and the engine stops at lights, so some makers allow longer intervals. Follow the time and mileage interval in the manual, whichever comes first, because oil also ages with calendar time.",
+  },
+  {
+    q: "How long does a hybrid battery last?",
+    a: "Hybrid batteries are designed to last the life of the car, and most modern hybrids reach high mileages on their original battery. There is no single mileage that applies to every model. In the US, several makers cover the hybrid battery for 8 years or 100,000 miles, and some cover it for longer, so check the warranty booklet and the car's in-service date rather than relying on a rule of thumb. Heat, age and neglect shorten battery life on any electrified car.",
+  },
+  {
+    q: "Do hybrid brakes really last longer?",
+    a: "Generally yes. The US Department of Energy's Alternative Fuels Data Center says hybrid and plug-in hybrid brake systems generally last longer than conventional ones because regenerative braking slows the car before the friction brakes are needed. The friction brakes still need regular inspection, and brakes that are used less can corrode or seize, especially the rear brakes in salty winter conditions. Longer life does not mean no checks.",
+  },
+  {
+    q: "Is a used hybrid risky when the battery warranty runs out?",
+    a: "It deserves checks, not automatic fear. Ask for the service history covering both the engine and the hybrid system, confirm how much battery warranty remains from the original in-service date, and have a dealer or hybrid specialist scan the battery health. Budget for ordinary wear items like tyres and the 12-volt auxiliary battery. If the car has been serviced on schedule and the battery health is good, an out-of-warranty hybrid can be a sound buy; if the history is missing, price that uncertainty into what you offer.",
+  },
+];
+
+const sources = [
+  { label: "US DOE: battery-electric vehicles have lower scheduled maintenance costs (Argonne study)", url: "https://www.energy.gov/eere/vehicles/articles/fotw-1190-june-14-2021-battery-electric-vehicles-have-lower-scheduled" },
+  { label: "US DOE / EPA: how hybrids work", url: "https://www.fueleconomy.gov/feg/hybridtech.shtml" },
+  { label: "US DOE / EPA: electric vehicle batteries and life expectancy", url: "https://fueleconomy.gov/feg/evtech.shtml" },
+  { label: "AAA Your Driving Costs 2024", url: "https://newsroom.aaa.com/2024/09/aaa-your-driving-costs-the-price-of-new-car-ownership-continues-to-climb/" },
+  { label: "Consumer Reports: EVs and plug-in hybrids cost less to maintain and repair", url: "https://www.consumerreports.org/car-repair-maintenance/pay-less-for-vehicle-maintenance-with-an-ev" },
+];
+---
+
+<GuidePage guide={guide} faqs={faqs} sources={sources}>
+  <p>
+    Short answer: a regular hybrid is usually similar to service as the petrol version, and often a
+    little cheaper to maintain, but it is not the half-price servicing bill people sometimes claim.
+    That bigger saving belongs to pure electric cars, which have no engine at all. A hybrid keeps
+    the engine and adds electric parts, so the honest picture is a small routine saving on brakes,
+    most engine servicing unchanged, and one extra risk to check: the high-voltage battery and
+    electronics if they ever fail outside warranty.
+  </p>
+  <p>
+    This guide covers regular hybrids (the kind that charge themselves while driving). Plug-in
+    hybrids are mentioned where the evidence is about them specifically, because the studies often
+    group plug-in hybrids with electric cars rather than with ordinary hybrids.
+  </p>
+
+  <h2>What stays the same</h2>
+  <p>
+    A hybrid still burns petrol, so it still needs the familiar engine maintenance. Owners sometimes
+    assume the electric motor replaces servicing. It does not. Expect broadly the same list as the
+    equivalent petrol car:
+  </p>
+  <ul>
+    <li><strong>Engine oil and filter changes,</strong> on the maker's time or mileage schedule. The engine works less than the odometer suggests, but oil ages in months as well as miles.</li>
+    <li><strong>Spark plugs, air filter and engine coolant,</strong> at the intervals in the handbook.</li>
+    <li><strong>Tyres, wheel alignment, suspension and steering parts,</strong> which wear with weight, mileage and road conditions rather than with powertrain type.</li>
+    <li><strong>The 12-volt auxiliary battery,</strong> the ordinary battery that runs lights and electronics, which ages in a hybrid much as it does in a petrol car.</li>
+    <li><strong>Exhaust, brakes inspection, wipers, bulbs and air conditioning,</strong> all still present and still needing attention.</li>
+  </ul>
+  <p>
+    That unchanged core is why routine hybrid servicing bills look familiar. The differences sit
+    around the edges of the service list.
+  </p>
+
+  <h2>Where a hybrid can cost less</h2>
+  <ul>
+    <li><strong>Brakes.</strong> This is the best-documented saving. The US Department of Energy says hybrid brake systems generally last longer because regenerative braking (the motor slowing the car and recovering energy) does much of the routine stopping before the friction brakes bite. Pads and rotors are wear items on every car, so stretching their life saves real money over a long ownership.</li>
+    <li><strong>No conventional automatic gearbox on many hybrids.</strong> Many hybrids drive through a power-split device or an electric drive unit rather than a traditional automatic transmission with clutch packs and shift solenoids. There is often no automatic transmission fluid service in the schedule on those cars. This varies by design, so check the specific model rather than assuming.</li>
+    <li><strong>Less engine idling and stop-start strain.</strong> The engine switches off at lights and the electric motor pulls away smoothly, which removes some slow-speed engine wear. This helps, but it does not remove engine servicing.</li>
+    <li><strong>No starter motor or alternator wear items on many designs.</strong> The motor-generator does the starting and charging jobs electrically on most hybrids. Again, designs vary, so treat this as model-specific.</li>
+  </ul>
+
+  <h2>Where a hybrid can cost more</h2>
+  <ul>
+    <li><strong>The high-voltage battery.</strong> This is the fear everyone asks about. Hybrid batteries are designed for the life of the car and commonly reach high mileages, but a replacement outside warranty is an expensive repair, and prices vary widely by model. The sensible defence is boring: check the warranty years and mileage from the original in-service date, and check the service history.</li>
+    <li><strong>Hybrid electronics.</strong> The inverter, motor-generator and power electronics rarely need attention, but when they do, diagnosis is specialist work. A general garage that has never touched your model may not price it fairly.</li>
+    <li><strong>A second coolant circuit.</strong> Many hybrids have separate coolant for the inverter and motor, with its own change interval. Miss it and the saving on brakes will not cover the risk. Ask what coolant changes the car has actually had.</li>
+    <li><strong>Under-used friction brakes.</strong> Brakes that work less can corrode, especially rear brakes on cars driven gently in salty conditions. They last longer, but they still need inspecting and sometimes freeing off or replacing for rust rather than wear.</li>
+  </ul>
+
+  <h2>What the studies actually say</h2>
+  <p>
+    Two frequently quoted studies are often mixed up, so it is worth separating them. The US
+    Department of Energy, citing an Argonne National Laboratory study, put scheduled maintenance for
+    a conventional petrol car at 10.1 cents per mile and for a battery-electric car at 6.1 cents per
+    mile. The same summary says hybrid and plug-in hybrid cars share costs with both petrol and
+    electric cars, but save money on brake maintenance. In other words, the large gap belongs to
+    electric cars that have no engine to service, and the hybrid sits in between.
+  </p>
+  <p>
+    AAA's 2024 <em>Your Driving Costs</em> study, which priced five years of owning a new car
+    including manufacturer-scheduled maintenance, repairs and tyres, described hybrids as benefiting
+    from low maintenance costs. That is “low”, not “half”.
+  </p>
+  <p>
+    Consumer Reports found that electric and plug-in hybrid owners paid about half as much to
+    maintain and repair their cars as petrol owners over a 200,000-mile vehicle life. Read that
+    carefully: the cars in that finding were battery-electric and plug-in hybrid cars, not ordinary
+    self-charging hybrids. A plug-in hybrid can run many trips on electricity alone, so its engine
+    works far less than a regular hybrid's. It is evidence about plug-ins, and only indirect
+    evidence about regular hybrids.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Item</th><th scope="col">Petrol car</th><th scope="col">Regular hybrid</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Engine oil, filters, plugs</th><td>Serviced on schedule</td><td>Still needed, similar schedule</td></tr>
+        <tr><th scope="row">Brake pads and rotors</th><td>Wear item, replaced as needed</td><td>Generally last longer (regenerative braking)</td></tr>
+        <tr><th scope="row">Transmission</th><td>Automatic fluid service on many models</td><td>Often no conventional fluid service; varies by design</td></tr>
+        <tr><th scope="row">High-voltage battery</th><td>Not fitted</td><td>Designed for car life; expensive if it fails outside warranty</td></tr>
+        <tr><th scope="row">Tyres and 12-volt battery</th><td>Wear items</td><td>Wear items, much the same</td></tr>
+        <tr><th scope="row">Fuel</th><td>Higher use</td><td>Usually lower use, priced in the calculator below</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Separating the fuel saving from the maintenance saving</h2>
+  <p>
+    Most hybrid comparisons are really fuel comparisons. Illustrative arithmetic with this site's
+    <a href="/hybrid-vs-petrol/">hybrid vs petrol calculator</a> at its default figures (12,000 miles a
+    year, a 32 MPG petrol car and a 50 MPG hybrid at $3.50 a gallon) puts annual fuel at about
+    $1,312 for the petrol car and $840 for the hybrid, a saving of roughly $473 a year on fuel alone.
+    At a $3,000 hybrid premium, fuel alone would take just over six years to pay that premium back, which
+    is why the calculator exists: your mileage, MPG figures and fuel price may pay it back much faster
+    or not at all. Any maintenance difference is on top of that, and it is usually the smaller number.
+  </p>
+  <p>
+    Put your own servicing history and quotes into the
+    <a href="/cost-per-mile/">cost per mile calculator</a> if you want one all-in figure, and see
+    <a href="/guides/cost-to-run-a-car/">what it costs to run a car</a> for how servicing, fuel,
+    insurance and depreciation stack up. If you are weighing a pure electric car as well, the
+    <a href="/guides/ev-running-costs/">EV running costs guide</a> covers where the bigger
+    maintenance saving actually comes from.
+  </p>
+
+  <h2>Buying a used hybrid: the maintenance checklist</h2>
+  <ol>
+    <li><strong>Confirm the hybrid battery warranty.</strong> Years and mileage run from the original in-service date, not from when you buy it. Several makers cover it for 8 years or 100,000 miles in the US, and some for longer.</li>
+    <li><strong>Ask for both coolant histories.</strong> Engine coolant and inverter or motor coolant are separate jobs on many hybrids. Receipts matter more than assurances.</li>
+    <li><strong>Get a battery health scan.</strong> A dealer or hybrid specialist can read the battery's state of health. A good scan is worth more than mileage alone.</li>
+    <li><strong>Inspect the friction brakes.</strong> Look for low pad wear (the hybrid advantage) but also for corrosion and seized rear brakes from under-use.</li>
+    <li><strong>Check the 12-volt battery age.</strong> It is an ordinary wear item and a common cause of no-start faults and warning lights that look dramatic.</li>
+    <li><strong>Price ordinary wear honestly.</strong> Tyres, suspension and air conditioning cost what they cost on the petrol equivalent. Do not let a hybrid badge talk you out of budgeting for them.</li>
+  </ol>
+  <p>
+    The balanced verdict: choose a hybrid for its fuel saving and smooth city driving, expect its
+    servicing bill to look reassuringly ordinary, enjoy brakes that last, and treat the battery
+    warranty and coolant history as the two paperwork items that decide whether the car is a bargain
+    or a gamble.
+  </p>
+</GuidePage>

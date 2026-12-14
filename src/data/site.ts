@@ -30,6 +30,18 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    slug: "hybrid-vs-petrol-car-maintenance-cost",
+    title: "Hybrid vs Petrol Car Maintenance Costs Compared",
+    h1: "Hybrid vs petrol car maintenance cost",
+    description:
+      "Hybrid vs petrol maintenance costs compared: brakes, servicing and battery risk. See what really differs, what stays the same, and how to budget.",
+    excerpt: "A hybrid still has a petrol engine to service, so the bill is closer than the myths suggest. Here is where it genuinely differs.",
+    updated: "2026-12-14",
+    minutes: 8,
+    topic: "Costs",
+    calculators: ["hybrid-vs-petrol", "cost-per-mile", "monthly-fuel-cost", "fuel-cost-calculator", "ev-vs-petrol"],
+  },
+  {
     slug: "do-winter-tyres-affect-fuel-consumption",
     title: "Do Winter Tyres Affect Fuel Consumption? Costs Explained",
     h1: "Do winter tyres affect fuel consumption?",
