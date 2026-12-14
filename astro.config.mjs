@@ -17,7 +17,8 @@ export default defineConfig({
         !page.includes("fuelconsumptioncalculator.com/do-winter-tyres-affect-fuel-consumption") &&
         !page.includes("fuelconsumptioncalculator.com/hybrid-vs-petrol/") &&
         !page.includes("fuelconsumptioncalculator.com/ev-charging-cost/") &&
-        !page.includes("fuelconsumptioncalculator.com/ev-vs-petrol/"),
+        !page.includes("fuelconsumptioncalculator.com/ev-vs-petrol/") &&
+        !page.includes("fuelconsumptioncalculator.com/speed-vs-fuel-economy/"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
@@ -32,5 +33,6 @@ export default defineConfig({
     "/hybrid-vs-petrol": "/hybrid-vs-petrol-calculator/",
     "/ev-charging-cost": "/ev-charging-cost-calculator/",
     "/ev-vs-petrol": "/ev-vs-petrol-calculator/",
+    "/speed-vs-fuel-economy": "/speed-vs-fuel-economy-calculator/",
   },
 });

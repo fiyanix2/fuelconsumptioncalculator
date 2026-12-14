@@ -63,7 +63,7 @@ export const guides: Guide[] = [
     updated: "2026-12-14",
     minutes: 8,
     topic: "Saving fuel",
-    calculators: ["speed-vs-fuel-economy", "fuel-consumption-calculator", "idle-fuel-calculator", "trip-fuel-calculator", "fuel-cost-calculator"],
+    calculators: ["speed-vs-fuel-economy-calculator", "fuel-consumption-calculator", "idle-fuel-calculator", "trip-fuel-calculator", "fuel-cost-calculator"],
   },
   {
     slug: "how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline",
@@ -135,7 +135,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 7,
     topic: "Saving fuel",
-    calculators: ["speed-vs-fuel-economy", "fuel-cost-calculator", "trip-fuel-calculator", "mpg-calculator"],
+    calculators: ["speed-vs-fuel-economy-calculator", "fuel-cost-calculator", "trip-fuel-calculator", "mpg-calculator"],
   },
   {
     slug: "reduce-fuel-consumption",

@@ -402,7 +402,7 @@ export const calculators: Calculator[] = [
   },
   {
     id: "speed",
-    slug: "speed-vs-fuel-economy",
+    slug: "speed-vs-fuel-economy-calculator",
     name: "Speed vs fuel economy calculator",
     h1: "Speed vs fuel economy calculator",
     title: "Does Driving Slower Save Fuel? Speed vs Cost Calculator",

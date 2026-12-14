@@ -16,7 +16,7 @@ export const calculatorIcons: Record<string, string> = {
   "towing-fuel-calculator": "🚚🔗",
   "idle-fuel-calculator": "⏸️",
   "fuel-unit-converter": "🔄",
-  "speed-vs-fuel-economy": "🏎️",
+  "speed-vs-fuel-economy-calculator": "🏎️",
   "gas-mileage-calculator": "⛽",
   "truck-fuel-calculator": "🚛",
   "boat-fuel-calculator": "⛵",
