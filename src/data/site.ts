@@ -39,7 +39,7 @@ export const guides: Guide[] = [
     updated: "2026-12-14",
     minutes: 8,
     topic: "Costs",
-    calculators: ["hybrid-vs-petrol", "cost-per-mile", "monthly-fuel-cost", "fuel-cost-calculator", "ev-vs-petrol"],
+    calculators: ["hybrid-vs-petrol-calculator", "cost-per-mile", "monthly-fuel-cost", "fuel-cost-calculator", "ev-vs-petrol"],
   },
   {
     slug: "do-winter-tyres-affect-fuel-consumption",
@@ -159,7 +159,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 8,
     topic: "Costs",
-    calculators: ["ev-vs-petrol", "ev-charging-cost", "cost-per-mile", "hybrid-vs-petrol"],
+    calculators: ["ev-vs-petrol", "ev-charging-cost", "cost-per-mile", "hybrid-vs-petrol-calculator"],
   },
   {
     slug: "cost-to-run-a-car",
@@ -171,7 +171,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 8,
     topic: "Costs",
-    calculators: ["cost-per-mile", "monthly-fuel-cost", "fuel-cost-calculator", "hybrid-vs-petrol"],
+    calculators: ["cost-per-mile", "monthly-fuel-cost", "fuel-cost-calculator", "hybrid-vs-petrol-calculator"],
   },
   {
     slug: "diesel-vs-petrol-cost",

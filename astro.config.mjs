@@ -14,7 +14,8 @@ export default defineConfig({
         !page.includes("fuelconsumptioncalculator.com/guides/average-fuel-consumption-per-km/") &&
         !page.includes("fuelconsumptioncalculator.com/average-fuel-consumption-per-km-for-cars") &&
         !page.includes("fuelconsumptioncalculator.com/how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline") &&
-        !page.includes("fuelconsumptioncalculator.com/do-winter-tyres-affect-fuel-consumption"),
+        !page.includes("fuelconsumptioncalculator.com/do-winter-tyres-affect-fuel-consumption") &&
+        !page.includes("fuelconsumptioncalculator.com/hybrid-vs-petrol/"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
@@ -26,5 +27,6 @@ export default defineConfig({
     "/average-fuel-consumption-per-km-for-cars": "/guides/average-fuel-consumption-per-km-for-cars/",
     "/how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline": "/guides/how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline/",
     "/do-winter-tyres-affect-fuel-consumption": "/guides/do-winter-tyres-affect-fuel-consumption/",
+    "/hybrid-vs-petrol": "/hybrid-vs-petrol-calculator/",
   },
 });

@@ -209,7 +209,7 @@ export const calculators: Calculator[] = [
       { key: "economy", label: "Fuel economy", type: "number", default: 32, min: 0, step: 0.1, unitKey: "economyUnit", unitOptions: [{ value: "mpgUS", label: "US MPG" }, { value: "l100", label: "L/100km" }, { value: "mpgUK", label: "UK MPG" }] },
       { key: "price", label: "Fuel price", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["fuel-cost-calculator", "cost-per-mile", "hybrid-vs-petrol", "fuel-consumption-calculator"],
+    related: ["fuel-cost-calculator", "cost-per-mile", "hybrid-vs-petrol-calculator", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -229,7 +229,7 @@ export const calculators: Calculator[] = [
       { key: "petrolMpg", label: "Petrol car MPG", type: "number", default: 32, min: 1, step: 0.1 },
       { key: "fuelPrice", label: "Petrol price per gallon", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["ev-charging-cost", "hybrid-vs-petrol", "cost-per-mile", "co2-emissions-calculator"],
+    related: ["ev-charging-cost", "hybrid-vs-petrol-calculator", "cost-per-mile", "co2-emissions-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -251,12 +251,12 @@ export const calculators: Calculator[] = [
       { key: "charger", label: "Charger power (kW)", type: "number", default: 11, min: 1, step: 0.5, hint: "A home wallbox is often 7 to 11 kW; a rapid charger 50 to 150 kW." },
       { key: "range", label: "Rated range (miles)", type: "number", default: 250, min: 1, step: 1 },
     ],
-    related: ["ev-vs-petrol", "hybrid-vs-petrol", "cost-per-mile", "fuel-cost-calculator"],
+    related: ["ev-vs-petrol", "hybrid-vs-petrol-calculator", "cost-per-mile", "fuel-cost-calculator"],
     updated: "2026-12-11",
   },
   {
     id: "hybrid",
-    slug: "hybrid-vs-petrol",
+    slug: "hybrid-vs-petrol-calculator",
     name: "Hybrid vs petrol calculator",
     h1: "Hybrid vs petrol calculator",
     title: "Hybrid vs Petrol Calculator: Savings and Payback",
@@ -435,7 +435,7 @@ export const calculators: Calculator[] = [
       { key: "mpgB", label: "Car B MPG", type: "number", default: 45, min: 0.1, step: 0.1 },
       { key: "price", label: "Fuel price per gallon", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["mpg-calculator", "hybrid-vs-petrol", "cost-per-mile", "fuel-consumption-calculator"],
+    related: ["mpg-calculator", "hybrid-vs-petrol-calculator", "cost-per-mile", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {
