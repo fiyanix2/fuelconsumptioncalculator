@@ -75,7 +75,7 @@ export const calculators: Calculator[] = [
       { key: "fuel", label: "Fuel used", type: "number", default: 8, min: 0, step: 0.01, unitKey: "fuelUnit", unitOptions: volumeUnit },
       { key: "price", label: "Fuel price (per your fuel unit)", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency, hint: "Matches the fuel unit above: per gallon or per litre." },
     ],
-    related: ["mpg-calculator", "l-100km-calculator", "fuel-cost-calculator", "fuel-unit-converter"],
+    related: ["mpg-calculator", "litres-per-100-km-calculator", "fuel-cost-calculator", "fuel-unit-converter"],
     updated: "2026-12-11",
   },
   {
@@ -98,7 +98,7 @@ export const calculators: Calculator[] = [
   },
   {
     id: "l100",
-    slug: "l-100km-calculator",
+    slug: "litres-per-100-km-calculator",
     name: "L/100km calculator",
     h1: "L/100km calculator",
     title: "L/100km Calculator: Litres Per 100 Kilometres",
@@ -129,7 +129,7 @@ export const calculators: Calculator[] = [
       { key: "fuel", label: "Fuel used (litres)", type: "number", default: 32, min: 0, step: 0.01 },
       { key: "price", label: "Fuel price per litre", type: "number", default: 1.7, min: 0, step: 0.001, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["l-100km-calculator", "fuel-consumption-calculator", "fuel-unit-converter", "fuel-cost-calculator"],
+    related: ["litres-per-100-km-calculator", "fuel-consumption-calculator", "fuel-unit-converter", "fuel-cost-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -397,7 +397,7 @@ export const calculators: Calculator[] = [
         { value: "kml", label: "km/L" },
       ] },
     ],
-    related: ["mpg-calculator", "l-100km-calculator", "km-l-calculator", "fuel-consumption-calculator"],
+    related: ["mpg-calculator", "litres-per-100-km-calculator", "km-l-calculator", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {

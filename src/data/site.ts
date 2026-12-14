@@ -51,7 +51,7 @@ export const guides: Guide[] = [
     updated: "2026-12-14",
     minutes: 8,
     topic: "Vehicles",
-    calculators: ["fuel-consumption-calculator", "l-100km-calculator", "mpg-calculator", "fuel-cost-calculator", "co2-emissions-calculator"],
+    calculators: ["fuel-consumption-calculator", "litres-per-100-km-calculator", "mpg-calculator", "fuel-cost-calculator", "co2-emissions-calculator"],
   },
   {
     slug: "how-to-save-fuel-while-driving",
@@ -87,7 +87,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 7,
     topic: "Basics",
-    calculators: ["l-100km-calculator", "fuel-consumption-calculator", "mpg-calculator", "fuel-cost-calculator", "cost-per-mile-calculator", "trip-fuel-calculator"],
+    calculators: ["litres-per-100-km-calculator", "fuel-consumption-calculator", "mpg-calculator", "fuel-cost-calculator", "cost-per-mile-calculator", "trip-fuel-calculator"],
   },
   {
     slug: "what-is-good-fuel-consumption",
@@ -99,7 +99,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 7,
     topic: "Basics",
-    calculators: ["l-100km-calculator", "mpg-calculator", "fuel-consumption-calculator", "gas-mileage-calculator"],
+    calculators: ["litres-per-100-km-calculator", "mpg-calculator", "fuel-consumption-calculator", "gas-mileage-calculator"],
   },
   {
     slug: "mpg-vs-l-100km",
@@ -111,7 +111,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 6,
     topic: "Basics",
-    calculators: ["fuel-unit-converter", "mpg-calculator", "l-100km-calculator", "km-l-calculator"],
+    calculators: ["fuel-unit-converter", "mpg-calculator", "litres-per-100-km-calculator", "km-l-calculator"],
   },
   {
     slug: "measure-real-fuel-economy",
@@ -123,7 +123,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 5,
     topic: "Basics",
-    calculators: ["fuel-consumption-calculator", "mpg-calculator", "l-100km-calculator", "trip-fuel-calculator"],
+    calculators: ["fuel-consumption-calculator", "mpg-calculator", "litres-per-100-km-calculator", "trip-fuel-calculator"],
   },
   {
     slug: "best-speed-for-fuel-economy",

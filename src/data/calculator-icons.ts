@@ -1,7 +1,7 @@
 export const calculatorIcons: Record<string, string> = {
   "fuel-consumption-calculator": "⛽",
   "mpg-calculator": "🛢️",
-  "l-100km-calculator": "📏",
+  "litres-per-100-km-calculator": "📏",
   "km-l-calculator": "📏",
   "fuel-cost-calculator": "💰",
   "cost-per-mile-calculator": "💵",
