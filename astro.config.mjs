@@ -12,7 +12,8 @@ export default defineConfig({
         !page.includes("/404") &&
         !page.includes("fuelconsumptioncalculator.com/how-to-save-fuel-while-driving") &&
         !page.includes("fuelconsumptioncalculator.com/guides/average-fuel-consumption-per-km/") &&
-        !page.includes("fuelconsumptioncalculator.com/average-fuel-consumption-per-km-for-cars"),
+        !page.includes("fuelconsumptioncalculator.com/average-fuel-consumption-per-km-for-cars") &&
+        !page.includes("fuelconsumptioncalculator.com/how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
@@ -22,5 +23,6 @@ export default defineConfig({
     "/how-to-save-fuel-while-driving": "/guides/how-to-save-fuel-while-driving/",
     "/guides/average-fuel-consumption-per-km": "/guides/average-fuel-consumption-per-km-for-cars/",
     "/average-fuel-consumption-per-km-for-cars": "/guides/average-fuel-consumption-per-km-for-cars/",
+    "/how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline": "/guides/how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline/",
   },
 });
