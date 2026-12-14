@@ -5,6 +5,7 @@ import FAQ from "../components/FAQ.astro";
 import RelatedCalculators from "../components/RelatedCalculators.astro";
 import { site } from "../data/site";
 import { calcHref } from "../data/calculators";
+import { coverAltFor, coverFor, socialImageFor } from "../data/covers";
 import type { Guide } from "../data/site";
 import { articleSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
 
@@ -31,18 +32,37 @@ const schema = [
     updated: guide.updated,
     minutes: guide.minutes,
     section: guide.topic,
+    image: socialImageFor(guide.slug),
   }),
   breadcrumbSchema(crumbs),
   ...(faqs.length ? [faqSchema(faqs)] : []),
 ];
 ---
 
-<BaseLayout title={guide.title} description={guide.description} path={path} schema={schema} ogType="article">
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  path={path}
+  schema={schema}
+  ogType="article"
+  ogImage={socialImageFor(guide.slug)}
+  ogImageAlt={coverAltFor(guide.slug)}
+>
   <div class="wrap guide-head">
     <Breadcrumbs items={crumbs} />
     <p class="eyebrow">{guide.topic} · {guide.minutes} min read</p>
     <h1>{guide.h1}</h1>
     <p class="lead">{guide.excerpt}</p>
+    <figure class="guide-cover">
+      <img
+        src={coverFor(guide.slug)}
+        alt={coverAltFor(guide.slug)}
+        width="1200"
+        height="630"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
     <div class="byline">
       <span>By the FuelConsumptionCalculator editorial team</span>
       <span>Reviewed {site.updated}</span>
@@ -98,6 +118,8 @@ const schema = [
   .eyebrow { margin: 1.5rem 0 0.6rem; }
   h1 { font-size: clamp(2.1rem, 4.8vw, 3.2rem); margin: 0 0 0.9rem; }
   .lead { font-size: 1.12rem; color: var(--color-ink-soft); margin: 0 0 1.2rem; }
+  .guide-cover { margin: 0 0 1.2rem; border-radius: 0.9rem; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-green-deep); }
+  .guide-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
   .byline { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.8rem; color: var(--color-ink-soft); border-top: 1px solid var(--color-line); padding-top: 0.8rem; }
   .byline a { color: var(--color-green); }
   .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 3.5rem; margin-top: 2rem; align-items: start; }

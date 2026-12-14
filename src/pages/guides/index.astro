@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { guides, site } from "../../data/site";
+import { coverAltFor, coverFor } from "../../data/covers";
 import { breadcrumbSchema, organizationSchema, websiteSchema } from "../../lib/schema";
 
 const crumbs = [
@@ -43,6 +44,9 @@ const schema = [
       {guides.map((g, i) => (
         <a class="gl" href={`/guides/${g.slug}/`}>
           <span class="gl-num">{String(i + 1).padStart(2, "0")}</span>
+          <span class="gl-thumb">
+            <img src={coverFor(g.slug)} alt={coverAltFor(g.slug)} width="1200" height="630" loading="lazy" decoding="async" />
+          </span>
           <span class="gl-body">
             <span class="gl-topic">{g.topic} · {g.minutes} min</span>
             <span class="gl-title">{g.h1}</span>
@@ -61,16 +65,21 @@ const schema = [
   h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 1rem; }
   .lead { font-size: 1.1rem; color: var(--color-ink-soft); margin: 0; max-width: 62ch; }
   .guide-list { margin-top: 2.5rem; border-top: 2px solid var(--color-ink); }
-  .gl { display: grid; grid-template-columns: 3rem 1fr 2rem; gap: 1.2rem; align-items: start; padding: 1.5rem 0.2rem; border-bottom: 1px solid var(--color-line); text-decoration: none; color: var(--color-ink); }
+  .gl { display: grid; grid-template-columns: 3rem 10.5rem 1fr 2rem; gap: 1.2rem; align-items: start; padding: 1.5rem 0.2rem; border-bottom: 1px solid var(--color-line); text-decoration: none; color: var(--color-ink); }
   .gl:hover .gl-title { color: var(--color-green); text-decoration: underline; }
+  .gl:hover .gl-thumb img { transform: scale(1.035); }
   .gl-num { font-family: var(--font-display); color: #a39a87; font-size: 1.1rem; padding-top: 0.15rem; }
+  .gl-thumb { display: block; border-radius: 0.55rem; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-green-deep); }
+  .gl-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; transition: transform 0.25s ease; }
   .gl-body { display: flex; flex-direction: column; gap: 0.3rem; }
   .gl-topic { font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; color: var(--color-green); }
   .gl-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
   .gl-excerpt { font-size: 0.9rem; color: var(--color-ink-soft); max-width: 70ch; }
   .gl-arrow { font-size: 1.2rem; color: var(--color-green); padding-top: 0.5rem; }
-  @media (max-width: 560px) {
+  @media (max-width: 720px) {
     .gl { grid-template-columns: 2rem 1fr; gap: 0.7rem; }
+    .gl-thumb { grid-column: 2; margin-bottom: 0.2rem; }
+    .gl-body { grid-column: 2; }
     .gl-arrow { display: none; }
     .gl-title { font-size: 1.2rem; }
   }

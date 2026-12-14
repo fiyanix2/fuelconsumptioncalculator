@@ -11,10 +11,13 @@ interface Props {
   schema?: object[];
   noindex?: boolean;
   ogType?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
-const { title, description, path, schema = [], noindex = false, ogType = "website" } = Astro.props;
+const { title, description, path, schema = [], noindex = false, ogType = "website", ogImage = "/og.png", ogImageAlt = "FuelConsumptionCalculator: know what every mile really costs" } = Astro.props;
 const canonical = new URL(path, site.url).toString();
+const socialImage = new URL(ogImage, site.url).toString();
 const fullTitle = path === "/" ? (title && title !== site.name ? title : `${site.name}: ${site.tagline}`) : title;
 ---
 
@@ -48,14 +51,14 @@ const fullTitle = path === "/" ? (title && title !== site.name ? title : `${site
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${site.url}/og.png`} />
+    <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FuelConsumptionCalculator: know what every mile really costs" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${site.url}/og.png`} />
+    <meta name="twitter:image" content={socialImage} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="FuelConsumptionCalculator guides" href="/rss.xml" />

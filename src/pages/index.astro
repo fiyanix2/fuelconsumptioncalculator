@@ -5,6 +5,7 @@ import FAQ from "../components/FAQ.astro";
 import { calculators, bySlug, calcHref } from "../data/calculators";
 import { calculatorIcons } from "../data/calculator-icons";
 import { guides, site } from "../data/site";
+import { coverAltFor, coverFor } from "../data/covers";
 import { appSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
 
 const heroCalc = bySlug("fuel-consumption-calculator");
@@ -402,6 +403,7 @@ const schema = [
     <div class="guide-grid">
       {guides.slice(0, 3).map((g) => (
         <a class="guide-card" href={`/guides/${g.slug}/`}>
+          <img class="g-cover" src={coverFor(g.slug)} alt={coverAltFor(g.slug)} width="1200" height="630" loading="lazy" decoding="async" />
           <span class="g-topic">{g.topic} · {g.minutes} min</span>
           <h3>{g.h1}</h3>
           <p>{g.excerpt}</p>
@@ -529,6 +531,7 @@ const schema = [
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
   .guide-card:hover { border-color: var(--color-green); text-decoration: none; transform: translateY(-2px); }
+  .g-cover { display: block; width: calc(100% + 2.6rem); height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: -1.3rem -1.3rem 0.2rem; border-radius: 0.45rem 0.45rem 0 0; border-bottom: 1px solid var(--color-line); }
   .g-topic { font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; color: var(--color-green); }
   .guide-card h3 { font-size: 1.2rem; margin: 0.2rem 0 0; }
   .guide-card p { font-size: 0.88rem; color: var(--color-ink-soft); margin: 0; flex: 1; }

@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { guides, site } from "../data/site";
+import { socialImageFor } from "../data/covers";
 
 const esc = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -12,6 +13,7 @@ export const GET: APIRoute = () => {
       <link>${site.url}/guides/${g.slug}/</link>
       <guid>${site.url}/guides/${g.slug}/</guid>
       <description>${esc(g.description)}</description>
+      <enclosure url="${site.url}${socialImageFor(g.slug)}" type="image/png" />
       <pubDate>${new Date(g.updated).toUTCString()}</pubDate>
     </item>`
     )

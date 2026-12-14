@@ -72,10 +72,12 @@ export const articleSchema = (opts: {
   updated: string;
   minutes: number;
   section?: string;
+  image?: string;
 }) => ({
   "@type": "Article",
   headline: opts.title,
   description: opts.description,
+  ...(opts.image ? { image: new URL(opts.image, site.url).toString() } : {}),
   mainEntityOfPage: new URL(opts.path, site.url).toString(),
   datePublished: opts.updated,
   dateModified: opts.updated,

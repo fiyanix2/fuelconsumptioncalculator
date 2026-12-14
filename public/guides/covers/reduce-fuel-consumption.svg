@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Tyre and pressure gauge for a guide on reducing fuel consumption">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#0f5539"/>
+      <stop offset="0.55" stop-color="#0a422d"/>
+      <stop offset="1" stop-color="#062a1e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d8f27c" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#d8f27c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#f7f3ea" opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <circle cx="1010" cy="120" r="300" fill="url(#glow)"/>
+  <circle cx="170" cy="560" r="240" fill="url(#glow)" opacity="0.7"/>
+
+  <path d="M0 470 C 260 410, 420 520, 640 500 C 860 480, 1010 540, 1200 470 L 1200 630 L 0 630 Z" fill="#08392a" opacity="0.9"/>
+  <path d="M0 540 C 300 480, 520 590, 760 556 C 950 530, 1080 570, 1200 530" fill="none" stroke="#d8f27c" stroke-width="2" opacity="0.4"/>
+  <path d="M0 585 C 320 525, 540 630, 800 596 C 990 570, 1110 610, 1200 575" fill="none" stroke="#f7f3ea" stroke-width="1.5" opacity="0.18"/>
+
+  <circle cx="600" cy="312" r="206" fill="#052218" opacity="0.55"/>
+  <circle cx="600" cy="312" r="206" fill="none" stroke="#f7f3ea" stroke-width="2" opacity="0.32"/>
+  <circle cx="600" cy="312" r="180" fill="none" stroke="#d8f27c" stroke-width="2" opacity="0.5" stroke-dasharray="2 12"/>
+
+  <g transform="translate(600 312)">
+    <g>
+  
+  <circle cx="0" cy="0" r="78" fill="none" stroke="#f7f3ea" stroke-width="20" />
+  <circle cx="0" cy="0" r="34" fill="none" stroke="#d8f27c" stroke-width="8" />
+  <path d="M 5.3884459162483544e-15 -88 L 6.123233995736766e-15 -100" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 47.57639193609259 -74.03031088914393 L 54.06408174555977 -84.12535328311812" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 80.04761559119761 -36.556521144166005 L 90.96319953545184 -41.54150130018864" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 87.10428688552207 12.5237057680491 L 98.98214418809327 14.231483827328523" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 66.50596254317473 57.62774458718508 L 75.57495743542584 65.4860733945285" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 24.79246500204582 84.43538167807577 L 28.17325568414298 95.94929736144974" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M -24.792465002045812 84.43538167807577 L -28.173255684142966 95.94929736144974" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M -66.50596254317472 57.6277445871851 L -75.57495743542582 65.48607339452852" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M -87.10428688552207 12.523705768049094 L -98.98214418809327 14.231483827328518" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M -80.04761559119761 -36.55652114416601 L -90.96319953545184 -41.54150130018865" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M -47.57639193609264 -74.0303108891439 L -54.064081745559825 -84.12535328311807" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M -1.6165337748745062e-14 -88 L -1.8369701987210297e-14 -100" fill="none" stroke="#f7f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 2.9391523179536475e-15 -48 L 3.91886975727153e-15 -64" fill="none" stroke="#f7f3ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M 45.65071278216737 -14.832815729997474 L 60.867617042889826 -19.777087639996633" fill="none" stroke="#f7f3ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M 28.21369211003871 38.83281572999748 L 37.61825614671828 51.77708763999664" fill="none" stroke="#f7f3ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M -28.213692110038707 38.83281572999748 L -37.618256146718274 51.77708763999664" fill="none" stroke="#f7f3ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M -45.65071278216737 -14.832815729997492 L -60.867617042889826 -19.777087639996655" fill="none" stroke="#f7f3ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M -8.817456953860943e-15 -48 L -1.175660927181459e-14 -64" fill="none" stroke="#f7f3ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+  <g transform="translate(66 -70)">
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#f7f3ea" stroke-width="9" />
+    <path d="M 1.4695761589768238e-15 -24 L 1.959434878635765e-15 -32" fill="none" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M 24 0 L 32 0" fill="none" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M 1.4695761589768238e-15 24 L 1.959434878635765e-15 32" fill="none" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M -24 2.9391523179536475e-15 L -32 3.91886975727153e-15" fill="none" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M -4.408728476930472e-15 -24 L -5.878304635907295e-15 -32" fill="none" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 0 0 L 16 -18" fill="none" stroke="#d8f27c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="0" cy="0" r="5" fill="#f7f3ea"/>
+  </g>
+</g>
+  </g>
+
+  <g opacity="0.85">
+    <circle cx="80" cy="92" r="5" fill="#d8f27c"/>
+    <circle cx="104" cy="92" r="3" fill="#f7f3ea"/>
+    <circle cx="1120" cy="520" r="4" fill="#d8f27c"/>
+    <circle cx="1098" cy="528" r="2.5" fill="#f7f3ea"/>
+  </g>
+
+  <rect width="1200" height="630" fill="url(#vignette)"/>
+</svg>
