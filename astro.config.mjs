@@ -16,7 +16,8 @@ export default defineConfig({
         !page.includes("fuelconsumptioncalculator.com/how-does-e10-10-ethanol-affect-fuel-economy-compared-to-pure-gasoline") &&
         !page.includes("fuelconsumptioncalculator.com/do-winter-tyres-affect-fuel-consumption") &&
         !page.includes("fuelconsumptioncalculator.com/hybrid-vs-petrol/") &&
-        !page.includes("fuelconsumptioncalculator.com/ev-charging-cost/"),
+        !page.includes("fuelconsumptioncalculator.com/ev-charging-cost/") &&
+        !page.includes("fuelconsumptioncalculator.com/ev-vs-petrol/"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
@@ -30,5 +31,6 @@ export default defineConfig({
     "/do-winter-tyres-affect-fuel-consumption": "/guides/do-winter-tyres-affect-fuel-consumption/",
     "/hybrid-vs-petrol": "/hybrid-vs-petrol-calculator/",
     "/ev-charging-cost": "/ev-charging-cost-calculator/",
+    "/ev-vs-petrol": "/ev-vs-petrol-calculator/",
   },
 });

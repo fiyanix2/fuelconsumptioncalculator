@@ -171,7 +171,7 @@ export const calculators: Calculator[] = [
       { key: "depreciation", label: "Depreciation per year", type: "number", default: 3200, min: 0, step: 100, hint: "Value lost each year. A rough guide is purchase price divided by years owned." },
       { key: "other", label: "Tax, parking, tyres and other costs", type: "number", default: 600, min: 0, step: 50 },
     ],
-    related: ["fuel-cost-calculator", "monthly-fuel-cost", "ev-vs-petrol", "mpg-calculator"],
+    related: ["fuel-cost-calculator", "monthly-fuel-cost", "ev-vs-petrol-calculator", "mpg-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -214,7 +214,7 @@ export const calculators: Calculator[] = [
   },
   {
     id: "ev-petrol",
-    slug: "ev-vs-petrol",
+    slug: "ev-vs-petrol-calculator",
     name: "EV vs petrol calculator",
     h1: "EV vs petrol calculator",
     title: "EV vs Petrol Cost Calculator: Annual Running Costs",
@@ -251,7 +251,7 @@ export const calculators: Calculator[] = [
       { key: "charger", label: "Charger power (kW)", type: "number", default: 11, min: 1, step: 0.5, hint: "A home wallbox is often 7 to 11 kW; a rapid charger 50 to 150 kW." },
       { key: "range", label: "Rated range (miles)", type: "number", default: 250, min: 1, step: 1 },
     ],
-    related: ["ev-vs-petrol", "hybrid-vs-petrol-calculator", "cost-per-mile", "fuel-cost-calculator"],
+    related: ["ev-vs-petrol-calculator", "hybrid-vs-petrol-calculator", "cost-per-mile", "fuel-cost-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -271,7 +271,7 @@ export const calculators: Calculator[] = [
       { key: "fuelPrice", label: "Petrol price per gallon", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
       { key: "premium", label: "Hybrid price premium", type: "number", default: 3000, min: 0, step: 100, hint: "What the hybrid costs over the petrol version you would otherwise buy." },
     ],
-    related: ["ev-vs-petrol", "monthly-fuel-cost", "cost-per-mile", "fuel-consumption-calculator"],
+    related: ["ev-vs-petrol-calculator", "monthly-fuel-cost", "cost-per-mile", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -333,7 +333,7 @@ export const calculators: Calculator[] = [
         { value: "lpg", label: "LPG / propane" },
       ] },
     ],
-    related: ["fuel-consumption-calculator", "ev-vs-petrol", "mpg-calculator", "cost-per-mile"],
+    related: ["fuel-consumption-calculator", "ev-vs-petrol-calculator", "mpg-calculator", "cost-per-mile"],
     updated: "2026-12-11",
   },
   {

@@ -7,7 +7,7 @@ export const calculatorIcons: Record<string, string> = {
   "cost-per-mile": "💵",
   "trip-fuel-calculator": "🗺️",
   "monthly-fuel-cost": "📅",
-  "ev-vs-petrol": "⚡",
+  "ev-vs-petrol-calculator": "⚡",
   "ev-charging-cost-calculator": "🔌",
   "hybrid-vs-petrol-calculator": "🔄",
   "motorcycle-fuel-calculator": "🏍️",

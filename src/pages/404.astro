@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { calculators, calcHref } from "../data/calculators";
 
-const picks = calculators.filter((c) => ["fuel-consumption-calculator", "fuel-cost-calculator", "ev-vs-petrol", "cost-per-mile"].includes(c.slug));
+const picks = calculators.filter((c) => ["fuel-consumption-calculator", "fuel-cost-calculator", "ev-vs-petrol-calculator", "cost-per-mile"].includes(c.slug));
 ---
 
 <BaseLayout title="Page not found: 404" description="That page has gone missing. Try the fuel consumption calculator or browse all calculators." path="/404" noindex>
