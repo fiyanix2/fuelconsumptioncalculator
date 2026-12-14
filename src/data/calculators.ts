@@ -111,12 +111,12 @@ export const calculators: Calculator[] = [
       { key: "fuel", label: "Fuel used (litres)", type: "number", default: 30, min: 0, step: 0.01 },
       { key: "price", label: "Fuel price per litre", type: "number", default: 1.7, min: 0, step: 0.001, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["fuel-consumption-calculator", "fuel-unit-converter", "km-l-calculator", "fuel-cost-calculator"],
+    related: ["fuel-consumption-calculator", "fuel-unit-converter", "litres-per-km-calculator", "fuel-cost-calculator"],
     updated: "2026-12-11",
   },
   {
     id: "kml",
-    slug: "km-l-calculator",
+    slug: "litres-per-km-calculator",
     name: "km/L calculator",
     h1: "km/L calculator",
     title: "Km/L Calculator: Kilometres Per Litre, Explained",
@@ -397,7 +397,7 @@ export const calculators: Calculator[] = [
         { value: "kml", label: "km/L" },
       ] },
     ],
-    related: ["mpg-calculator", "litres-per-100-km-calculator", "km-l-calculator", "fuel-consumption-calculator"],
+    related: ["mpg-calculator", "litres-per-100-km-calculator", "litres-per-km-calculator", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {

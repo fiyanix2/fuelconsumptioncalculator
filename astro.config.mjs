@@ -21,7 +21,8 @@ export default defineConfig({
         !page.includes("fuelconsumptioncalculator.com/speed-vs-fuel-economy/") &&
         !page.includes("fuelconsumptioncalculator.com/cost-per-mile/") &&
         !page.includes("fuelconsumptioncalculator.com/monthly-fuel-cost/") &&
-        !page.includes("fuelconsumptioncalculator.com/l-100km-calculator/"),
+        !page.includes("fuelconsumptioncalculator.com/l-100km-calculator/") &&
+        !page.includes("fuelconsumptioncalculator.com/km-l-calculator/"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
@@ -40,5 +41,6 @@ export default defineConfig({
     "/cost-per-mile": "/cost-per-mile-calculator/",
     "/monthly-fuel-cost": "/monthly-fuel-cost-calculator/",
     "/l-100km-calculator": "/litres-per-100-km-calculator/",
+    "/km-l-calculator": "/litres-per-km-calculator/",
   },
 });

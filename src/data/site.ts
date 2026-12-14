@@ -111,7 +111,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 6,
     topic: "Basics",
-    calculators: ["fuel-unit-converter", "mpg-calculator", "litres-per-100-km-calculator", "km-l-calculator"],
+    calculators: ["fuel-unit-converter", "mpg-calculator", "litres-per-100-km-calculator", "litres-per-km-calculator"],
   },
   {
     slug: "measure-real-fuel-economy",
