@@ -18,7 +18,9 @@ export default defineConfig({
         !page.includes("fuelconsumptioncalculator.com/hybrid-vs-petrol/") &&
         !page.includes("fuelconsumptioncalculator.com/ev-charging-cost/") &&
         !page.includes("fuelconsumptioncalculator.com/ev-vs-petrol/") &&
-        !page.includes("fuelconsumptioncalculator.com/speed-vs-fuel-economy/"),
+        !page.includes("fuelconsumptioncalculator.com/speed-vs-fuel-economy/") &&
+        !page.includes("fuelconsumptioncalculator.com/cost-per-mile/") &&
+        !page.includes("fuelconsumptioncalculator.com/monthly-fuel-cost/"),
       changefreq: "monthly",
       lastmod: new Date("2026-12-11"),
     }),
@@ -34,5 +36,7 @@ export default defineConfig({
     "/ev-charging-cost": "/ev-charging-cost-calculator/",
     "/ev-vs-petrol": "/ev-vs-petrol-calculator/",
     "/speed-vs-fuel-economy": "/speed-vs-fuel-economy-calculator/",
+    "/cost-per-mile": "/cost-per-mile-calculator/",
+    "/monthly-fuel-cost": "/monthly-fuel-cost-calculator/",
   },
 });

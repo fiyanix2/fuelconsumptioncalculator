@@ -93,7 +93,7 @@ export const calculators: Calculator[] = [
       { key: "fuel", label: "Gallons used", type: "number", default: 10, min: 0, step: 0.001 },
       { key: "price", label: "Fuel price per gallon", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["fuel-consumption-calculator", "fuel-unit-converter", "cost-per-mile", "gas-mileage-calculator"],
+    related: ["fuel-consumption-calculator", "fuel-unit-converter", "cost-per-mile-calculator", "gas-mileage-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -149,12 +149,12 @@ export const calculators: Calculator[] = [
       { key: "people", label: "People splitting the cost", type: "number", default: 1, min: 1, step: 1 },
       { key: "roundTrip", label: "Double it for a round trip", type: "checkbox", default: false },
     ],
-    related: ["fuel-consumption-calculator", "trip-fuel-calculator", "cost-per-mile", "monthly-fuel-cost"],
+    related: ["fuel-consumption-calculator", "trip-fuel-calculator", "cost-per-mile-calculator", "monthly-fuel-cost-calculator"],
     updated: "2026-12-11",
   },
   {
     id: "cost-per-mile",
-    slug: "cost-per-mile",
+    slug: "cost-per-mile-calculator",
     name: "Cost per mile calculator",
     h1: "Cost per mile calculator",
     title: "Cost Per Mile Calculator: Fuel Plus Full Ownership",
@@ -171,7 +171,7 @@ export const calculators: Calculator[] = [
       { key: "depreciation", label: "Depreciation per year", type: "number", default: 3200, min: 0, step: 100, hint: "Value lost each year. A rough guide is purchase price divided by years owned." },
       { key: "other", label: "Tax, parking, tyres and other costs", type: "number", default: 600, min: 0, step: 50 },
     ],
-    related: ["fuel-cost-calculator", "monthly-fuel-cost", "ev-vs-petrol-calculator", "mpg-calculator"],
+    related: ["fuel-cost-calculator", "monthly-fuel-cost-calculator", "ev-vs-petrol-calculator", "mpg-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -195,7 +195,7 @@ export const calculators: Calculator[] = [
   },
   {
     id: "monthly",
-    slug: "monthly-fuel-cost",
+    slug: "monthly-fuel-cost-calculator",
     name: "Monthly fuel cost calculator",
     h1: "Monthly fuel cost calculator",
     title: "Monthly Fuel Cost Calculator: Weekly and Yearly Budget",
@@ -209,7 +209,7 @@ export const calculators: Calculator[] = [
       { key: "economy", label: "Fuel economy", type: "number", default: 32, min: 0, step: 0.1, unitKey: "economyUnit", unitOptions: [{ value: "mpgUS", label: "US MPG" }, { value: "l100", label: "L/100km" }, { value: "mpgUK", label: "UK MPG" }] },
       { key: "price", label: "Fuel price", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["fuel-cost-calculator", "cost-per-mile", "hybrid-vs-petrol-calculator", "fuel-consumption-calculator"],
+    related: ["fuel-cost-calculator", "cost-per-mile-calculator", "hybrid-vs-petrol-calculator", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -229,7 +229,7 @@ export const calculators: Calculator[] = [
       { key: "petrolMpg", label: "Petrol car MPG", type: "number", default: 32, min: 1, step: 0.1 },
       { key: "fuelPrice", label: "Petrol price per gallon", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["ev-charging-cost-calculator", "hybrid-vs-petrol-calculator", "cost-per-mile", "co2-emissions-calculator"],
+    related: ["ev-charging-cost-calculator", "hybrid-vs-petrol-calculator", "cost-per-mile-calculator", "co2-emissions-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -251,7 +251,7 @@ export const calculators: Calculator[] = [
       { key: "charger", label: "Charger power (kW)", type: "number", default: 11, min: 1, step: 0.5, hint: "A home wallbox is often 7 to 11 kW; a rapid charger 50 to 150 kW." },
       { key: "range", label: "Rated range (miles)", type: "number", default: 250, min: 1, step: 1 },
     ],
-    related: ["ev-vs-petrol-calculator", "hybrid-vs-petrol-calculator", "cost-per-mile", "fuel-cost-calculator"],
+    related: ["ev-vs-petrol-calculator", "hybrid-vs-petrol-calculator", "cost-per-mile-calculator", "fuel-cost-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -271,7 +271,7 @@ export const calculators: Calculator[] = [
       { key: "fuelPrice", label: "Petrol price per gallon", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
       { key: "premium", label: "Hybrid price premium", type: "number", default: 3000, min: 0, step: 100, hint: "What the hybrid costs over the petrol version you would otherwise buy." },
     ],
-    related: ["ev-vs-petrol-calculator", "monthly-fuel-cost", "cost-per-mile", "fuel-consumption-calculator"],
+    related: ["ev-vs-petrol-calculator", "monthly-fuel-cost-calculator", "cost-per-mile-calculator", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -291,7 +291,7 @@ export const calculators: Calculator[] = [
       { key: "price", label: "Fuel price per gallon", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
       { key: "annualMiles", label: "Miles per year", type: "number", default: 4000, min: 0, step: 100 },
     ],
-    related: ["mpg-calculator", "fuel-cost-calculator", "cost-per-mile", "fuel-consumption-calculator"],
+    related: ["mpg-calculator", "fuel-cost-calculator", "cost-per-mile-calculator", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -333,7 +333,7 @@ export const calculators: Calculator[] = [
         { value: "lpg", label: "LPG / propane" },
       ] },
     ],
-    related: ["fuel-consumption-calculator", "ev-vs-petrol-calculator", "mpg-calculator", "cost-per-mile"],
+    related: ["fuel-consumption-calculator", "ev-vs-petrol-calculator", "mpg-calculator", "cost-per-mile-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -375,7 +375,7 @@ export const calculators: Calculator[] = [
         { value: "diesel", label: "Diesel" },
       ] },
     ],
-    related: ["fuel-consumption-calculator", "co2-emissions-calculator", "truck-fuel-calculator", "monthly-fuel-cost"],
+    related: ["fuel-consumption-calculator", "co2-emissions-calculator", "truck-fuel-calculator", "monthly-fuel-cost-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -435,7 +435,7 @@ export const calculators: Calculator[] = [
       { key: "mpgB", label: "Car B MPG", type: "number", default: 45, min: 0.1, step: 0.1 },
       { key: "price", label: "Fuel price per gallon", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["mpg-calculator", "hybrid-vs-petrol-calculator", "cost-per-mile", "fuel-consumption-calculator"],
+    related: ["mpg-calculator", "hybrid-vs-petrol-calculator", "cost-per-mile-calculator", "fuel-consumption-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -454,7 +454,7 @@ export const calculators: Calculator[] = [
       { key: "price", label: "Diesel price per gallon", type: "number", default: 3.9, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
       { key: "runsMonth", label: "Runs per month", type: "number", default: 20, min: 1, step: 1 },
     ],
-    related: ["idle-fuel-calculator", "towing-fuel-calculator", "cost-per-mile", "fuel-cost-calculator"],
+    related: ["idle-fuel-calculator", "towing-fuel-calculator", "cost-per-mile-calculator", "fuel-cost-calculator"],
     updated: "2026-12-11",
   },
   {
@@ -537,7 +537,7 @@ export const calculators: Calculator[] = [
       { key: "annualMiles", label: "Miles per vehicle per year", type: "number", default: 18000, min: 0, step: 500 },
       { key: "price", label: "Average fuel price per gallon", type: "number", default: 3.6, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency },
     ],
-    related: ["truck-fuel-calculator", "cost-per-mile", "idle-fuel-calculator", "generator-fuel-calculator"],
+    related: ["truck-fuel-calculator", "cost-per-mile-calculator", "idle-fuel-calculator", "generator-fuel-calculator"],
     updated: "2026-12-11",
   },
 ];

@@ -39,7 +39,7 @@ export const guides: Guide[] = [
     updated: "2026-12-14",
     minutes: 8,
     topic: "Costs",
-    calculators: ["hybrid-vs-petrol-calculator", "cost-per-mile", "monthly-fuel-cost", "fuel-cost-calculator", "ev-vs-petrol-calculator"],
+    calculators: ["hybrid-vs-petrol-calculator", "cost-per-mile-calculator", "monthly-fuel-cost-calculator", "fuel-cost-calculator", "ev-vs-petrol-calculator"],
   },
   {
     slug: "do-winter-tyres-affect-fuel-consumption",
@@ -75,7 +75,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 6,
     topic: "Basics",
-    calculators: ["fuel-consumption-calculator", "fuel-cost-calculator", "cost-per-mile", "mpg-calculator", "trip-fuel-calculator"],
+    calculators: ["fuel-consumption-calculator", "fuel-cost-calculator", "cost-per-mile-calculator", "mpg-calculator", "trip-fuel-calculator"],
   },
   {
     slug: "average-fuel-consumption-per-km-for-cars",
@@ -87,7 +87,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 7,
     topic: "Basics",
-    calculators: ["l-100km-calculator", "fuel-consumption-calculator", "mpg-calculator", "fuel-cost-calculator", "cost-per-mile", "trip-fuel-calculator"],
+    calculators: ["l-100km-calculator", "fuel-consumption-calculator", "mpg-calculator", "fuel-cost-calculator", "cost-per-mile-calculator", "trip-fuel-calculator"],
   },
   {
     slug: "what-is-good-fuel-consumption",
@@ -147,7 +147,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 9,
     topic: "Saving fuel",
-    calculators: ["fuel-consumption-calculator", "idle-fuel-calculator", "towing-fuel-calculator", "monthly-fuel-cost"],
+    calculators: ["fuel-consumption-calculator", "idle-fuel-calculator", "towing-fuel-calculator", "monthly-fuel-cost-calculator"],
   },
   {
     slug: "ev-running-costs",
@@ -159,7 +159,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 8,
     topic: "Costs",
-    calculators: ["ev-vs-petrol-calculator", "ev-charging-cost-calculator", "cost-per-mile", "hybrid-vs-petrol-calculator"],
+    calculators: ["ev-vs-petrol-calculator", "ev-charging-cost-calculator", "cost-per-mile-calculator", "hybrid-vs-petrol-calculator"],
   },
   {
     slug: "cost-to-run-a-car",
@@ -171,7 +171,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 8,
     topic: "Costs",
-    calculators: ["cost-per-mile", "monthly-fuel-cost", "fuel-cost-calculator", "hybrid-vs-petrol-calculator"],
+    calculators: ["cost-per-mile-calculator", "monthly-fuel-cost-calculator", "fuel-cost-calculator", "hybrid-vs-petrol-calculator"],
   },
   {
     slug: "diesel-vs-petrol-cost",
@@ -183,7 +183,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 7,
     topic: "Vehicles",
-    calculators: ["fuel-cost-calculator", "cost-per-mile", "mpg-calculator", "co2-emissions-calculator"],
+    calculators: ["fuel-cost-calculator", "cost-per-mile-calculator", "mpg-calculator", "co2-emissions-calculator"],
   },
 ];
 
