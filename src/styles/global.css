@@ -18,6 +18,10 @@
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+}
+
 [data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #0e1410;
@@ -241,6 +245,11 @@
     background: var(--color-input-bg); color: var(--color-ink);
     border: 1.5px solid #bdb5a3; border-radius: 0.375rem;
     font-variant-numeric: tabular-nums;
+  }
+  /* Native dropdown lists must follow the site theme, not the OS dark setting. */
+  select option {
+    background-color: var(--color-input-bg);
+    color: var(--color-ink);
   }
   .field input:focus, .field select:focus { border-color: var(--color-green); }
   .field-unit { display: flex; }
