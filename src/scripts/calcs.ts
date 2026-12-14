@@ -680,6 +680,44 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     };
   }
 
+  if (id === "taxi") {
+    const base = Math.max(0, toNum(val(form, "baseFare")));
+    const perMile = Math.max(0, toNum(val(form, "perMile")));
+    const perMinute = Math.max(0, toNum(val(form, "perMinute")));
+    const distance = Math.max(0, toNum(val(form, "distance")));
+    const minutes = Math.max(0, toNum(val(form, "minutes")));
+    const extra = Math.max(0, toNum(val(form, "extra")));
+    const tolls = Math.max(0, toNum(val(form, "tolls")));
+    const tipPct = Math.min(100, Math.max(0, toNum(val(form, "tip"), 15)));
+    if (!base && !perMile && !perMinute) return null;
+
+    const usd = (n: number) => `$${n.toFixed(2)}`;
+    const distanceCharge = distance * perMile;
+    const timeCharge = minutes * perMinute;
+    const metered = base + distanceCharge + timeCharge + extra;
+    const tip = (metered * tipPct) / 100;
+    const total = metered + tip + tolls;
+    const beforeTip = metered + tolls;
+
+    return {
+      results: [
+        {
+          label: "Estimated taxi fare",
+          value: usd(total),
+          primary: true,
+          hint: `${usd(beforeTip)} before tip, at ${fmt(tipPct, 0)}%`,
+        },
+        { label: "Distance charge", value: usd(distanceCharge), hint: `${fmt(distance, 1)} miles at ${usd(perMile)}` },
+        { label: "Waiting time", value: usd(timeCharge), hint: `${fmt(minutes, 0)} minutes at ${usd(perMinute)}` },
+        { label: "Base fare and extras", value: usd(base + extra) },
+        { label: "Tip", value: usd(tip) },
+        { label: "Tolls", value: usd(tolls) },
+        { label: "Cost per mile", value: distance > 0 ? usd(total / distance) : "n/a", hint: "All-in, including tip and tolls" },
+      ],
+      note: "Estimates only. Local rate cards differ on the flag fall, distance and waiting charges, minimum fares and fixed extras. Enter the figures from your city's published tariff for a realistic result.",
+    };
+  }
+
   return null;
 }
 

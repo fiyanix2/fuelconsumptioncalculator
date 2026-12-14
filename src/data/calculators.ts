@@ -576,6 +576,29 @@ export const calculators: Calculator[] = [
     related: ["cost-per-mile-calculator", "trip-fuel-calculator", "fuel-cost-calculator", "monthly-fuel-cost-calculator"],
     updated: "2026-12-15",
   },
+  {
+    id: "taxi",
+    slug: "taxi-fare-calculator",
+    name: "Taxi fare calculator",
+    h1: "Taxi fare calculator",
+    title: "Taxi Fare Calculator: Estimate Any Cab Journey",
+    description:
+      "Estimate a taxi fare for any city from the flag fall, rate per mile or kilometre, waiting time, extra fees, tolls and tip. Use your local tariff.",
+    category: "Cost & budget",
+    blurb: "Estimate any cab fare from local meter rates, extras and tip.",
+    fields: [
+      { key: "baseFare", label: "Base fare (flag fall)", type: "number", default: 3.5, min: 0, step: 0.01, hint: "The fixed charge when the meter starts." },
+      { key: "perMile", label: "Rate per mile", type: "number", default: 2.6, min: 0, step: 0.01 },
+      { key: "perMinute", label: "Rate per minute waited", type: "number", default: 0.45, min: 0, step: 0.01, hint: "Charged for slow traffic and waiting time." },
+      { key: "distance", label: "Trip distance (miles)", type: "number", default: 5, min: 0, step: 0.1 },
+      { key: "minutes", label: "Waiting and slow-traffic time (minutes)", type: "number", default: 15, min: 0, step: 1 },
+      { key: "extra", label: "Fixed extras", type: "number", default: 0, min: 0, step: 0.01, hint: "Airport fee, luggage, night or booking charge." },
+      { key: "tolls", label: "Tolls", type: "number", default: 0, min: 0, step: 0.01 },
+      { key: "tip", label: "Tip (%)", type: "number", default: 15, min: 0, max: 100, step: 1 },
+    ],
+    related: ["nyc-taxi-fare-calculator", "cost-per-mile-calculator", "trip-fuel-calculator", "fuel-cost-calculator"],
+    updated: "2026-12-15",
+  },
 ];
 
 export const bySlug = (slug: string) => calculators.find((c) => c.slug === slug)!;

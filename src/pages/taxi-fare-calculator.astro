@@ -1,0 +1,101 @@
+---
+import CalcPage from "../layouts/CalcPage.astro";
+import { bySlug } from "../data/calculators";
+
+const calc = bySlug("taxi-fare-calculator");
+
+const faqs = [
+  {
+    q: "How is a taxi fare calculated?",
+    a: "Most meters add four things: a fixed flag fall when the meter starts, a charge for distance, a charge for time spent waiting or crawling in traffic, and any fixed extras such as an airport fee or night rate. Tolls and a tip are added on top. Enter your local tariff into the calculator to see the total.",
+  },
+  {
+    q: "What is a flag fall?",
+    a: "The flag fall is the amount already on the meter when you get in, before the car moves. It covers the first part of the journey in some cities and is a pure fixed charge in others. It is sometimes called the base fare, start rate or initial charge.",
+  },
+  {
+    q: "Should I tip a taxi driver?",
+    a: "It depends on the country. In the United States and Canada, 15 to 20% is customary. In much of Europe and Asia a tip is optional and often just rounding up. In some countries tipping is not expected at all. The calculator defaults to 15% so you can adjust it to local habits.",
+  },
+  {
+    q: "Why is the final fare higher than the estimate?",
+    a: "Traffic is the usual reason. Waiting time is charged by the minute, so a journey that takes twice as long can cost much more than the distance suggests. Extra stops, luggage, airport pickup fees, night rates, booking fees and tolls also add to the meter.",
+  },
+  {
+    q: "Is a taxi cheaper than a rideshare app?",
+    a: "Sometimes. App prices move with demand, so at busy times a metered taxi can be far cheaper, while at quiet times the app may undercut it. A taxi also avoids booking fees and surge pricing. Compare the app quote with the estimate here before you decide.",
+  },
+];
+
+const sources = [
+  { label: "Example meter rules: NYC TLC taxi fares", url: "https://www.nyc.gov/site/tlc/passengers/taxi-fare.page" },
+];
+---
+
+<CalcPage calc={calc} lead="Estimate a cab fare for any city. Enter the local flag fall, distance rate, waiting charge, extras, tolls and tip, and see the total before you get in." faqs={faqs} sources={sources}>
+  <h2>How a taxi meter is built</h2>
+  <p>
+    A taxi fare is rarely one simple rate per mile. Most tariffs combine a fixed start charge with a distance rate and a time
+    rate, and then add fixed extras for things like airports, nights, luggage or booking. The formula this calculator uses is:
+  </p>
+  <p>
+    <strong>Fare = flag fall + (miles x rate per mile) + (minutes x waiting rate) + fixed extras + tolls + tip.</strong>
+    Every one of those figures is editable, because the amounts differ from city to city and change over time.
+  </p>
+  <p>
+    The example defaults are illustrative, not a real tariff: a $3.50 flag fall, $2.60 a mile, $0.45 a minute waiting, five
+    miles and 15 minutes of slow traffic. That gives $3.50 + $13.00 + $6.75 = <strong>$23.25</strong> on the meter. A 15%
+    tip adds $3.49, for a total of <strong>$26.74</strong>, or about $5.35 a mile.
+  </p>
+
+  <h2>What to enter from your local tariff</h2>
+  <table>
+    <thead><tr><th scope="col">Charge</th><th scope="col">What it covers</th><th scope="col">Where to find it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Flag fall</th><td>The fixed start on the meter</td><td>Posted inside the cab or on the regulator's website</td></tr>
+      <tr><th scope="row">Distance rate</th><td>Price per mile or kilometre</td><td>Often printed on the window sticker</td></tr>
+      <tr><th scope="row">Waiting rate</th><td>Slow traffic, queues and stops</td><td>Usually per minute or per hour</td></tr>
+      <tr><th scope="row">Fixed extras</th><td>Airport, night, luggage, booking</td><td>Listed separately from the meter rate</td></tr>
+      <tr><th scope="row">Tolls</th><td>Bridges, tunnels and motorways</td><td>Passed on at cost, sometimes with a fee</td></tr>
+      <tr><th scope="row">Tip</th><td>Driver gratuity</td><td>Custom, not usually regulated</td></tr>
+    </tbody>
+  </table>
+  <p class="note">If your city uses kilometres, either convert the distance to miles or convert the rate: a price per kilometre multiplied by 1.609 gives the price per mile.</p>
+
+  <h2>Flat fares and minimum charges</h2>
+  <p>
+    Some journeys ignore the meter. Airport runs are the classic case: a city may set a flat price between the airport and
+    the centre, with surcharges and tolls added. Other places apply a minimum fare for very short trips, or a fixed charge
+    for pre-booked pickups. If your trip has a flat price, use the fixed extras box for the difference and set the distance
+    rate to zero, or simply compare the flat price with the estimate.
+  </p>
+  <p>
+    For New York specifically, the <a href="/nyc-taxi-fare-calculator/">NYC taxi fare calculator</a> already applies the
+    official TLC meter, surcharges and JFK flat fare, so you do not need to look them up.
+  </p>
+
+  <h2>Tipping without the guesswork</h2>
+  <p>
+    A tip is the one line on the bill with no official rate. In the US and Canada, 15 to 20% of the fare is normal, and card
+    machines often suggest 20, 25 or 30%. In the UK and much of Europe, rounding up or adding around 10% is common. In Japan,
+    Australia and many other places, tipping is not expected. Set the tip field to whatever fits the local habit, including
+    zero.
+  </p>
+
+  <h2>Taxi, app or your own car?</h2>
+  <p>
+    A cab makes sense when parking is expensive, the trip is short, or you are somewhere unfamiliar. For a regular commute,
+    compare the per-mile result here with the true cost of driving. The
+    <a href="/cost-per-mile-calculator/">cost per mile calculator</a> includes fuel, insurance, servicing and depreciation,
+    while the <a href="/trip-fuel-calculator/">trip fuel calculator</a> covers the fuel for a single journey. Many drivers
+    are surprised that their own car costs less per mile than they assumed, once the fixed costs are spread over a year.
+  </p>
+
+  <h2>What the estimate cannot know</h2>
+  <ul>
+    <li><strong>Real traffic.</strong> Waiting time is charged by the minute, and a jam can double the time on the meter.</li>
+    <li><strong>Route choice.</strong> A longer but faster route can be cheaper, or the opposite, depending on the tariff.</li>
+    <li><strong>Local quirks.</strong> Minimum fares, night rates, luggage charges and airport fees vary widely.</li>
+    <li><strong>App pricing.</strong> Rideshare quotes change with demand and are not tied to the metered tariff.</li>
+  </ul>
+</CalcPage>

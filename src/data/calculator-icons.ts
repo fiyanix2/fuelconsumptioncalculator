@@ -24,4 +24,5 @@ export const calculatorIcons: Record<string, string> = {
   "tractor-fuel-calculator": "🚜",
   "fleet-fuel-calculator": "🚗🚗",
   "nyc-taxi-fare-calculator": "🚕",
+  "taxi-fare-calculator": "🚖",
 };
