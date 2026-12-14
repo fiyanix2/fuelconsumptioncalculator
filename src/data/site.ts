@@ -159,7 +159,7 @@ export const guides: Guide[] = [
     updated: "2026-12-11",
     minutes: 8,
     topic: "Costs",
-    calculators: ["ev-vs-petrol", "ev-charging-cost", "cost-per-mile", "hybrid-vs-petrol-calculator"],
+    calculators: ["ev-vs-petrol", "ev-charging-cost-calculator", "cost-per-mile", "hybrid-vs-petrol-calculator"],
   },
   {
     slug: "cost-to-run-a-car",
