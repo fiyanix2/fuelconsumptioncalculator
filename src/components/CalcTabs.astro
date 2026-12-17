@@ -19,9 +19,10 @@ const { calc } = Astro.props;
       id="tab-consumption"
       aria-controls="panel-consumption"
       aria-selected="true"
+      aria-label="Fuel consumption"
       class="calc-tab is-active"
     >
-      <span class="tab-icon" aria-hidden="true">⛽</span>Fuel consumption
+      <span class="tab-icon" aria-hidden="true">⛽</span><span class="tab-text tab-text-long">Fuel consumption</span><span class="tab-text tab-text-short">Fuel use</span>
     </button>
     <button
       type="button"
@@ -30,9 +31,10 @@ const { calc } = Astro.props;
       aria-controls="panel-compare"
       aria-selected="false"
       tabindex="-1"
+      aria-label="Compare two cars"
       class="calc-tab"
     >
-      <span class="tab-icon" aria-hidden="true">⚖️</span>Compare two cars
+      <span class="tab-icon" aria-hidden="true">⚖️</span><span class="tab-text tab-text-long">Compare two cars</span><span class="tab-text tab-text-short">Compare</span>
     </button>
     <button
       type="button"
@@ -41,9 +43,10 @@ const { calc } = Astro.props;
       aria-controls="panel-trip"
       aria-selected="false"
       tabindex="-1"
+      aria-label="Trip planner"
       class="calc-tab"
     >
-      <span class="tab-icon" aria-hidden="true">🛣️</span>Trip planner
+      <span class="tab-icon" aria-hidden="true">🛣️</span><span class="tab-text tab-text-long">Trip planner</span><span class="tab-text tab-text-short">Trip</span>
     </button>
   </div>
 
@@ -152,16 +155,29 @@ const { calc } = Astro.props;
   :global([data-theme="dark"]) .calc-tab.is-active { color: var(--color-green); background: rgba(92, 196, 143, 0.14); }
   :global([data-theme="dark"]) .calc-tab:hover { background: rgba(92, 196, 143, 0.12); }
   .tab-icon { font-size: 1rem; line-height: 1; }
+  .tab-text-short { display: none; }
 
   .calc-panel[hidden] { display: none; }
   .calc-panel:focus { outline: none; }
 
-  @media (max-width: 520px) {
-    .calc-tabs { padding: 0.5rem 0.5rem 0; gap: 0; }
-    .calc-tab { flex: 1 1 0; justify-content: center; padding: 0.55rem 0.3rem 0.6rem; font-size: 0.8rem; gap: 0.3rem; }
+  @media (max-width: 640px) {
+    .calc-tabs { padding: 0.45rem 0.45rem 0; gap: 0.1rem; }
+    .calc-tab {
+      flex: 1 1 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.15rem;
+      padding: 0.45rem 0.25rem 0.5rem;
+      font-size: 0.8rem;
+      line-height: 1.1;
+      text-align: center;
+      border-radius: 0.4rem 0.4rem 0 0;
+    }
+    .tab-text-long { display: none; }
+    .tab-text-short { display: inline; }
   }
-  @media (max-width: 410px) {
-    .calc-tab { font-size: 0.74rem; padding-inline: 0.2rem; }
+  @media (max-width: 360px) {
+    .calc-tab { font-size: 0.72rem; padding-inline: 0.15rem; }
     .tab-icon { display: none; }
   }
 </style>

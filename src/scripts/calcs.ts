@@ -132,8 +132,8 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     const tankInfo: TankInfo | undefined =
       tank > 0 ? { used: usedInTankUnit, capacity: tank, pct: tankPct, unit: tUnitShort } : undefined;
     const tankHint = tank > 0 ? `on a full ${fmt(tank, 1)} ${tUnitShort} tank` : "";
-    const note = `Fuel price is read in the same unit as the fuel you entered. CO2 uses petrol's factor; for diesel, multiply it by 1.16.${
-      tank > 0 ? " Full tank range assumes the whole tank is usable; plan to refuel by about 90% of it." : ""
+    const note = `CO2 uses petrol's factor; diesel is about 16% higher.${
+      tank > 0 ? " Full tank range assumes the whole tank is usable, so plan to refuel by about 90%." : ""
     }`;
 
     if (imperial) {
