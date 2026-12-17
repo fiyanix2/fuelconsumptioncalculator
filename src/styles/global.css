@@ -153,7 +153,6 @@
 }
 
 [data-theme="dark"] .dial-bar i,
-[data-theme="dark"] .eff-track,
 [data-theme="dark"] .cmp-row-bar {
   filter: none;
 }
@@ -320,12 +319,18 @@
   }
   .result-hero { border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 1rem; margin-bottom: 1rem; }
 
-  .eff-scale { margin-top: 1.1rem; max-width: 22rem; }
-  .eff-track { position: relative; height: 10px; border-radius: 999px; background: linear-gradient(90deg, #22c55e 0%, #84cc16 33%, #eab308 66%, #ef4444 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22); }
-  .eff-marker { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--color-green-deep); box-shadow: 0 1px 6px rgba(0,0,0,0.45); transform: translate(-50%, -50%); }
-  .eff-ticks { display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: 0.72rem; font-weight: 600; color: #a9c4b3; }
-  .eff-caption { display: flex; align-items: baseline; gap: 0.45rem; margin: 0.35rem 0 0; font-size: 0.85rem; color: #cfe0d4; }
-  .eff-caption strong { font-size: 0.95rem; letter-spacing: 0.01em; }
+  .eco-gauge { margin-top: 0.95rem; max-width: 19rem; }
+  .eco-gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .eco-arc-bg { fill: none; stroke: rgba(255,255,255,0.13); stroke-width: 13; stroke-linecap: round; }
+  .eco-seg { fill: none; stroke-width: 11; }
+  .eco-needle { transform-origin: 120px 112px; transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1); }
+  .eco-needle line { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  .eco-needle circle { fill: #fff; stroke: var(--color-green-deep); stroke-width: 3; }
+  .eco-ticks { position: relative; height: 1.05rem; margin-top: -0.15rem; font-size: 0.68rem; font-weight: 600; color: #a9c4b3; }
+  .eco-ticks span { position: absolute; top: 0; transform: translateX(-50%); line-height: 1; }
+  .eco-ticks em { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-style: normal; font-weight: 600; font-size: 0.62rem; color: #7fa593; line-height: 1.1; white-space: nowrap; }
+  .eco-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.45rem; margin: 0.45rem 0 0; font-size: 0.76rem; color: #cfe0d4; line-height: 1.4; }
+  .eco-caption strong { font-size: 0.92rem; letter-spacing: 0.01em; }
   .result-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #a9c4b3; margin: 0 0 0.3rem; }
   .result-value { font-family: var(--font-display); font-size: clamp(2.3rem, 5vw, 3.2rem); line-height: 1; margin: 0; color: var(--color-lime); display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap; }
   .result-value .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }

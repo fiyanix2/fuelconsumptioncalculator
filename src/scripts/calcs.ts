@@ -50,6 +50,26 @@ const bandForL100 = (l100: number) => (l100 <= 0 ? 0 : l100 < 5 ? 4 : l100 < 7 ?
 const bandText = (band: number) =>
   ["", "High for most cars", "Typical for a petrol car", "Good", "Excellent"][band] || "";
 
+// Live efficiency dial: 0 to 15 L/100km on a half-circle, lower (left) is better.
+const GAUGE_MAX = 15;
+const BAND_COLORS = ["", "#ff8a7a", "#f2c14e", "#b7e85a", "#5ee39a"];
+const BAND_SHORT = ["", "High", "Typical", "Good", "Excellent"];
+const gaugePoint = (value: number, r: number) => {
+  const phi = Math.PI - (Math.PI * Math.min(GAUGE_MAX, Math.max(0, value))) / GAUGE_MAX;
+  return { x: 120 + r * Math.cos(phi), y: 112 - r * Math.sin(phi) };
+};
+const gaugeArc = (from: number, to: number, r: number) => {
+  const a = gaugePoint(from, r);
+  const b = gaugePoint(to, r);
+  return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${r} ${r} 0 0 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
+};
+const GAUGE_SEGMENTS = [
+  { from: 0, to: 5, color: BAND_COLORS[4] },
+  { from: 5, to: 7, color: BAND_COLORS[3] },
+  { from: 7, to: 9, color: BAND_COLORS[2] },
+  { from: 9, to: 15, color: BAND_COLORS[1] },
+];
+
 function compute(id: string, form: HTMLFormElement): { results: Result[]; note?: string } | null {
   const cur = (val(form, "currency")?.value as string) || "$";
 
@@ -728,16 +748,33 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
 const render = (container: HTMLElement, results: Result[], note?: string) => {
   const hero = results.find((r) => r.primary) ?? results[0];
   const rest = results.filter((r) => r !== hero);
-  // Efficiency scale: only for fuel-economy results (band set). 0-15 L/100km, lower is better.
-  const effLabel = ["", "High", "Typical", "Good", "Excellent"][hero.band || 0] || "";
-  const effColor = ["", "#f87171", "#eab308", "#a3e635", "#4ade80"][hero.band || 0] || "";
-  const gaugeL100 = hero.gaugeL100 ?? (hero.band === 4 ? 3.5 : hero.band === 3 ? 6 : hero.band === 2 ? 8 : 12);
-  const effPos = Math.min(98, Math.max(2, (gaugeL100 / 15) * 100));
-  const effScale = hero.band
-    ? `<div class="eff-scale" role="img" aria-label="${effLabel} fuel efficiency, ${fmt(gaugeL100, 1)} litres per 100 kilometres">
-        <div class="eff-track"><span class="eff-marker" style="left:${effPos.toFixed(1)}%"></span></div>
-        <div class="eff-ticks num" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15 L/100 km</span></div>
-        <p class="eff-caption"><strong style="color:${effColor}">${effLabel}</strong><span>where most cars land</span></p>
+  // Efficiency dial: only for fuel-economy results (band set). 0-15 L/100km, lower is better.
+  const band = hero.band || 0;
+  const effLabel = BAND_SHORT[band] || "";
+  const effColor = BAND_COLORS[band] || "#fff";
+  const gaugeL100 = hero.gaugeL100 ?? (band === 4 ? 3.5 : band === 3 ? 6 : band === 2 ? 8 : 12);
+  const effPos = Math.min(98, Math.max(2, (gaugeL100 / GAUGE_MAX) * 100));
+  const needleAngle = -90 + (effPos / 100) * 180;
+  const prevAngle = Number(container.dataset.gaugeAngle ?? -90);
+  const gap = 0.12;
+  const gauge = band
+    ? `<div class="eco-gauge" role="img" aria-label="Fuel consumption gauge: ${fmt(gaugeL100, 1)} litres per 100 kilometres, ${bandText(band).toLowerCase()}; lower is better">
+        <svg viewBox="0 0 240 124" aria-hidden="true" focusable="false">
+          <path class="eco-arc-bg" d="${gaugeArc(0, GAUGE_MAX, 88)}" />
+          ${GAUGE_SEGMENTS.map((s) => {
+            const from = s.from > 0 ? s.from + gap : 0;
+            const to = s.to < GAUGE_MAX ? s.to - gap : GAUGE_MAX;
+            return `<path class="eco-seg" d="${gaugeArc(from, to, 88)}" stroke="${s.color}" />`;
+          }).join("")}
+          <g class="eco-needle" style="transform:rotate(${prevAngle.toFixed(1)}deg)">
+            <line x1="120" y1="112" x2="120" y2="42" />
+            <circle cx="120" cy="112" r="7" />
+          </g>
+        </svg>
+        <div class="eco-ticks num" aria-hidden="true">
+          <span style="left:13.33%">0</span><span style="left:31.67%">5</span><em>L/100 km</em><span style="left:68.33%">10</span><span style="left:86.67%">15</span>
+        </div>
+        <p class="eco-caption"><strong style="color:${effColor}">${effLabel}</strong><span>lower is better · most petrol cars 5–9</span></p>
       </div>`
     : "";
   container.innerHTML = `
@@ -745,7 +782,7 @@ const render = (container: HTMLElement, results: Result[], note?: string) => {
       <p class="result-label">${hero.label}</p>
       <p class="result-value"><span class="num">${hero.value}</span>${hero.unit ? `<span class="result-unit">${hero.unit}</span>` : ""}</p>
       ${hero.hint ? `<p class="result-hint">${hero.hint}</p>` : ""}
-      ${effScale}
+      ${gauge}
     </div>
     <dl class="result-grid">
       ${rest
@@ -758,6 +795,52 @@ const render = (container: HTMLElement, results: Result[], note?: string) => {
     </dl>
     ${note ? `<p class="result-note">${note}</p>` : ""}
   `;
+  if (band) {
+    const needle = container.querySelector<SVGGElement>(".eco-needle");
+    if (needle) {
+      // Start from the previous angle once painted, then glide to the new value.
+      void needle.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        needle.style.transform = `rotate(${needleAngle.toFixed(1)}deg)`;
+      });
+    }
+    container.dataset.gaugeAngle = needleAngle.toFixed(1);
+  } else {
+    delete container.dataset.gaugeAngle;
+  }
+};
+
+// Mirror the homepage calculator's main result in the hero dial card.
+const syncHeroDial = (results: Result[] | null) => {
+  const dial = document.querySelector<HTMLElement>("[data-hero-dial]");
+  if (!dial) return;
+  const label = dial.querySelector<HTMLElement>("[data-dial-label]");
+  const num = dial.querySelector<HTMLElement>("[data-dial-num]");
+  const bar = dial.querySelector<HTMLElement>("[data-dial-bar]");
+  const foot = dial.querySelector<HTMLElement>("[data-dial-foot]");
+  if (!label || !num || !bar || !foot) return;
+
+  const hero = results?.find((r) => r.primary);
+  if (!hero || !hero.band) {
+    label.textContent = "YOUR RESULT";
+    num.textContent = "–";
+    bar.style.width = "0%";
+    foot.textContent = "Add distance and fuel to see your MPG";
+    dial.dataset.band = "0";
+    return;
+  }
+
+  const band = hero.band;
+  const l100 = hero.gaugeL100 ?? 0;
+  const pos = Math.min(98, Math.max(2, (l100 / GAUGE_MAX) * 100));
+  const us = results?.find((r) => r.label === "US MPG")?.value ?? "–";
+  const uk = results?.find((r) => r.label === "UK MPG")?.value ?? "–";
+  label.textContent = bandText(band).toUpperCase();
+  num.textContent = hero.value;
+  bar.style.width = `${pos.toFixed(1)}%`;
+  bar.style.backgroundColor = BAND_COLORS[band];
+  foot.textContent = `${us} US MPG · ${uk} UK MPG`;
+  dial.dataset.band = String(band);
 };
 
 export function initCalculators() {
@@ -770,9 +853,12 @@ export function initCalculators() {
       const out = compute(id, form);
       if (!out) {
         target.innerHTML = `<p class="result-placeholder">Enter your numbers to see the result.</p>`;
+        delete target.dataset.gaugeAngle;
+        if (id === "consumption") syncHeroDial(null);
         return;
       }
       render(target, out.results, out.note);
+      if (id === "consumption") syncHeroDial(out.results);
     };
 
     const unitState = new Map<string, string>();

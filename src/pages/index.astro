@@ -121,14 +121,14 @@ const schema = [
         <h1>Fuel consumption calculator: know what every <em>mile</em> really costs.</h1>
       </div>
       <div class="hero-side" aria-hidden="true">
-        <div class="dial">
-          <span class="dial-label">TYPICAL PETROL CAR</span>
-          <span class="dial-num">7.0</span>
+        <div class="dial" data-hero-dial data-band="2">
+          <span class="dial-label" data-dial-label>TYPICAL FOR A PETROL CAR</span>
+          <span class="dial-num" data-dial-num>7.53</span>
           <span class="dial-unit">L/100 km</span>
-          <span class="dial-bar"><i></i></span>
-          <span class="dial-foot">33.6 US MPG · 40.4 UK MPG</span>
+          <span class="dial-bar"><i data-dial-bar style="width:50.2%;background-color:#f2c14e"></i></span>
+          <span class="dial-foot" data-dial-foot>31.3 US MPG · 37.5 UK MPG</span>
         </div>
-        <p class="dial-note">Illustrative example. Your numbers go in the calculator below.</p>
+        <p class="dial-note">Mirrors the calculator below as you type.</p>
       </div>
     </div>
 
@@ -476,13 +476,16 @@ const schema = [
     flex-direction: column;
     box-shadow: 5px 5px 0 rgba(8, 61, 43, 0.13);
   }
-  .dial-label { font-size: 0.62rem; letter-spacing: 0.13em; font-weight: 700; color: var(--color-ink-soft); }
-  .dial-num { font-family: var(--font-display); font-size: 4.4rem; line-height: 1; margin: 0.35rem 0 0; color: var(--color-green-deep); }
+  .dial-label { font-size: 0.62rem; letter-spacing: 0.13em; font-weight: 700; color: var(--color-ink-soft); min-height: 1em; }
+  .dial-num { font-family: var(--font-display); font-size: 4.4rem; line-height: 1; margin: 0.35rem 0 0; color: var(--color-green-deep); font-variant-numeric: tabular-nums; }
   .dial-unit { font-size: 0.85rem; font-weight: 600; color: var(--color-green); margin-top: 0.15rem; }
   .dial-bar { height: 7px; background: var(--color-paper-2); border-radius: 4px; margin: 0.9rem 0 0.55rem; overflow: hidden; }
-  .dial-bar i { display: block; width: 46%; height: 100%; background: var(--color-green); border-radius: 4px; }
-  .dial-foot { font-size: 0.75rem; color: var(--color-ink-soft); }
+  .dial-bar i { display: block; width: 46%; height: 100%; background: var(--color-green); border-radius: 4px; transition: width 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), background-color 0.3s ease; }
+  .dial-foot { font-size: 0.75rem; color: var(--color-ink-soft); min-height: 1.2em; }
   .dial-note { font-size: 0.7rem; color: #6b7a72; margin: 0.6rem 0 0; }
+  :global([data-theme="dark"]) .dial { background: var(--color-surface); }
+  :global([data-theme="dark"]) .dial-num { color: var(--color-lime); }
+  :global([data-theme="dark"]) .dial-note { color: #9db6a7; }
   .caption { text-align: center; font-size: 0.78rem; color: #6b7a72; margin: 1rem 0 0; }
   .meta-row {
     display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
