@@ -67,13 +67,14 @@ export const calculators: Calculator[] = [
     h1: "Fuel consumption calculator",
     title: "Fuel Consumption Calculator: L/100km, MPG & km/L",
     description:
-      "Enter distance and fuel used to get real fuel consumption in L/100km, US MPG, UK MPG and km/L, plus cost per 100 km and CO2. No sign-up.",
+      "Enter distance, fuel used and tank size to get fuel consumption in L/100km or MPG, plus trip cost, full tank range, fuel left and CO2. No sign-up.",
     category: "Core",
-    blurb: "One fill-up, every unit: L/100km, US and UK MPG, km/L, cost and CO2.",
+    blurb: "One fill-up, every unit: MPG or L/100km, trip cost, tank range and CO2.",
     fields: [
       { key: "distance", label: "Distance driven", type: "number", default: 250, min: 0, step: 1, unitKey: "distanceUnit", unitOptions: distanceUnit },
       { key: "fuel", label: "Fuel used", type: "number", default: 8, min: 0, step: 0.01, unitKey: "fuelUnit", unitOptions: volumeUnit },
       { key: "price", label: "Fuel price (per your fuel unit)", type: "number", default: 3.5, min: 0, step: 0.01, unitKey: "currency", unitOptions: currency, hint: "Matches the fuel unit above: per gallon or per litre." },
+      { key: "tank", label: "Tank size (optional)", type: "number", default: 14, min: 0, step: 0.1, unitKey: "tankUnit", unitOptions: volumeUnit, hint: "Adds full tank range and the fuel left in the tank." },
     ],
     related: ["mpg-calculator", "litres-per-100-km-calculator", "fuel-cost-calculator", "fuel-unit-converter"],
     updated: "2026-12-11",

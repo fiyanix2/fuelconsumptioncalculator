@@ -187,7 +187,17 @@ const defaultLegs = [
 
       let totalKm = 0;
       let totalLitres = 0;
-      const rows: { index: number; km: number; litres: number; l100: number; cost: number }[] = [];
+      const rows: {
+        index: number;
+        distRaw: number;
+        fuelRaw: number;
+        distUnit: string;
+        fuelUnit: string;
+        km: number;
+        litres: number;
+        l100: number;
+        cost: number;
+      }[] = [];
 
       legs.forEach((leg, i) => {
         const inputs = leg.querySelectorAll<HTMLInputElement>('input[type="number"]');
@@ -195,11 +205,13 @@ const defaultLegs = [
         const distRaw = num(inputs[0] ?? null);
         const fuelRaw = num(inputs[1] ?? null);
         if (!distRaw || !fuelRaw) return;
-        const km = kmFrom(distRaw, selects[0]?.value || "km");
-        const litres = litresFrom(fuelRaw, selects[1]?.value || "L");
+        const distUnit = selects[0]?.value === "mi" ? "mi" : "km";
+        const fuelUnit = selects[1]?.value || "L";
+        const km = kmFrom(distRaw, distUnit);
+        const litres = litresFrom(fuelRaw, fuelUnit);
         totalKm += km;
         totalLitres += litres;
-        rows.push({ index: i + 1, km, litres, l100: (litres / km) * 100, cost: litres * pricePerLitre });
+        rows.push({ index: i + 1, distRaw, fuelRaw, distUnit, fuelUnit, km, litres, l100: (litres / km) * 100, cost: litres * pricePerLitre });
       });
 
       if (!totalKm || !totalLitres) {
@@ -209,32 +221,80 @@ const defaultLegs = [
 
       const avgL100 = (totalLitres / totalKm) * 100;
       const totalCost = totalLitres * pricePerLitre;
+      const totalMiles = totalKm / MI;
       const costValue = (n: number) => (pricePerLitre ? money(n, cur) : "—");
+      const priceHint = pricePerLitre ? "" : "add a fuel price";
 
-      const items = [
-        { label: "Total distance", value: `${nf(totalKm, 0)} km`, unit: `${nf(totalKm / MI, 0)} miles` },
-        { label: "Total fuel", value: `${nf(totalLitres, 1)} litres`, unit: "" },
-        { label: "Average consumption", value: `${nf(avgL100, 2)}`, unit: "L/100 km" },
-        { label: "Average US MPG", value: nf(235.214583 / avgL100, 1), unit: "mpg" },
-        { label: "Average UK MPG", value: nf(282.480936 / avgL100, 1), unit: "mpg" },
-        { label: "Total cost", value: costValue(totalCost), unit: pricePerLitre ? "" : "add a fuel price" },
-        { label: "Cost per 100 km", value: costValue(avgL100 * pricePerLitre), unit: pricePerLitre ? "" : "add a fuel price" },
-        { label: "CO2 emitted", value: `${nf(totalLitres * 2.31, 1)} kg`, unit: "" },
+      // Totals follow the first completed leg's units: miles and gallons in, miles and MPG out;
+      // kilometres and litres in, kilometres and L/100 km out.
+      const dispDist = rows[0].distUnit;
+      const dispFuel = rows[0].fuelUnit;
+      const fuelFactor = dispFuel === "galUS" ? US_GAL : dispFuel === "galUK" ? UK_GAL : 1;
+      const fuelLong = dispFuel === "galUS" ? "US gallons" : dispFuel === "galUK" ? "UK gallons" : "litres";
+      const fuelShort = (u: string) => (u === "galUS" ? "US gal" : u === "galUK" ? "UK gal" : "L");
+      const totalFuelDisplay = totalLitres / fuelFactor;
+      const economy =
+        dispDist === "mi"
+          ? dispFuel === "galUK"
+            ? { label: "Average UK MPG", value: 282.480936 / avgL100, unit: "mpg", digits: 1 }
+            : dispFuel === "galUS"
+              ? { label: "Average US MPG", value: 235.214583 / avgL100, unit: "mpg", digits: 1 }
+              : { label: "Average miles per litre", value: totalMiles / totalLitres, unit: "mi/L", digits: 2 }
+          : { label: "Average consumption", value: avgL100, unit: "L/100 km", digits: 2 };
+
+      const items: { label: string; value: string; unit: string }[] = [
+        dispDist === "mi"
+          ? { label: "Total distance", value: `${nf(totalMiles, 0)} miles`, unit: `${nf(totalKm, 0)} km` }
+          : { label: "Total distance", value: `${nf(totalKm, 0)} km`, unit: `${nf(totalMiles, 0)} miles` },
+        { label: "Total fuel", value: `${nf(totalFuelDisplay, 1)} ${fuelLong}`, unit: "" },
+        { label: economy.label, value: nf(economy.value, economy.digits), unit: economy.unit },
       ];
 
+      if (dispDist === "mi") {
+        if (dispFuel !== "galUS") items.push({ label: "Average US MPG", value: nf(235.214583 / avgL100, 1), unit: "mpg" });
+        if (dispFuel !== "galUK") items.push({ label: "Average UK MPG", value: nf(282.480936 / avgL100, 1), unit: "mpg" });
+        if (dispFuel !== "L") items.push({ label: "Litres per 100 km", value: nf(avgL100, 1), unit: "L/100 km" });
+        items.push(
+          { label: "Total cost", value: costValue(totalCost), unit: priceHint },
+          { label: "Cost per mile", value: costValue(totalCost / totalMiles), unit: priceHint },
+          { label: "Cost per 100 miles", value: costValue((totalCost / totalMiles) * 100), unit: priceHint }
+        );
+      } else {
+        items.push(
+          { label: "Average US MPG", value: nf(235.214583 / avgL100, 1), unit: "mpg" },
+          { label: "Average UK MPG", value: nf(282.480936 / avgL100, 1), unit: "mpg" },
+          { label: "Total cost", value: costValue(totalCost), unit: priceHint },
+          { label: "Cost per 100 km", value: costValue(avgL100 * pricePerLitre), unit: priceHint }
+        );
+      }
+      items.push({ label: "CO2 emitted", value: `${nf(totalLitres * 2.31, 1)} kg`, unit: "" });
+
+      const headline =
+        dispDist === "mi"
+          ? `${nf(totalMiles, 0)} miles <span>·</span> ${nf(economy.value, economy.digits)} ${economy.unit} average`
+          : `${nf(totalKm, 0)} km <span>·</span> ${nf(avgL100, 1)} L/100 km average`;
+
       const legRows = rows
-        .map(
-          (r) => `
+        .map((r) => {
+          const economyText =
+            r.distUnit === "mi"
+              ? r.fuelUnit === "galUK"
+                ? `${nf(282.480936 / r.l100, 1)} UK MPG`
+                : r.fuelUnit === "galUS"
+                  ? `${nf(235.214583 / r.l100, 1)} US MPG`
+                  : `${nf(r.km / MI / r.litres, 2)} mi/L`
+              : `${nf(r.l100, 1)} L/100 km`;
+          return `
         <li class="trp-leg-row-result">
           <span class="trp-leg-result-name">Leg ${r.index}</span>
-          <span class="trp-leg-result-meta">${nf(r.km, 0)} km · ${nf(r.litres, 1)} L · ${nf(r.l100, 1)} L/100 km${pricePerLitre ? ` · ${money(r.cost, cur)}` : ""}</span>
-        </li>`
-        )
+          <span class="trp-leg-result-meta">${nf(r.distRaw, 0)} ${r.distUnit === "mi" ? "mi" : "km"} · ${nf(r.fuelRaw, 1)} ${fuelShort(r.fuelUnit)} · ${economyText}${pricePerLitre ? ` · ${money(r.cost, cur)}` : ""}</span>
+        </li>`;
+        })
         .join("");
 
       out.innerHTML = `
         <p class="trp-result-label">Trip totals</p>
-        <p class="trp-headline">${nf(totalKm, 0)} km <span>·</span> ${nf(avgL100, 1)} L/100 km average</p>
+        <p class="trp-headline">${headline}</p>
         <ul class="trp-rows">
           ${items
             .map(

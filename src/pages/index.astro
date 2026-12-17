@@ -275,21 +275,21 @@ const schema = [
 ];
 ---
 
-<BaseLayout title="Fuel Consumption Calculator: L/100km, MPG, km/L & Cost" description="Free fuel consumption calculator. Enter distance and fuel used to get L/100km, US MPG, UK MPG and km/L, plus cost per 100 km and CO2. No sign-up." path="/" schema={schema}>
+<BaseLayout title="Fuel Consumption Calculator: L/100km, MPG, km/L & Cost" description="Free fuel consumption calculator. Enter distance, fuel used and tank size to get L/100km or MPG, trip cost, full tank range, fuel left and CO2. No sign-up." path="/" schema={schema}>
   <section class="hero">
     <div class="wrap hero-top">
       <div class="hero-copy">
         <p class="eyebrow">Free fuel calculators · No sign-up</p>
         <h1 id="page-title">Fuel Consumption <em>Calculator</em></h1>
-        <p class="hero-lede">Know what every mile really costs. Enter one fill-up to see your real L/100km, US and UK MPG, km/L, trip cost and CO2.</p>
+        <p class="hero-lede">Know what every mile or kilometre really costs. Enter one fill-up to see your real MPG or L/100km, trip cost, fuel left in the tank and CO2.</p>
       </div>
       <div class="hero-side" aria-hidden="true">
         <div class="dial" data-hero-dial data-band="2">
           <span class="dial-label" data-dial-label>TYPICAL FOR A PETROL CAR</span>
-          <span class="dial-num" data-dial-num>7.53</span>
-          <span class="dial-unit">L/100 km</span>
-          <span class="dial-bar"><i data-dial-bar style="width:50.2%;background-color:#f2c14e"></i></span>
-          <span class="dial-foot" data-dial-foot>31.3 US MPG · 37.5 UK MPG</span>
+          <span class="dial-num" data-dial-num>31.2</span>
+          <span class="dial-unit" data-dial-unit>US MPG</span>
+          <span class="dial-bar"><i data-dial-bar style="width:52.1%;background-color:#f2c14e"></i></span>
+          <span class="dial-foot" data-dial-foot>7.53 L/100 km · 13.29 km/L</span>
         </div>
         <p class="dial-note">Mirrors the calculator below as you type.</p>
       </div>
@@ -298,7 +298,7 @@ const schema = [
     <div class="wrap calc-anchor" id="fuel-consumption-calculator">
       <CalcTabs calc={heroCalc} />
       <p class="caption">
-        Distance and fuel from one fill-up is enough. The result appears on the right as you type.
+        Distance and fuel from one fill-up is enough. Add your tank size for range and fuel left; results follow your chosen units.
       </p>
       <div class="meta-row">
         <span>Reviewed {site.updated}</span>
@@ -323,10 +323,10 @@ const schema = [
       <p class="eyebrow">The practical guide</p>
       <p class="fa-lead">
         This fuel consumption calculator turns one fill-up into the numbers that matter: how much fuel your car really
-        uses, what a trip costs, and how far a full tank will take you. Enter the distance you drove and the amount of
-        fuel it took to refill, and the result appears in litres per 100 km, kilometres per litre, US MPG and UK MPG at
-        the same time. A colour gauge rates the figure from good to high, and two more tabs compare two cars or add up a
-        multi-stop trip.
+        uses, what a trip costs, and how far a full tank will take you. Enter the distance you drove, the fuel it took to
+        refill and, if you know it, your tank size. The headline result follows your distance unit: L/100 km in
+        kilometres, MPG in miles, with the other units, trip cost, full tank range and fuel left alongside. A colour
+        gauge rates the figure from good to high, and two more tabs compare two cars or add up a multi-stop trip.
       </p>
       <p>
         The sections below explain each formula, show how to measure your own car with the full tank method, and cover
@@ -438,8 +438,9 @@ const schema = [
           <span class="use-icon" aria-hidden="true">⛽</span>
           <strong>Fuel consumption</strong>
           <p>
-            Enter the distance you drove and the fuel it took to refill. The optional fuel price adds cost per 100 km.
-            You get L/100km, US MPG, UK MPG, km/L, cost per 100 km, CO2 and a colour gauge that rates the result.
+            Enter distance, fuel used and, if you know it, tank size. Results follow your distance unit: L/100 km and
+            cost per 100 km in kilometres, MPG and cost per mile in miles. A tank size adds full tank range and the fuel
+            left in the tank.
           </p>
         </div>
         <div class="use-card">

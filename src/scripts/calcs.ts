@@ -1,3 +1,23 @@
+type GaugeSpec = {
+  /** Reading shown on the gauge scale. */
+  value: number;
+  /** Top of the gauge scale. */
+  max: number;
+  /** L/100km to display-unit factor for economy gauges (higher is better). */
+  factor?: number;
+  ticks: number[];
+  unit: string;
+  caption: string;
+  aria: string;
+};
+
+type TankInfo = {
+  used: number;
+  capacity: number;
+  pct: number;
+  unit: string;
+};
+
 type Result = {
   label: string;
   value: string;
@@ -6,6 +26,7 @@ type Result = {
   primary?: boolean;
   band?: number;
   gaugeL100?: number;
+  gauge?: GaugeSpec;
 };
 
 const US_GAL = 3.785411784;
@@ -54,13 +75,13 @@ const bandText = (band: number) =>
 const GAUGE_MAX = 15;
 const BAND_COLORS = ["", "#ff8a7a", "#f2c14e", "#b7e85a", "#5ee39a"];
 const BAND_SHORT = ["", "High", "Typical", "Good", "Excellent"];
-const gaugePoint = (value: number, r: number) => {
-  const phi = Math.PI - (Math.PI * Math.min(GAUGE_MAX, Math.max(0, value))) / GAUGE_MAX;
+const gaugePoint = (value: number, r: number, max: number) => {
+  const phi = Math.PI - (Math.PI * Math.min(max, Math.max(0, value))) / max;
   return { x: 120 + r * Math.cos(phi), y: 112 - r * Math.sin(phi) };
 };
-const gaugeArc = (from: number, to: number, r: number) => {
-  const a = gaugePoint(from, r);
-  const b = gaugePoint(to, r);
+const gaugeArc = (from: number, to: number, r: number, max: number) => {
+  const a = gaugePoint(from, r, max);
+  const b = gaugePoint(to, r, max);
   return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${r} ${r} 0 0 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
 };
 const GAUGE_SEGMENTS = [
@@ -70,7 +91,7 @@ const GAUGE_SEGMENTS = [
   { from: 9, to: 15, color: BAND_COLORS[1] },
 ];
 
-function compute(id: string, form: HTMLFormElement): { results: Result[]; note?: string } | null {
+function compute(id: string, form: HTMLFormElement): { results: Result[]; note?: string; tank?: TankInfo } | null {
   const cur = (val(form, "currency")?.value as string) || "$";
 
   if (id === "consumption") {
@@ -78,27 +99,97 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
     const dUnit = (val(form, "distanceUnit")?.value as string) || "mi";
     const fuel = toNum(val(form, "fuel"));
     const fUnit = (val(form, "fuelUnit")?.value as string) || "galUS";
-    const price = toNum(val(form, "price"));
-    if (!distance || !fuel) return null;
+    const price = Math.max(0, toNum(val(form, "price")));
+    const tank = Math.max(0, toNum(val(form, "tank")));
+    const tUnit = (val(form, "tankUnit")?.value as string) || "galUS";
+    if (!distance || !fuel || distance <= 0 || fuel <= 0) return null;
+
     const km = dUnit === "mi" ? distance * MI : distance;
+    const miles = km / MI;
     const litres = litresFrom(fuel, fUnit);
     const l100 = (litres / km) * 100;
-    const mpgUS = km / MI / (litres / US_GAL);
-    const mpgUK = km / MI / (litres / UK_GAL);
+    const mpgUS = 235.214583 / l100;
+    const mpgUK = 282.480936 / l100;
     const kml = km / litres;
-    const pricePerLitre = fUnit === "galUS" ? price / US_GAL : fUnit === "galUK" ? price / UK_GAL : price;
+    const miL = miles / litres;
     const band = bandForL100(l100);
-    return {
-      results: [
-        { label: "Fuel consumption", value: fmt(l100, 2), unit: "L/100 km", primary: true, band, gaugeL100: l100, hint: bandText(band) },
-        { label: "US MPG", value: fmt(mpgUS, 1), unit: "mpg" },
-        { label: "UK MPG", value: fmt(mpgUK, 1), unit: "mpg" },
-        { label: "Kilometres per litre", value: fmt(kml, 2), unit: "km/L" },
-        { label: "Fuel cost per 100 km", value: money((l100 * pricePerLitre), cur) },
-        { label: "CO2 for this distance", value: fmt(litres * 2.31, 1), unit: "kg" },
-      ],
-      note: "Fuel price is read in the same unit as the fuel you entered. CO2 uses petrol's factor; for diesel, multiply it by 1.16.",
-    };
+    const imperial = dUnit === "mi";
+    const distWord = imperial ? "miles" : "km";
+
+    const fuelShort = fUnit === "galUS" ? "US gal" : fUnit === "galUK" ? "UK gal" : "L";
+    const totalCost = price * fuel;
+    const hasPrice = price > 0;
+    const moneyOr = (n: number) => (hasPrice ? money(n, cur) : "—");
+    const costHint = hasPrice ? `${fmt(distance, 0)} ${distWord} at ${money(price, cur)}/${fuelShort}` : "Add a fuel price";
+    const priceHint = hasPrice ? undefined : "Add a fuel price";
+
+    const tankLitres = tank > 0 ? litresFrom(tank, tUnit) : 0;
+    const tUnitShort = tUnit === "galUS" ? "US gal" : tUnit === "galUK" ? "UK gal" : "L";
+    const tankFactor = tUnit === "galUS" ? US_GAL : tUnit === "galUK" ? UK_GAL : 1;
+    const usedInTankUnit = litres / tankFactor;
+    const tankPct = tank > 0 ? (usedInTankUnit / tank) * 100 : 0;
+    const rangeKm = tankLitres > 0 ? (tankLitres / l100) * 100 : 0;
+    const tankInfo: TankInfo | undefined =
+      tank > 0 ? { used: usedInTankUnit, capacity: tank, pct: tankPct, unit: tUnitShort } : undefined;
+    const tankHint = tank > 0 ? `on a full ${fmt(tank, 1)} ${tUnitShort} tank` : "";
+    const note = `Fuel price is read in the same unit as the fuel you entered. CO2 uses petrol's factor; for diesel, multiply it by 1.16.${
+      tank > 0 ? " Full tank range assumes the whole tank is usable; plan to refuel by about 90% of it." : ""
+    }`;
+
+    if (imperial) {
+      // Headline economy follows the chosen fuel unit, so miles drivers see MPG (or miles per litre).
+      const econ =
+        fUnit === "galUK"
+          ? { value: mpgUK, unit: "UK MPG", short: "UK MPG", digits: 1, max: 72, factor: 282.480936 }
+          : fUnit === "L"
+            ? { value: miL, unit: "miles per litre", short: "mi/L", digits: 2, max: 18, factor: 62.1371 }
+            : { value: mpgUS, unit: "US MPG", short: "US MPG", digits: 1, max: 60, factor: 235.214583 };
+
+      const results: Result[] = [
+        {
+          label: "Fuel economy",
+          value: fmt(econ.value, econ.digits),
+          unit: econ.unit,
+          primary: true,
+          band,
+          gaugeL100: l100,
+          hint: bandText(band),
+          gauge: {
+            value: econ.value,
+            max: econ.max,
+            factor: econ.factor,
+            ticks: [0, econ.max / 3, (econ.max * 2) / 3, econ.max],
+            unit: econ.unit,
+            caption: `higher is better · most petrol cars ${fmt(econ.factor / 9, 0)}–${fmt(econ.factor / 5, 0)} ${econ.short}`,
+            aria: `Fuel economy gauge: ${fmt(econ.value, econ.digits)} ${econ.unit}, ${bandText(band).toLowerCase()}; higher is better`,
+          },
+        },
+        { label: "Trip fuel cost", value: moneyOr(totalCost), hint: costHint },
+        { label: "Cost per mile", value: moneyOr(totalCost / miles), hint: priceHint },
+        { label: "Cost per 100 miles", value: moneyOr((totalCost / miles) * 100), hint: priceHint },
+      ];
+      if (fUnit !== "galUS") results.push({ label: "US MPG", value: fmt(mpgUS, 1), unit: "mpg" });
+      if (fUnit !== "galUK") results.push({ label: "UK MPG", value: fmt(mpgUK, 1), unit: "mpg" });
+      results.push({ label: "Litres per 100 km", value: fmt(l100, 2), unit: "L/100 km" });
+      if (tank > 0) results.push({ label: "Full tank range", value: fmt(rangeKm / MI, 0), unit: "miles", hint: tankHint });
+      results.push({ label: "CO2 for this distance", value: fmt(litres * 2.31, 1), unit: "kg" });
+      return { results, tank: tankInfo, note };
+    }
+
+    // Kilometres: L/100 km leads, with MPG and km/L alongside.
+    const costPerKm = totalCost / km;
+    const results: Result[] = [
+      { label: "Fuel consumption", value: fmt(l100, 2), unit: "L/100 km", primary: true, band, gaugeL100: l100, hint: bandText(band) },
+      { label: "Kilometres per litre", value: fmt(kml, 2), unit: "km/L" },
+      { label: "US MPG", value: fmt(mpgUS, 1), unit: "mpg" },
+      { label: "UK MPG", value: fmt(mpgUK, 1), unit: "mpg" },
+      { label: "Trip fuel cost", value: moneyOr(totalCost), hint: costHint },
+      { label: "Cost per 100 km", value: moneyOr(costPerKm * 100), hint: priceHint },
+      { label: "Cost per km", value: moneyOr(costPerKm), hint: priceHint },
+    ];
+    if (tank > 0) results.push({ label: "Full tank range", value: fmt(rangeKm, 0), unit: "km", hint: tankHint });
+    results.push({ label: "CO2 for this distance", value: fmt(litres * 2.31, 1), unit: "kg" });
+    return { results, tank: tankInfo, note };
   }
 
   if (id === "mpg") {
@@ -745,38 +836,86 @@ function compute(id: string, form: HTMLFormElement): { results: Result[]; note?:
   return null;
 }
 
-const render = (container: HTMLElement, results: Result[], note?: string) => {
+const tankMarkup = (tank: TankInfo) => {
+  const pct = Math.max(0, tank.pct);
+  const over = pct > 100;
+  const fill = Math.min(100, pct);
+  const overBy = tank.used - tank.capacity;
+  const left = Math.max(0, tank.capacity - tank.used);
+  const endText = over
+    ? `${fmt(overBy, 1)} ${tank.unit} more than a full tank`
+    : `${fmt(left, 1)} ${tank.unit} left`;
+  return `<div class="tank-panel${over ? " is-over" : ""}">
+        <div class="tank-head"><span class="tank-title">Fuel in the tank</span><span class="tank-count num">${fmt(tank.used, 1)} of ${fmt(tank.capacity, 1)} ${tank.unit}</span></div>
+        <div class="tank-track" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></div>
+        <div class="tank-foot"><span>Trip uses ${fmt(pct, 0)}% of a full tank</span><span>${endText}</span></div>
+      </div>`;
+};
+
+const render = (container: HTMLElement, results: Result[], note?: string, tank?: TankInfo) => {
   const hero = results.find((r) => r.primary) ?? results[0];
   const rest = results.filter((r) => r !== hero);
-  // Efficiency dial: only for fuel-economy results (band set). 0-15 L/100km, lower is better.
+  // Efficiency dial: only for fuel-economy results (band set). L/100km reads lower-is-better;
+  // a miles result carries its own gauge in MPG (or miles per litre), higher-is-better.
   const band = hero.band || 0;
   const effLabel = BAND_SHORT[band] || "";
   const effColor = BAND_COLORS[band] || "#fff";
-  const gaugeL100 = hero.gaugeL100 ?? (band === 4 ? 3.5 : band === 3 ? 6 : band === 2 ? 8 : 12);
-  const effPos = Math.min(98, Math.max(2, (gaugeL100 / GAUGE_MAX) * 100));
-  const needleAngle = -90 + (effPos / 100) * 180;
   const prevAngle = Number(container.dataset.gaugeAngle ?? -90);
-  const gap = 0.12;
-  const gauge = band
-    ? `<div class="eco-gauge" role="img" aria-label="Fuel consumption gauge: ${fmt(gaugeL100, 1)} litres per 100 kilometres, ${bandText(band).toLowerCase()}; lower is better">
+  let gauge = "";
+  let needleAngle: number | null = null;
+
+  if (band) {
+    const g: GaugeSpec =
+      hero.gauge ??
+      (() => {
+        const value = hero.gaugeL100 ?? (band === 4 ? 3.5 : band === 3 ? 6 : band === 2 ? 8 : 12);
+        return {
+          value,
+          max: GAUGE_MAX,
+          ticks: [0, 5, 10, 15],
+          unit: "L/100 km",
+          caption: "lower is better · most petrol cars 5–9",
+          aria: `Fuel consumption gauge: ${fmt(value, 1)} litres per 100 kilometres, ${bandText(band).toLowerCase()}; lower is better`,
+        };
+      })();
+    const factor = g.factor;
+    const gap = typeof factor === "number" ? g.max * 0.01 : 0.12;
+    const segments =
+      typeof factor === "number"
+        ? [
+            { from: 0, to: factor / 9, color: BAND_COLORS[1] },
+            { from: factor / 9, to: factor / 7, color: BAND_COLORS[2] },
+            { from: factor / 7, to: factor / 5, color: BAND_COLORS[3] },
+            { from: factor / 5, to: g.max, color: BAND_COLORS[4] },
+          ]
+        : GAUGE_SEGMENTS.map((s) => ({ from: s.from, to: Math.min(s.to, g.max), color: s.color }));
+    const tickLeft = (v: number) => ((120 + 88 * Math.cos(Math.PI * (1 - v / g.max))) / 240) * 100;
+    const ticks = g.ticks.map((t) => `<span style="left:${tickLeft(t).toFixed(2)}%">${fmt(t, 0)}</span>`).join("");
+    const pos = Math.min(98, Math.max(2, (Math.min(g.max, Math.max(0, g.value)) / g.max) * 100));
+    needleAngle = -90 + (pos / 100) * 180;
+
+    gauge = `<div class="eco-gauge" role="img" aria-label="${g.aria}">
         <svg viewBox="0 0 240 124" aria-hidden="true" focusable="false">
-          <path class="eco-arc-bg" d="${gaugeArc(0, GAUGE_MAX, 88)}" />
-          ${GAUGE_SEGMENTS.map((s) => {
-            const from = s.from > 0 ? s.from + gap : 0;
-            const to = s.to < GAUGE_MAX ? s.to - gap : GAUGE_MAX;
-            return `<path class="eco-seg" d="${gaugeArc(from, to, 88)}" stroke="${s.color}" />`;
-          }).join("")}
+          <path class="eco-arc-bg" d="${gaugeArc(0, g.max, 88, g.max)}" />
+          ${segments
+            .map((s) => {
+              const from = s.from > 0 ? s.from + gap : 0;
+              const to = s.to < g.max ? s.to - gap : g.max;
+              return `<path class="eco-seg" d="${gaugeArc(from, to, 88, g.max)}" stroke="${s.color}" />`;
+            })
+            .join("")}
           <g class="eco-needle" style="transform:rotate(${prevAngle.toFixed(1)}deg)">
             <line x1="120" y1="112" x2="120" y2="42" />
             <circle cx="120" cy="112" r="7" />
           </g>
         </svg>
         <div class="eco-ticks num" aria-hidden="true">
-          <span style="left:13.33%">0</span><span style="left:31.67%">5</span><em>L/100 km</em><span style="left:68.33%">10</span><span style="left:86.67%">15</span>
+          ${ticks}<em>${g.unit}</em>
         </div>
-        <p class="eco-caption"><strong style="color:${effColor}">${effLabel}</strong><span>lower is better · most petrol cars 5–9</span></p>
-      </div>`
-    : "";
+        <p class="eco-caption"><strong style="color:${effColor}">${effLabel}</strong><span>${g.caption}</span></p>
+      </div>`;
+  }
+
   container.innerHTML = `
     <div class="result-hero">
       <p class="result-label">${hero.label}</p>
@@ -784,6 +923,7 @@ const render = (container: HTMLElement, results: Result[], note?: string) => {
       ${hero.hint ? `<p class="result-hint">${hero.hint}</p>` : ""}
       ${gauge}
     </div>
+    ${tank ? tankMarkup(tank) : ""}
     <dl class="result-grid">
       ${rest
         .map(
@@ -795,16 +935,17 @@ const render = (container: HTMLElement, results: Result[], note?: string) => {
     </dl>
     ${note ? `<p class="result-note">${note}</p>` : ""}
   `;
-  if (band) {
+  const finalAngle = needleAngle;
+  if (finalAngle !== null) {
     const needle = container.querySelector<SVGGElement>(".eco-needle");
     if (needle) {
       // Start from the previous angle once painted, then glide to the new value.
       void needle.getBoundingClientRect();
       requestAnimationFrame(() => {
-        needle.style.transform = `rotate(${needleAngle.toFixed(1)}deg)`;
+        needle.style.transform = `rotate(${finalAngle.toFixed(1)}deg)`;
       });
     }
-    container.dataset.gaugeAngle = needleAngle.toFixed(1);
+    container.dataset.gaugeAngle = finalAngle.toFixed(1);
   } else {
     delete container.dataset.gaugeAngle;
   }
@@ -816,30 +957,41 @@ const syncHeroDial = (results: Result[] | null) => {
   if (!dial) return;
   const label = dial.querySelector<HTMLElement>("[data-dial-label]");
   const num = dial.querySelector<HTMLElement>("[data-dial-num]");
+  const unit = dial.querySelector<HTMLElement>("[data-dial-unit]");
   const bar = dial.querySelector<HTMLElement>("[data-dial-bar]");
   const foot = dial.querySelector<HTMLElement>("[data-dial-foot]");
-  if (!label || !num || !bar || !foot) return;
+  if (!label || !num || !unit || !bar || !foot) return;
 
   const hero = results?.find((r) => r.primary);
   if (!hero || !hero.band) {
     label.textContent = "YOUR RESULT";
     num.textContent = "–";
+    unit.textContent = "L/100 km";
     bar.style.width = "0%";
-    foot.textContent = "Add distance and fuel to see your MPG";
+    foot.textContent = "Add distance and fuel to see your result";
     dial.dataset.band = "0";
     return;
   }
 
   const band = hero.band;
   const l100 = hero.gaugeL100 ?? 0;
-  const pos = Math.min(98, Math.max(2, (l100 / GAUGE_MAX) * 100));
-  const us = results?.find((r) => r.label === "US MPG")?.value ?? "–";
-  const uk = results?.find((r) => r.label === "UK MPG")?.value ?? "–";
+  // The bar follows the same scale as the gauge in the results panel.
+  const g = hero.gauge;
+  const pos = g
+    ? Math.min(98, Math.max(2, (Math.min(g.max, Math.max(0, g.value)) / g.max) * 100))
+    : Math.min(98, Math.max(2, (l100 / GAUGE_MAX) * 100));
   label.textContent = bandText(band).toUpperCase();
   num.textContent = hero.value;
+  unit.textContent = hero.unit ?? "";
   bar.style.width = `${pos.toFixed(1)}%`;
   bar.style.backgroundColor = BAND_COLORS[band];
-  foot.textContent = `${us} US MPG · ${uk} UK MPG`;
+  if (hero.unit === "L/100 km") {
+    const us = results?.find((r) => r.label === "US MPG")?.value ?? "–";
+    const uk = results?.find((r) => r.label === "UK MPG")?.value ?? "–";
+    foot.textContent = `${us} US MPG · ${uk} UK MPG`;
+  } else {
+    foot.textContent = `${fmt(l100, 2)} L/100 km · ${fmt(100 / l100, 2)} km/L`;
+  }
   dial.dataset.band = String(band);
 };
 
@@ -857,7 +1009,7 @@ export function initCalculators() {
         if (id === "consumption") syncHeroDial(null);
         return;
       }
-      render(target, out.results, out.note);
+      render(target, out.results, out.note, out.tank);
       if (id === "consumption") syncHeroDial(out.results);
     };
 
@@ -915,6 +1067,27 @@ export function initCalculators() {
       }
 
       unitState.set(sel.name, next);
+
+      // The fuel and tank selectors carry the same value as the fuel unit by default.
+      const unitSelect = (name: string) => form.elements.namedItem(name) as HTMLSelectElement | null;
+      const switchSelect = (name: string, value: string) => {
+        const other = unitSelect(name);
+        if (!other || other.value === value) return;
+        other.value = value;
+        convertUnits(other);
+      };
+
+      // Distances in miles report in US MPG and US gallons; kilometres report in litres.
+      // Switching systems converts the numbers already typed, and any unit can still be changed by hand.
+      if (sel.name === "distanceUnit") {
+        const metric = next === "km";
+        switchSelect("fuelUnit", metric ? "L" : "galUS");
+        switchSelect("tankUnit", metric ? "L" : "galUS");
+      }
+      // Keep the tank in step with the fuel unit while the two match.
+      if (sel.name === "fuelUnit" && unitSelect("tankUnit")?.value === previous) {
+        switchSelect("tankUnit", next);
+      }
     };
 
     form.addEventListener("input", update);

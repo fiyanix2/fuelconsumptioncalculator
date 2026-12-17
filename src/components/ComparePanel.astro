@@ -170,23 +170,45 @@ const rows = [
 
     const cur = pick(form, "currency") || "$";
     const dist = num(form, "dist");
-    const km = pick(form, "distUnit") === "mi" ? dist * MI : dist;
+    const distUnit = pick(form, "distUnit") || "km";
+    const kilometres = distUnit === "mi" ? dist * MI : dist;
+    const km = kilometres;
+    const miles = km / MI;
     const price = num(form, "price");
     const priceUnit = pick(form, "priceUnit");
     const pricePerLitre = priceUnit === "galUS" ? price / US_GAL : priceUnit === "galUK" ? price / UK_GAL : price;
+    const imperial = distUnit === "mi";
+    const ukGallons = priceUnit === "galUK";
 
     const rows = [
       { key: "a", name: "Car A", l100: L100(num(form, "a"), pick(form, "aUnit")) },
       { key: "b", name: "Car B", l100: L100(num(form, "b"), pick(form, "bUnit")) },
     ].map((r) => {
       const litres = (km / 100) * r.l100;
-      return { ...r, litres, cost: litres * pricePerLitre, per100: r.l100 * pricePerLitre };
+      return {
+        ...r,
+        litres,
+        cost: litres * pricePerLitre,
+        per100: r.l100 * pricePerLitre,
+        mpgUS: r.l100 > 0 ? 235.214583 / r.l100 : 0,
+        mpgUK: r.l100 > 0 ? 282.480936 / r.l100 : 0,
+        galUS: litres / US_GAL,
+        galUK: litres / UK_GAL,
+      };
     });
 
     if (!km || !pricePerLitre || rows.every((r) => !r.cost)) {
       out.innerHTML = `<p class="cmp-empty">Add a distance and a fuel price to see which car costs less.</p>`;
       return;
     }
+
+    // Keep each car's running total in the unit system picked for distance and fuel price.
+    const metaFor = (r: (typeof rows)[number]) =>
+      imperial
+        ? `${nf(ukGallons ? r.mpgUK : r.mpgUS, 1)} ${ukGallons ? "UK MPG" : "US MPG"} · ${nf(ukGallons ? r.galUK : r.galUS, 0)} ${
+            ukGallons ? "UK gal" : "US gal"
+          } a year · ${money(r.cost / miles, cur)} per mile`
+        : `${nf(r.l100, 1)} L/100 km · ${nf(r.litres, 0)} L a year · ${money(r.per100, cur)} per 100 km`;
 
     const maxCost = Math.max(...rows.map((r) => r.cost)) || 1;
     const sorted = [...rows].sort((x, y) => x.cost - y.cost);
@@ -207,7 +229,7 @@ const rows = [
         </span>
         <span class="cmp-row-bar"><i style="width:${Math.max(8, (r.cost / maxCost) * 100).toFixed(1)}%"></i></span>
         <span class="cmp-row-meta">
-          ${nf(r.l100, 1)} L/100 km · ${nf(r.litres, 0)} L a year · ${money(r.per100, cur)} per 100 km
+          ${metaFor(r)}
         </span>
       </li>`
       )
