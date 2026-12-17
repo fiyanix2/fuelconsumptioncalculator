@@ -4,93 +4,255 @@ import CalcTabs from "../components/CalcTabs.astro";
 import FAQ from "../components/FAQ.astro";
 import { calculators, bySlug, calcHref } from "../data/calculators";
 import { calculatorIcons } from "../data/calculator-icons";
-import { guides, site } from "../data/site";
-import { coverAltFor, coverFor } from "../data/covers";
+import { site } from "../data/site";
 import { appSchema, breadcrumbSchema, faqSchema, organizationSchema, websiteSchema } from "../lib/schema";
 
 const heroCalc = bySlug("fuel-consumption-calculator");
 
 const faqs = [
   {
-    q: "How do I calculate fuel consumption?",
-    a: "Divide the fuel used by the distance driven, then multiply by 100 for L/100km. For US MPG, divide miles by gallons. For example, 400 km on 28 litres is 7.0 L/100km, which is about 33.6 US MPG.",
+    q: "How do I calculate fuel cost per mile?",
+    a: "Divide the fuel price per gallon by your MPG. At $3.50 a gallon and 28 MPG, $3.50 / 28 = $0.125, or 12.5 cents per mile. For a 300-mile trip, multiply 300 by $0.125 to get $37.50. The same sum works from a fill-up: gallons used x price per gallon / miles driven.",
   },
   {
-    q: "Is it L/100km or MPG that matters?",
-    a: "They measure the same thing in opposite directions. Lower L/100km is better; higher MPG is better. Use whichever your country sells fuel in, but compare cars in one unit only, because MPG and L/100km are not linear.",
-  },
-  {
-    q: "Why is my real MPG lower than the official figure?",
-    a: "Official tests use a controlled cycle with moderate speeds and no wind, traffic or air conditioning. Real driving adds stops, hills, cold starts, passengers and higher motorway speeds, which typically costs 10 to 25%.",
-  },
-  {
-    q: "Are these calculators free?",
-    a: "Yes. All 26 calculators are free, need no account, and run entirely in your browser. There are no ads or tracking scripts on the site.",
-  },
-  {
-    q: "Which units does FuelConsumptionCalculator support?",
-    a: "Litres per 100 km, kilometres per litre, US MPG, UK MPG, miles, kilometres, US gallons, UK gallons and litres. Pick the unit next to any input and the results convert automatically.",
-  },
-  {
-    q: "What is a good fuel consumption figure?",
-    a: "For a modern petrol car, 5 to 7 L/100km (34 to 47 US MPG) is good in mixed driving. Small hatchbacks often beat 5.5 L/100km, while large SUVs and pickups commonly sit between 10 and 13 L/100km. Compare within the same class rather than against a hybrid.",
-  },
-  {
-    q: "How do I calculate L/100km from litres and kilometres?",
-    a: "Divide litres by kilometres, then multiply by 100. For 38 litres over 520 km: 38 / 520 x 100 = 7.3 L/100km. The calculator above does this and shows US MPG, UK MPG and km/L at the same time.",
-  },
-  {
-    q: "Why is US MPG different from UK MPG?",
-    a: "A US gallon is 3.785 litres and an imperial gallon is 4.546 litres, about 20% larger. The same car therefore returns a UK MPG figure roughly 20% higher than its US MPG figure. Neither number is wrong; they use different gallons.",
-  },
-  {
-    q: "Should I use the trip computer or a fill-up calculation?",
-    a: "Use a fill-up calculation for truth and the trip computer for convenience. Tank-to-tank figures include cold starts, idling and the pump's actual delivery, while many trip computers are optimistic by 3 to 10%.",
-  },
-  {
-    q: "Does air conditioning really change fuel consumption?",
-    a: "Yes, but the size depends on conditions. Air conditioning can add roughly 5 to 20% in city driving. At highway speed, using AC is usually cheaper than opening the windows because open windows add aerodynamic drag.",
-  },
-  {
-    q: "How many fill-ups do I need for an accurate figure?",
-    a: "One tank-to-tank measurement gives a usable figure. Three consecutive tanks give a fair average, and five smooth out weather, traffic and motorway bias. Keep using the same pump and the same fill level if you want consistency.",
-  },
-  {
-    q: "How do I work out fuel consumption per km?",
-    a: "Divide your L/100km figure by 100 to get litres per km. A car using 7 L/100km burns 0.07 litres for every kilometre it drives.",
-  },
-  {
-    q: "How do I calculate diesel consumption per km?",
-    a: "Divide the litres of diesel you used by the kilometres you drove. A van that used 45 litres over 500 km burns 0.09 litres per km, which is 9 L/100km.",
-  },
-  {
-    q: "How many litres of petrol does a car use per km?",
-    a: "Most petrol cars use between 0.05 and 0.09 litres per km, which is 5 to 9 L/100km. Small cars and hybrids sit at the low end, while SUVs and pickups use more.",
-  },
-  {
-    q: "How far can I drive on a full tank?",
-    a: "Divide your tank size by your fuel consumption. A 45 litre tank at 6 L/100km gives about 750 km, and it is safer to plan a stop at around 90% of that.",
-  },
-  {
-    q: "How do I compare fuel consumption between two cars?",
-    a: "Use the same unit for both cars and the same yearly distance. Multiply each car's L/100km by the distance in hundreds of kilometres, then by the fuel price. The comparison box on this page does it side by side and converts US MPG, UK MPG and km/L for you.",
+    q: "How do I calculate fuel consumption per 100 km?",
+    a: "Divide the litres of fuel used by the kilometres driven, then multiply by 100. A car that used 32 litres over 400 km returns 32 / 400 x 100 = 8.0 L/100km. For fuel consumption per 10 km, multiply by 10 instead of 100. The fuel consumption calculator above does the sum and converts the result to US MPG, UK MPG and km/L at the same time.",
   },
 ];
 
-const groups = [
-  { title: "Find your real consumption", slugs: ["fuel-consumption-calculator", "mpg-calculator", "litres-per-100-km-calculator", "litres-per-km-calculator", "fuel-unit-converter"] },
-  { title: "Price the journey", slugs: ["fuel-cost-calculator", "trip-fuel-calculator", "monthly-fuel-cost-calculator", "cost-per-mile-calculator", "gas-mileage-calculator", "taxi-fare-calculator", "nyc-taxi-fare-calculator"] },
-  { title: "Compare and choose", slugs: ["ev-vs-petrol-calculator", "ev-charging-cost-calculator", "hybrid-vs-petrol-calculator", "motorcycle-fuel-calculator", "motorhome-fuel-calculator", "boat-fuel-calculator"] },
-  { title: "Work, equipment and impact", slugs: ["towing-fuel-calculator", "truck-fuel-calculator", "fleet-fuel-calculator", "generator-fuel-calculator", "tractor-fuel-calculator", "idle-fuel-calculator", "co2-emissions-calculator", "speed-vs-fuel-economy-calculator"] },
+// One car at 8.0 L/100km, shown in each of the four common units.
+const unitCards = [
+  {
+    name: "L/100km",
+    value: "8.0",
+    sub: "litres per 100 km",
+    direction: "Lower is better",
+    where: "Europe, the UK, Australia, Canada and most of the world.",
+  },
+  {
+    name: "km/L",
+    value: "12.5",
+    sub: "kilometres per litre",
+    direction: "Higher is better",
+    where: "India, Pakistan, Japan, Brazil and parts of South Asia.",
+  },
+  {
+    name: "US MPG",
+    value: "29.4",
+    sub: "miles per US gallon",
+    direction: "Higher is better",
+    where: "The United States. One US gallon is 3.785 litres.",
+  },
+  {
+    name: "UK MPG",
+    value: "35.3",
+    sub: "miles per imperial gallon",
+    direction: "Higher is better",
+    where: "The United Kingdom. One imperial gallon is 4.546 litres.",
+  },
 ];
 
+const ratingCards = [
+  {
+    band: "good",
+    title: "Good: under 7.0 L/100km",
+    conv: "Over 14.3 km/L · over 33.6 US MPG · over 40.4 UK MPG",
+    text: "Small hatchbacks, hybrids and a light right foot on the motorway.",
+  },
+  {
+    band: "mid",
+    title: "Average: 7.0 to 10.0 L/100km",
+    conv: "10.0 to 14.3 km/L · 23.5 to 33.6 US MPG · 28.2 to 40.4 UK MPG",
+    text: "Most family cars in mixed town and motorway driving.",
+  },
+  {
+    band: "high",
+    title: "High: above 10.0 L/100km",
+    conv: "Under 10.0 km/L · under 23.5 US MPG · under 28.2 UK MPG",
+    text: "Large SUVs, pickups, loaded vans and heavy city traffic.",
+  },
+];
+
+// Typical ranges for recent models in mixed driving.
 const benchmarks = [
-  { type: "Small hatchback", l100: "5.0 – 6.5", us: "36 – 47", uk: "43 – 56" },
-  { type: "Mid-size sedan", l100: "6.5 – 8.0", us: "29 – 36", uk: "35 – 43" },
-  { type: "Compact SUV", l100: "7.5 – 9.0", us: "26 – 31", uk: "31 – 38" },
-  { type: "Large SUV or pickup", l100: "10.0 – 13.0", us: "18 – 24", uk: "22 – 28" },
-  { type: "Hybrid (non-plug-in)", l100: "4.0 – 5.5", us: "43 – 59", uk: "51 – 71" },
-  { type: "Diesel mid-size", l100: "5.0 – 6.5", us: "36 – 47", uk: "43 – 56" },
+  { type: "Small hatchback", l100: "5.0 – 6.5", us: "36 – 47", uk: "43 – 56", mid: 5.75 },
+  { type: "Mid-size sedan", l100: "6.5 – 8.0", us: "29 – 36", uk: "35 – 43", mid: 7.25 },
+  { type: "Compact SUV", l100: "7.5 – 9.0", us: "26 – 31", uk: "31 – 38", mid: 8.25 },
+  { type: "Large SUV or pickup", l100: "10.0 – 13.0", us: "18 – 24", uk: "22 – 28", mid: 11.5 },
+  { type: "Hybrid (non-plug-in)", l100: "4.0 – 5.5", us: "43 – 59", uk: "51 – 71", mid: 4.75 },
+  { type: "Diesel mid-size", l100: "5.0 – 6.5", us: "36 – 47", uk: "43 – 56", mid: 5.75 },
+];
+
+// Bars show the top of each typical range on a shared 0–40% scale.
+const impacts = [
+  {
+    label: "Aggressive acceleration and braking",
+    note: "Stop-and-go traffic is the worst case; 15–30% on the highway.",
+    range: "+10–40%",
+    max: 40,
+    tone: "high",
+  },
+  {
+    label: "Towing a trailer",
+    note: "Weight, drag and extra drivetrain load.",
+    range: "+20–40%",
+    max: 40,
+    tone: "high",
+  },
+  {
+    label: "Air conditioning in hot weather",
+    note: "Worst on short city trips; smaller at a steady highway speed.",
+    range: "+5–25%",
+    max: 25,
+    tone: "high",
+  },
+  {
+    label: "Highway speed above 80 km/h",
+    note: "Drag rises with the square of speed.",
+    range: "+10–25%",
+    max: 25,
+    tone: "mid",
+  },
+  {
+    label: "Roof box or cargo carrier",
+    note: "Extra frontal area and turbulence.",
+    range: "+6–17%",
+    max: 17,
+    tone: "mid",
+  },
+  {
+    label: "Cold weather, city driving",
+    note: "Thicker fluids, longer warm-up, heater and defroster load.",
+    range: "about +15%",
+    max: 15,
+    tone: "mid",
+  },
+  {
+    label: "Under-inflated tyres",
+    note: "Soft sidewalls add rolling resistance.",
+    range: "up to +3%",
+    max: 3,
+    tone: "low",
+  },
+  {
+    label: "Extra 45 kg (100 lb) of weight",
+    note: "Every 45 kg costs roughly 1%.",
+    range: "about +1%",
+    max: 1,
+    tone: "low",
+  },
+];
+
+const priceFactors = [
+  {
+    icon: "🏛️",
+    title: "Government Intervention",
+    text: "Fuel taxes raise the price at the pump, and subsidies lower it. A government can change either one in a budget, which is why two countries selling the same petrol can charge very different amounts.",
+  },
+  {
+    icon: "📈",
+    title: "Financial Markets",
+    text: "Crude oil sets the base cost. Brent and West Texas Intermediate are the two benchmark prices quoted in US dollars a barrel, and retail fuel follows them, usually with a lag. Refinery capacity and shipping add to the final number.",
+  },
+  {
+    icon: "🌍",
+    title: "Politics",
+    text: "Policy, conflict and trade ties move supply and price. A subsidy cut, a new tax or a disrupted shipping route can shift the fuel price within weeks. Elections matter when the winning side takes a different view on fuel taxes or domestic oil production.",
+  },
+  {
+    icon: "📍",
+    title: "Geographic Area",
+    text: "Taxes, transport distance, fuel standards and local competition vary by country and region. Fuel usually costs more in remote areas and in countries that tax it heavily, and less near refineries and in low-tax states.",
+  },
+  {
+    icon: "🌪️",
+    title: "Natural Disaster or Weather",
+    text: "Hurricanes, floods, freezes and wildfires can shut refineries, close ports or cut power to pipelines. Prices often jump for a few weeks until supply returns to normal. Seasonal demand, such as summer driving in the northern hemisphere, adds a smaller push.",
+  },
+];
+
+const reduceTips = [
+  {
+    icon: "🚌",
+    title: "Use Public Transportation",
+    tag: "Skip the tank",
+    text: "Walking, cycling, buses and trains use none of your tank. Leaving the car home one day a week cuts your weekly fuel use by about 20%, and it removes the stop-start city driving that burns the most fuel.",
+  },
+  {
+    icon: "👥",
+    title: "Carpool",
+    tag: "Split the fuel",
+    text: "Two people in one car halves the fuel used per person, even with the extra passenger weight. A three-person carpool cuts it further. Rotate drivers and split the bill at the pump so the saving stays fair.",
+  },
+  {
+    icon: "🚗",
+    title: "Use a More Fuel-Efficient Vehicle",
+    tag: "Long-term saving",
+    text: "A small hatchback or sedan can use about half the fuel of a large SUV over the same journey. Match the engine to your needs: a four-cylinder suits most daily driving, and a hybrid or smaller turbo engine can cut consumption without changing how you drive.",
+  },
+  {
+    icon: "🔧",
+    title: "Tune the Engine",
+    tag: "About 4% or more",
+    text: "A well-maintained engine burns fuel cleanly. Fixing an engine that is noticeably out of tune or has failed an emissions test improves economy by about 4% on average, and repairing a serious fault such as a faulty oxygen sensor can recover far more. Follow the service schedule in your handbook.",
+  },
+  {
+    icon: "🛞",
+    title: "Adjust Tires",
+    tag: "Up to 3%",
+    text: "Check tyre pressures at least monthly, with the tyres cold. Under-inflated tyres add rolling resistance and can cost up to 3% in fuel. Inflate to the pressure printed on the driver's door sticker rather than the maximum on the sidewall. Correct pressure also spreads wear evenly across the tread.",
+  },
+  {
+    icon: "🛢️",
+    title: "Use the Correct Motor Oil",
+    tag: "1–2%",
+    text: "Use the oil grade your handbook specifies, such as 0W-20 where that is the recommended grade. A thicker oil can lower fuel economy by 1 to 2%. Oils marked Energy Conserving meet a lower-friction standard and are a sound choice when the grade matches.",
+  },
+  {
+    icon: "🗺️",
+    title: "Plan Trips Carefully",
+    tag: "Fewer stops",
+    text: "A shorter route with fewer stops usually burns the least fuel. Combine errands into one trip so the engine warms up once, check a route planner for congestion, and park once in the centre then walk between stops. On the motorway, a steady speed beats racing between queues.",
+  },
+];
+
+const calcGroups = [
+  {
+    title: "Core Calculators",
+    slugs: [
+      "fuel-consumption-calculator",
+      "mpg-calculator",
+      "litres-per-100-km-calculator",
+      "litres-per-km-calculator",
+      "gas-mileage-calculator",
+      "fuel-unit-converter",
+      "fuel-cost-calculator",
+      "trip-fuel-calculator",
+      "monthly-fuel-cost-calculator",
+      "cost-per-mile-calculator",
+      "co2-emissions-calculator",
+      "ev-vs-petrol-calculator",
+    ],
+  },
+  {
+    title: "Specialty Calculators",
+    slugs: [
+      "truck-fuel-calculator",
+      "fleet-fuel-calculator",
+      "towing-fuel-calculator",
+      "tractor-fuel-calculator",
+      "generator-fuel-calculator",
+      "boat-fuel-calculator",
+      "motorhome-fuel-calculator",
+      "motorcycle-fuel-calculator",
+      "idle-fuel-calculator",
+      "speed-vs-fuel-economy-calculator",
+      "ev-charging-cost-calculator",
+      "hybrid-vs-petrol-calculator",
+      "taxi-fare-calculator",
+      "nyc-taxi-fare-calculator",
+    ],
+  },
 ];
 
 const schema = [
@@ -118,7 +280,8 @@ const schema = [
     <div class="wrap hero-top">
       <div class="hero-copy">
         <p class="eyebrow">Free fuel calculators · No sign-up</p>
-        <h1>Fuel consumption calculator: know what every <em>mile</em> really costs.</h1>
+        <h1 id="page-title">Fuel Consumption <em>Calculator</em></h1>
+        <p class="hero-lede">Know what every mile really costs. Enter one fill-up to see your real L/100km, US and UK MPG, km/L, trip cost and CO2.</p>
       </div>
       <div class="hero-side" aria-hidden="true">
         <div class="dial" data-hero-dial data-band="2">
@@ -149,289 +312,583 @@ const schema = [
   <section class="strip" aria-label="What makes FuelConsumptionCalculator different">
     <div class="wrap strip-inner">
       <p><strong>1 engine</strong> every calculator uses the same checked formulas</p>
-      <p><strong>0 trackers</strong> no analytics, ads or cookie banners</p>
+      <p><strong>0 sign-ups</strong> no account, no email, nothing to install</p>
       <p><strong>3 unit systems</strong> US, UK and metric, side by side</p>
       <p><strong>26 tools</strong> from commuting to towing and CO2</p>
     </div>
   </section>
 
-  <section class="wrap section narrow prose home-prose" aria-labelledby="what-is-title">
-    <p class="eyebrow">The short version</p>
-    <h2 id="what-is-title">What is fuel consumption?</h2>
-    <p>
-      Fuel consumption is how much fuel a vehicle burns to cover a set distance. Most of the world measures it in
-      litres per 100 kilometres (L/100km), where a lower number is better. South Asia often uses kilometres per litre
-      (km/L), and the United States uses miles per gallon (MPG), where a higher number is better.
-    </p>
-    <p>
-      A car using 8 L/100km burns 8 litres every 100 km, which is 12.5 km/L or about 29 US MPG. Same car, three
-      languages. The calculator above shows all of them at once, so you never have to convert by hand.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <caption class="sr-only">Fuel economy units, where they are used and which direction is better</caption>
-        <thead><tr><th scope="col">Unit</th><th scope="col">Used in</th><th scope="col">Better means</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">L/100 km</th><td>Europe, UK, Australia, Canada</td><td>Lower number</td></tr>
-          <tr><th scope="row">km/L</th><td>India, Pakistan, Japan, Brazil</td><td>Higher number</td></tr>
-          <tr><th scope="row">US MPG</th><td>United States</td><td>Higher number</td></tr>
-          <tr><th scope="row">UK MPG</th><td>United Kingdom (imperial gallon)</td><td>Higher number</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <article class="wrap fuel-article" aria-labelledby="page-title">
+    <header class="fa-intro">
+      <p class="eyebrow">The practical guide</p>
+      <p class="fa-lead">
+        This fuel consumption calculator turns one fill-up into the numbers that matter: how much fuel your car really
+        uses, what a trip costs, and how far a full tank will take you. Enter the distance you drove and the amount of
+        fuel it took to refill, and the result appears in litres per 100 km, kilometres per litre, US MPG and UK MPG at
+        the same time. A colour gauge rates the figure from good to high, and two more tabs compare two cars or add up a
+        multi-stop trip.
+      </p>
+      <p>
+        The sections below explain each formula, show how to measure your own car with the full tank method, and cover
+        what moves both fuel consumption and the fuel price. Every tool runs in your browser, with no sign-up.
+      </p>
+    </header>
 
-  <section class="wrap section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Start with your question</p>
-        <h2>Every fuel question, one place</h2>
+    <section class="fa-section" id="what-is-fuel-consumption" aria-labelledby="what-is-fuel-consumption-title">
+      <h2 id="what-is-fuel-consumption-title">What is Fuel Consumption?</h2>
+      <p>
+        Fuel consumption is the amount of fuel a vehicle burns to cover a set distance. Most of the world measures it in
+        litres per 100 kilometres (L/100km), where a lower number is better. South Asia often uses kilometres per litre
+        (km/L), and the United States uses miles per gallon (MPG), where a higher number is better. The same car wears
+        all four labels.
+      </p>
+      <p>
+        A car using 8.0 L/100km burns 8 litres every 100 km. That works out to 12.5 km/L, about 29.4 US MPG or 35.3 UK
+        MPG. The calculator above shows every one of those figures from a single pair of inputs, so you never have to
+        convert by hand.
+      </p>
+
+      <p class="viz-title">The same car, four ways: 8.0 L/100km</p>
+      <div class="unit-grid">
+        {unitCards.map((u) => (
+          <div class="unit-card">
+            <span class="unit-name">{u.name}</span>
+            <span class="unit-value">{u.value}</span>
+            <span class="unit-sub">{u.sub}</span>
+            <p class="unit-where">{u.where}</p>
+            <span class="unit-tag">{u.direction}</span>
+          </div>
+        ))}
       </div>
-      <a href="/calculators/" class="section-link">All calculators →</a>
-    </div>
+    </section>
 
-    <div class="group-grid">
-      {groups.map((group) => (
-        <div class="group">
-          <h3>{group.title}</h3>
-          <ul>
-            {group.slugs.map((slug) => {
-              const c = bySlug(slug);
-              return (
-                <li>
-                  <a href={calcHref(c.slug)}>
-                    <span class="g-icon" aria-hidden="true">{calculatorIcons[c.slug]}</span>
-                    <span class="g-name">{c.name}</span>
-                    <span class="g-blurb">{c.blurb}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+    <section class="fa-section" id="how-to-calculate" aria-labelledby="how-to-calculate-title">
+      <h2 id="how-to-calculate-title">How to Calculate Fuel Consumption</h2>
+      <p>
+        Two numbers are enough: the distance you drove and the fuel you used to cover it. The unit you want decides
+        which way up the division goes. These four formulas cover almost every car on the road, and each one is the same
+        ratio written a different way.
+      </p>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <h3>Fuel Consumption in L/100km</h3>
+          <code class="formula-chip">(litres ÷ km) × 100</code>
+          <p>
+            Divide the litres used by the kilometres driven, then multiply by 100. A car that took 41.6 litres over 520
+            km uses 41.6 ÷ 520 × 100 = <strong>8.0 L/100km</strong>. The
+            <a href="/litres-per-100-km-calculator/">L/100km calculator</a> runs this formula on its own.
+          </p>
         </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap band-inner">
-      <div class="band-copy">
-        <p class="eyebrow">Reality check</p>
-        <h2>What good fuel consumption looks like</h2>
-        <p>
-          Real-world ranges, not lab stickers. Use them as a rough gauge, then measure your own car with the
-          tank-to-tank method. A 10% difference between two similar cars is normal.
-        </p>
-        <p class="band-link"><a href="/guides/what-is-good-fuel-consumption/" class="link-arrow">Read the full benchmarks guide</a></p>
+        <div class="formula-card">
+          <h3>Kilometres per Litre</h3>
+          <code class="formula-chip">km ÷ litres</code>
+          <p>
+            Divide the kilometres driven by the litres used. Covering 480 km on 32 litres gives 480 ÷ 32 =
+            <strong>15 km/L</strong>. That is 6.7 L/100km, or about 35.3 US MPG. If km/L is the only unit you need, the
+            <a href="/litres-per-km-calculator/">km/L calculator</a> works it out alone.
+          </p>
+        </div>
+        <div class="formula-card">
+          <h3>Miles per Gallon</h3>
+          <code class="formula-chip">miles ÷ gallons</code>
+          <p>
+            Divide the miles driven by the gallons used. Driving 330 miles on 11 US gallons gives 330 ÷ 11 =
+            <strong>30 US MPG</strong>. Watch the gallon: an imperial gallon is 4.546 litres, so the same car returns
+            about 20% more UK MPG. The <a href="/mpg-calculator/">MPG calculator</a> handles both.
+          </p>
+        </div>
+        <div class="formula-card">
+          <h3>Fuel Consumption per Kilometre</h3>
+          <code class="formula-chip">L/100km ÷ 100</code>
+          <p>
+            Divide your L/100km figure by 100 to get litres per km. A car using 8.0 L/100km burns
+            <strong>0.08 litres per km</strong>, so a 50 km commute uses about 4 litres. In US units, divide gallons by
+            miles: 11 gallons over 330 miles is 0.033 gallons per mile.
+          </p>
+        </div>
       </div>
-      <div class="table-wrap band-table">
+
+      <div class="callout-card">
+        <span class="callout-icon" aria-hidden="true">🛢️</span>
+        <div>
+          <h3>How to Calculate Diesel Consumption</h3>
+          <p>
+            Diesel uses exactly the same formulas as petrol, so the calculator works for diesel cars, pickups, vans and
+            buses without a change. A diesel car at 5.5 L/100km burns 0.055 litres per km, which is about 18.2 km/L or
+            43 US MPG. Heavy trucks sit much higher: a loaded truck at 35 L/100km burns 0.35 litres per km, or 280
+            litres over an 800 km haul. For load weight and empty return legs, use the
+            <a href="/truck-fuel-calculator/">truck fuel calculator</a>, and the
+            <a href="/guides/diesel-vs-petrol-cost/">diesel vs petrol guide</a> compares running costs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fa-section" id="how-to-use" aria-labelledby="how-to-use-title">
+      <h2 id="how-to-use-title">How to Use This Fuel Consumption Calculator</h2>
+      <p>
+        The calculator has three tabs, and each answers a different question. Pick your distance and fuel units first,
+        choose a currency when you want costs, and type over the values already in the boxes. Results update as you
+        type. The Print button saves the open result card as a one-page report.
+      </p>
+
+      <div class="use-grid">
+        <div class="use-card">
+          <span class="use-icon" aria-hidden="true">⛽</span>
+          <strong>Fuel consumption</strong>
+          <p>
+            Enter the distance you drove and the fuel it took to refill. The optional fuel price adds cost per 100 km.
+            You get L/100km, US MPG, UK MPG, km/L, cost per 100 km, CO2 and a colour gauge that rates the result.
+          </p>
+        </div>
+        <div class="use-card">
+          <span class="use-icon" aria-hidden="true">⚖️</span>
+          <strong>Compare two cars</strong>
+          <p>
+            Enter a fuel figure for each car in any of the four units, your yearly distance and the fuel price. You see
+            each car's yearly fuel bill, the gap between them and the five-year difference.
+          </p>
+        </div>
+        <div class="use-card">
+          <span class="use-icon" aria-hidden="true">🛣️</span>
+          <strong>Trip planner</strong>
+          <p>
+            Add a leg for each stage of a journey with its distance, fuel used and fuel unit. Totals cover distance,
+            fuel, average consumption, cost per 100 km, CO2 and the bill for the whole trip.
+          </p>
+        </div>
+      </div>
+
+      <p class="fa-after">
+        Every tab works in kilometres or miles, and in litres, US gallons or UK gallons. Currencies include USD, GBP,
+        EUR, INR, PKR, CAD, AUD, ZAR, PHP, MYR, AED, SAR, NZD and SGD, so you can copy figures straight from a receipt.
+        The <a href="#fuel-consumption-calculator" data-tab-link="compare">Compare two cars</a> and
+        <a href="#fuel-consumption-calculator" data-tab-link="trip">Trip planner</a> links jump straight to each tab.
+      </p>
+    </section>
+
+    <section class="fa-section" id="measure-real-consumption" aria-labelledby="measure-real-consumption-title">
+      <h2 id="measure-real-consumption-title">How to Measure Your Car's Real Fuel Consumption</h2>
+      <p>
+        The most accurate figure comes from the full tank method, since it uses fuel you actually paid for on roads you
+        actually drive. It takes one fill-up, normal driving and a minute of arithmetic. The trip computer is
+        convenient, yet many read 3 to 10% optimistic.
+      </p>
+
+      <ol class="method-steps">
+        <li>
+          <span class="method-n" aria-hidden="true">1</span>
+          <strong>Fill the tank</strong>
+          <p>Fill until the pump clicks off, then reset the trip meter to zero. Use the same pump again where you can.</p>
+        </li>
+        <li>
+          <span class="method-n" aria-hidden="true">2</span>
+          <strong>Drive normally</strong>
+          <p>Use the car as you usually do until at least half a tank is gone. A mix of town and open road gives the most honest average.</p>
+        </li>
+        <li>
+          <span class="method-n" aria-hidden="true">3</span>
+          <strong>Refill and record</strong>
+          <p>Fill to the second click, write down the litres or gallons the pump shows and the distance on the trip meter.</p>
+        </li>
+        <li>
+          <span class="method-n" aria-hidden="true">4</span>
+          <strong>Enter both numbers</strong>
+          <p>Type the distance and fuel into the Fuel consumption tab above. Repeat over two or three tanks and average the results.</p>
+        </li>
+      </ol>
+
+      <p class="fa-after">
+        One tank gives a usable snapshot. Three consecutive tanks give a fair average, and five smooth out weather,
+        traffic and the odd long trip. One tank of mostly highway or mostly city driving can move the result by 10 to
+        20%. Keep the same pump and the same fill level for consistency. The
+        <a href="/guides/measure-real-fuel-economy/">full tank-to-tank guide</a> covers the common mistakes that make
+        dashboards lie.
+      </p>
+    </section>
+
+    <section class="fa-section" id="from-consumption-to-cost" aria-labelledby="from-consumption-to-cost-title">
+      <h2 id="from-consumption-to-cost-title">From Fuel Consumption to Fuel Cost</h2>
+      <p>
+        Once you know your fuel consumption, the cost of any drive takes one more multiplication: fuel needed × price per
+        litre or gallon. A 450 km trip in a car using 7.5 L/100km needs 33.75 litres, and at 1.80 a litre that trip
+        costs 60.75 in your local currency. In US terms, a 300 mile drive at 28 MPG uses 10.71 gallons, which comes to
+        $37.50 at $3.50 a gallon, or 12.5 cents per mile.
+      </p>
+
+      <div class="cost-chain" role="list" aria-label="How fuel consumption becomes trip cost">
+        <div class="cost-node" role="listitem">
+          <strong>Step 1 · Fuel needed</strong>
+          <span>Distance × consumption ÷ 100</span>
+          <small>Litres for the trip, or gallons from miles ÷ MPG.</small>
+        </div>
+        <span class="cost-arrow" aria-hidden="true">→</span>
+        <div class="cost-node" role="listitem">
+          <strong>Step 2 · Trip cost</strong>
+          <span>Fuel needed × fuel price</span>
+          <small>Use the price per litre or per gallon that matches your fuel unit.</small>
+        </div>
+        <span class="cost-arrow" aria-hidden="true">→</span>
+        <div class="cost-node" role="listitem">
+          <strong>Step 3 · Cost per unit</strong>
+          <span>Trip cost ÷ distance</span>
+          <small>Cost per mile or per kilometre for comparing cars and journeys.</small>
+        </div>
+      </div>
+
+      <div class="example-grid">
+        <div class="example-card">
+          <div class="example-head">
+            <strong>Metric example</strong>
+            <span>450 km trip</span>
+          </div>
+          <dl class="example-rows">
+            <dt>Consumption</dt><dd>7.5 L/100km</dd>
+            <dt>Fuel needed</dt><dd>33.75 litres</dd>
+            <dt>Fuel price</dt><dd>1.80 a litre</dd>
+          </dl>
+          <p class="example-total"><span>Total cost</span><strong>60.75</strong></p>
+        </div>
+        <div class="example-card">
+          <div class="example-head">
+            <strong>US example</strong>
+            <span>300 mile trip</span>
+          </div>
+          <dl class="example-rows">
+            <dt>Consumption</dt><dd>28 US MPG</dd>
+            <dt>Fuel needed</dt><dd>10.71 US gallons</dd>
+            <dt>Fuel price</dt><dd>$3.50 a gallon</dd>
+          </dl>
+          <p class="example-total"><span>Total cost · 12.5¢/mile</span><strong>$37.50</strong></p>
+        </div>
+      </div>
+
+      <h3 class="fa-subhead">How to Calculate Fuel Cost per Mile</h3>
+      <p>
+        Divide the fuel price per gallon by your MPG. At $3.50 a gallon and 28 MPG: $3.50 ÷ 28 = $0.125, or
+        <strong>12.5 cents per mile</strong>. For a 300-mile drive, 300 × $0.125 = $37.50. You can run the same sum from
+        a fill-up: gallons used × price per gallon ÷ miles driven.
+      </p>
+      <p>
+        Metric drivers can do the same with litres. Cost per km = (L/100km ÷ 100) × price per litre. A car at 7.0
+        L/100km with fuel at 1.75 a litre costs 0.07 × 1.75 = 0.1225 per km, which is 12.25 per 100 km. For a single
+        drive in any supported currency, use the <a href="/fuel-cost-calculator/">fuel cost calculator</a>. The
+        <a href="/cost-per-mile-calculator/">cost per mile calculator</a> adds insurance, servicing and depreciation when
+        you want the all-in figure, and the <a href="/monthly-fuel-cost-calculator/">monthly fuel cost calculator</a>
+        turns a commute into a budget.
+      </p>
+    </section>
+
+    <section class="fa-section" id="full-tank-range" aria-labelledby="full-tank-range-title">
+      <h2 id="full-tank-range-title">How Far Can You Drive on a Full Tank?</h2>
+      <p>
+        Your fuel range is tank size divided by fuel consumption. A 50 litre tank in a car using 7.0 L/100km gives about
+        714 km on paper: 50 ÷ 7.0 × 100. A 14 US gallon tank at 28 MPG gives about 392 miles: 14 × 28. In imperial
+        units, multiply the tank in UK gallons by UK MPG.
+      </p>
+      <p>
+        Plan your next stop at around 90% of that figure. The last few litres are hard to reach and fuel gauges are
+        rarely exact near empty. Hills, headwinds, a heavy load or air conditioning lower the real number.
+      </p>
+
+      <div class="range-panel">
+        <div class="range-row">
+          <div class="range-row-head">
+            <span>50 L tank at 7.0 L/100km</span>
+            <strong>714 km on paper</strong>
+          </div>
+          <div class="range-track" role="img" aria-label="Range bar for a 50 litre tank at 7.0 litres per 100 km: the comfortable 90 percent range is 643 km out of 714 km on paper.">
+            <span class="range-safe" style="width:90%">90% · 643 km</span>
+            <span class="range-reserve" style="width:10%"></span>
+          </div>
+          <div class="range-meta"><span>Plan to fill by about 643 km</span><span>0 to 714 km</span></div>
+        </div>
+        <div class="range-row">
+          <div class="range-row-head">
+            <span>14 US gallon tank at 28 MPG</span>
+            <strong>392 miles on paper</strong>
+          </div>
+          <div class="range-track" role="img" aria-label="Range bar for a 14 US gallon tank at 28 MPG: the comfortable 90 percent range is 353 miles out of 392 miles on paper.">
+            <span class="range-safe" style="width:90%">90% · 353 mi</span>
+            <span class="range-reserve" style="width:10%"></span>
+          </div>
+          <div class="range-meta"><span>Plan to fill by about 353 miles</span><span>0 to 392 miles</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fa-section" id="good-average-high" aria-labelledby="good-average-high-title">
+      <h2 id="good-average-high-title">Is Your Fuel Consumption Good, Average, or High?</h2>
+      <p>
+        The colour gauge beside your result places the car on a simple scale built for regular petrol cars. Below 7
+        L/100km shows green for good. 7 to 10 L/100km shows amber for average. Anything above 10 L/100km shows red for
+        high. A pickup, large SUV or a car that mostly sits in city traffic can land in the red and still be normal for
+        its class, so read the meter as a quick check against a typical car.
+      </p>
+
+      <div class="rating-scale">
+        <div class="rating-bar" role="img" aria-label="Rating scale for fuel consumption: good below 7 litres per 100 km, average from 7 to 10, high above 10.">
+          <span class="rating-good">Good</span>
+          <span class="rating-mid">Average</span>
+          <span class="rating-high">High</span>
+        </div>
+        <div class="rating-ticks" aria-hidden="true">
+          <span style="left:0%">0</span>
+          <span style="left:46.67%">7.0</span>
+          <span style="left:66.67%">10.0</span>
+          <span style="left:100%">15+ L/100km</span>
+        </div>
+      </div>
+
+      <div class="rating-cards">
+        {ratingCards.map((r) => (
+          <div class="rating-card" data-band={r.band}>
+            <strong>{r.title}</strong>
+            <span class="rating-conv">{r.conv}</span>
+            <p>{r.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="fa-after">
+        For a second opinion by vehicle class, these are typical real-world ranges for recent models in mixed driving.
+        Diesels and hybrids sit lower; loaded vans and towing sit higher.
+      </p>
+      <div class="fa-table">
         <table>
           <caption class="sr-only">Typical real-world fuel consumption ranges by vehicle type</caption>
           <thead>
-            <tr><th scope="col">Vehicle type</th><th scope="col">L/100km</th><th scope="col">US MPG</th><th scope="col">UK MPG</th></tr>
+            <tr>
+              <th scope="col">Vehicle type</th>
+              <th scope="col">L/100km</th>
+              <th scope="col">US MPG</th>
+              <th scope="col">UK MPG</th>
+            </tr>
           </thead>
           <tbody>
             {benchmarks.map((b) => (
-              <tr><th scope="row">{b.type}</th><td class="num">{b.l100}</td><td class="num">{b.us}</td><td class="num">{b.uk}</td></tr>
+              <tr>
+                <th scope="row">{b.type}</th>
+                <td>
+                  <span class="bench-num">
+                    <span>{b.l100}</span>
+                    <span class="bench-bar" aria-hidden="true"><i style={`width:${(b.mid / 15) * 100}%`}></i></span>
+                  </span>
+                </td>
+                <td class="num">{b.us}</td>
+                <td class="num">{b.uk}</td>
+              </tr>
             ))}
           </tbody>
         </table>
-        <p class="table-note">Ranges for recent models in mixed driving. Diesels and hybrids sit lower; loaded vans and towing sit higher.</p>
       </div>
-    </div>
-  </section>
+      <p class="fa-note">Bars show the midpoint of each L/100km range on a 0 to 15 scale. Figures are rounded.</p>
+      <p>
+        The <a href="/guides/what-is-good-fuel-consumption/">benchmarks guide</a> explains the table in more detail. If
+        your figure comes from a source that uses a different unit, the
+        <a href="/fuel-unit-converter/">fuel unit converter</a> switches it before you compare. A sudden 15% jump without
+        a change in driving usually points to tyre pressure, a dragging brake, a failing thermostat or a dirty mass
+        airflow sensor.
+      </p>
+    </section>
 
-  <section class="wrap section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">How it works</p>
-        <h2>Three numbers, that is the whole trick</h2>
+    <section class="fa-section" id="by-make-and-model" aria-labelledby="by-make-and-model-title">
+      <h2 id="by-make-and-model-title">Find Your Car's Fuel Consumption by Make and Model</h2>
+      <p>
+        If you do not know your car's figure yet, start with the official rating for the exact make, model, year and
+        trim. Official tests run on a set cycle in a lab, without traffic, hills, wind or air conditioning. Real-world
+        driving usually lands 10 to 20% worse than these results, so use the official number for planning and replace it
+        with your own full-tank figure after a few weeks.
+      </p>
+
+      <div class="lookup-grid">
+        <div class="lookup-card">
+          <span class="lookup-region">United States</span>
+          <span class="lookup-source">fueleconomy.gov</span>
+          <p>
+            The EPA and Department of Energy lookup lists new and used models by year, with city, highway and combined
+            MPG. <a href="https://www.fueleconomy.gov/feg/findacar.shtml" rel="noopener nofollow" target="_blank">Search your car on fueleconomy.gov</a>.
+          </p>
+        </div>
+        <div class="lookup-card">
+          <span class="lookup-region">United Kingdom and Europe</span>
+          <span class="lookup-source">WLTP</span>
+          <p>
+            The brochure, dealer and manufacturer's website quote WLTP figures in L/100km and MPG. The UK fuel economy
+            label adds estimated yearly fuel cost.
+          </p>
+        </div>
+        <div class="lookup-card">
+          <span class="lookup-region">Canada</span>
+          <span class="lookup-source">NRCan ratings</span>
+          <p>
+            Natural Resources Canada publishes fuel consumption ratings in L/100km for each model year, with city,
+            highway and combined figures.
+          </p>
+        </div>
+        <div class="lookup-card">
+          <span class="lookup-region">Australia</span>
+          <span class="lookup-source">Green Vehicle Guide</span>
+          <p>
+            The Australian Green Vehicle Guide lists fuel consumption in L/100km and CO2 for new cars, and every new
+            vehicle carries a windscreen label.
+            <a href="https://www.greenvehicleguide.gov.au/" rel="noopener nofollow" target="_blank">Open the Green Vehicle Guide</a>.
+          </p>
+        </div>
       </div>
-    </div>
-    <ol class="steps">
-      <li>
-        <span class="step-n">01</span>
-        <h3>Fill the tank</h3>
-        <p>Reset the trip meter at the pump. Drive normally until the next fill-up.</p>
-      </li>
-      <li>
-        <span class="step-n">02</span>
-        <h3>Note distance and fuel</h3>
-        <p>Write down the miles or kilometres, then the exact litres or gallons you put in.</p>
-      </li>
-      <li>
-        <span class="step-n">03</span>
-        <h3>Divide, do not guess</h3>
-        <p>Fuel divided by distance gives the real number. Our calculator handles every unit conversion for you.</p>
-      </li>
-    </ol>
-    <p class="steps-link"><a href="/guides/measure-real-fuel-economy/" class="link-arrow">The full tank-to-tank method</a></p>
-  </section>
 
-  <section class="wrap section narrow prose home-prose" aria-labelledby="formula-title">
-    <p class="eyebrow">The maths, written out</p>
-    <h2 id="formula-title">The fuel consumption formula, in one line</h2>
-    <p><strong>L/100km = litres used / kilometres driven x 100.</strong> That is the whole calculation. Everything else is a conversion of that single ratio:</p>
-    <div class="formula">
-      <p>Litres per 100 km</p>
-      <code>(fuel / distance) x 100</code>
-      <p>US MPG</p>
-      <code>miles / US gallons</code>
-      <p>UK MPG</p>
-      <code>miles / imperial gallons</code>
-      <p>km per litre</p>
-      <code>distance / fuel</code>
-    </div>
-    <h3>A worked example you can check</h3>
-    <p>
-      You drive 412 km and the pump puts 29.6 litres in the tank. 29.6 / 412 = 0.0718 litres per km. Multiply by 100 and you
-      get <strong>7.18 L/100km</strong>. In American units that is 235.2 / 7.18 = <strong>32.8 US MPG</strong>. In British
-      units it is 282.5 / 7.18 = <strong>39.3 UK MPG</strong>. If fuel costs $1.70 a litre, 100 km costs 7.18 x 1.70 = <strong>$12.21</strong>.
-    </p>
-    <h3>What changes your result</h3>
-    <div class="table-wrap">
-      <table>
-        <caption class="sr-only">Factors that increase fuel consumption and their typical effect</caption>
-        <thead><tr><th scope="col">Factor</th><th scope="col">Typical effect</th><th scope="col">Why</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Highway speed above 65 mph</th><td class="num">+10 to 25%</td><td>Aerodynamic drag rises with the square of speed</td></tr>
-          <tr><th scope="row">Cold weather</th><td class="num">+10 to 20%</td><td>Thicker fluids, longer warm-up, heater and defroster load</td></tr>
-          <tr><th scope="row">Roof box or bike rack</th><td class="num">+10 to 25%</td><td>Extra frontal area and turbulence</td></tr>
-          <tr><th scope="row">Under-inflated tyres</th><td class="num">+1 to 3% per 10 psi low</td><td>More rolling resistance</td></tr>
-          <tr><th scope="row">Aggressive acceleration</th><td class="num">+15 to 30% in town</td><td>Repeated enrichment and braking losses</td></tr>
-          <tr><th scope="row">Towing</th><td class="num">+20 to 50%</td><td>Weight, drag and extra drivetrain load</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>Is your number good, average or high?</h3>
-    <p>
-      The honest answer depends on the vehicle. A 2.0 L petrol estate at 7.5 L/100km is doing well; a 1.0 L city car at
-      7.5 L/100km is thirsty. Compare against the <a href="/guides/what-is-good-fuel-consumption/">benchmarks by vehicle type</a> above,
-      measure over at least three tanks, and note whether driving was mostly urban, rural or motorway. A sudden 15% jump usually
-      points to tyre pressure, a dragging brake, a failing thermostat or a dirty mass airflow sensor.
-    </p>
-    <h3>Converting without doing the maths</h3>
-    <p>
-      The <a href="/fuel-unit-converter/">unit converter</a> turns any MPG, L/100km or km/L value into the other three. Remember the
-      direction: with L/100km a lower number is better; with MPG a higher number is better. For the money side of a journey, use the
-      <a href="/fuel-cost-calculator/">fuel cost calculator</a>, and for emissions the <a href="/co2-emissions-calculator/">CO2 calculator</a>.
-    </p>
-    <h3>What this calculator does not know</h3>
-    <p>
-      It cannot separate urban from motorway driving, and it cannot account for a partially filled tank if you did not fill to the
-      same level. It also uses petrol's CO2 factor; for diesel, the CO2 figure is about 16% higher for the same volume. Sources:
-      <a href="https://www.fueleconomy.gov/" rel="noopener nofollow" target="_blank">US Department of Energy</a>,
-      <a href="https://www.epa.gov/fuel-economy" rel="noopener nofollow" target="_blank">US EPA</a> and
-      <a href="https://greet.es.anl.gov/" rel="noopener nofollow" target="_blank">Argonne National Laboratory</a>.
-    </p>
-  </section>
+      <p class="fa-after">
+        Trim matters. A larger wheel, all-wheel drive or a different engine can change the official figure by several
+        L/100km within the same model name. Match the exact variant before comparing. Our guide to
+        <a href="/guides/what-is-good-fuel-consumption/">what counts as good fuel economy</a> explains how to judge the
+        number once you have it.
+      </p>
+    </section>
 
-  <section class="wrap section narrow prose home-prose" aria-labelledby="diesel-title">
-    <h2 id="diesel-title">Diesel consumption uses the same maths</h2>
-    <p>
-      Diesel works exactly like petrol here: enter the kilometres and the litres, and the formulas do not change. A diesel
-      car at 5.5 L/100km burns 0.055 litres per km, which is about 18.2 km/L or 43 US MPG. A loaded truck at 35 L/100km
-      burns 0.35 litres per km, or 280 litres over an 800 km haul.
-    </p>
-    <p>
-      For load, route and empty return legs, use the <a href="/truck-fuel-calculator/">truck fuel calculator</a>. For
-      diesel versus petrol running costs, the <a href="/guides/diesel-vs-petrol-cost/">diesel vs petrol guide</a> does the
-      break-even arithmetic.
-    </p>
+    <section class="fa-section" id="what-affects-consumption" aria-labelledby="what-affects-consumption-title">
+      <h2 id="what-affects-consumption-title">What Affects Your Fuel Consumption</h2>
+      <p>
+        Driving style has the biggest effect. Hard acceleration and late braking can lower fuel economy by 15 to 30% at
+        highway speeds, and by 10 to 40% in stop-and-go traffic, according to the US Department of Energy's driving
+        tips. Speed matters next, since fuel economy falls quickly above about 80 km/h (50 mph) as air resistance
+        climbs.
+      </p>
 
-    <h2 id="cost-title">From fuel consumption to fuel cost</h2>
-    <p>
-      Once you know your consumption, pricing a trip is one multiplication: fuel needed x price per litre or gallon.
-    </p>
-    <p>
-      A 450 km trip in a car using 7.5 L/100km needs 33.75 litres. At 1.80 a litre that is <strong>60.75</strong> in your
-      local currency. In American units, 300 miles at 28 MPG uses 10.71 gallons, which is $37.50 at $3.50 a gallon, or
-      about 12.5 cents a mile.
-    </p>
-    <p>
-      For a single drive in any currency, use the <a href="/fuel-cost-calculator/">fuel cost calculator</a>. To price a
-      road trip with stops and shared costs, the <a href="/trip-fuel-calculator/">trip fuel calculator</a> goes further,
-      and the <a href="/monthly-fuel-cost-calculator/">monthly fuel cost calculator</a> turns a commute into a budget.
-    </p>
+      <ul class="impact-chart" aria-label="Typical effect of driving conditions and habits on fuel consumption">
+        {impacts.map((f) => (
+          <li class="impact-row" data-tone={f.tone}>
+            <span class="impact-name">
+              {f.label}
+              <small>{f.note}</small>
+            </span>
+            <span class="impact-track" aria-hidden="true">
+              <span class="impact-fill" style={`width:${Math.max((f.max / 40) * 100, 5)}%`}></span>
+            </span>
+            <span class="impact-value">{f.range}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="fa-note">
+        Bars show the top of each typical range on a shared scale; the smallest bars are widened slightly so they stay
+        visible. Actual changes vary with the car, speed, weather and load.
+      </p>
 
-    <h2 id="range-title">How far can you drive on a full tank?</h2>
-    <p>
-      Range is tank size divided by consumption. A 50 litre tank in a car using 7 L/100km gives about <strong>714 km</strong>
-      on paper. A 14 US gallon tank at 28 MPG gives about <strong>392 miles</strong>.
-    </p>
-    <p>
-      Plan your next stop at around 90% of that figure. The last few litres are hard to reach, and a fuel gauge is rarely
-      exact near empty. Add hills, headwinds and a heavy load, and the safe number drops further.
-    </p>
+      <p>
+        Weather and load play a part too. Running the air conditioning in very hot weather can cut fuel economy by more
+        than 25% on short trips, and in cold weather city fuel economy falls by about 15%. Every extra 45 kg (100 lb) in
+        the car costs about 1%. A roof cargo box can cost 6 to 17% on the highway, and towing a trailer can cost 20 to
+        40%. The <a href="/towing-fuel-calculator/">towing fuel calculator</a> prices the weight you carry, and our
+        <a href="/guides/do-winter-tyres-affect-fuel-consumption/">winter tyres guide</a> covers cold-weather losses.
+      </p>
+    </section>
 
-    <h2 id="official-title">Find your car's official figure first</h2>
-    <p>
-      If you do not have a tank-to-tank number yet, start with the official rating for your make and model. US drivers can
-      look it up on <a href="https://www.fueleconomy.gov/feg/findacar.shtml" rel="noopener nofollow" target="_blank">fueleconomy.gov</a>,
-      run by the EPA and the Department of Energy. Buyers in Europe and the UK see a WLTP figure in the brochure.
-    </p>
-    <p>
-      Real driving usually lands 10 to 20% worse than the lab test. Use the official number for planning, then replace it
-      with your own figure after a tank of real driving.
-    </p>
+    <section class="fa-section" id="fuel-price-factors" aria-labelledby="fuel-price-factors-title">
+      <h2 id="fuel-price-factors-title">Factors That Determine the Fuel Price</h2>
+      <p>
+        The fuel price on the sign is the end of a long chain. Crude oil, refining, transport, taxes and local
+        competition all add a slice. Five forces explain most of the movement drivers see at the pump.
+      </p>
 
-    <h2 id="reduce-title">How to reduce fuel consumption</h2>
-    <p>
-      Smooth driving saves the most: ease onto the accelerator, look ahead, and roll to a stop instead of braking late.
-      Hard acceleration and braking can cost 15 to 30% at highway speed and more in stop-and-go traffic.
-    </p>
-    <p>
-      Speed is next, because drag climbs quickly above 80 km/h (50 mph). Tyres at the pressure printed inside the driver's
-      door can win up to 3%, an empty roof box can cost 6 to 17% on the highway, and unnecessary idling burns fuel that
-      covers no distance at all.
-    </p>
-    <p>
-      Our full list of <a href="/guides/reduce-fuel-consumption/">22 ways to reduce fuel consumption</a> ranks each change
-      by real impact. The <a href="/speed-vs-fuel-economy-calculator/">speed vs fuel economy calculator</a> prices the time you trade,
-      and the <a href="/idle-fuel-calculator/">idling fuel calculator</a> adds up what a habit of idling costs in a year.
-    </p>
-  </section>
-
-  <section class="wrap section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Guides</p>
-        <h2>Read less, drive better</h2>
+      <div class="factor-grid">
+        {priceFactors.map((f) => (
+          <div class="factor-card">
+            <span class="factor-icon" aria-hidden="true">{f.icon}</span>
+            <div>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          </div>
+        ))}
       </div>
-      <a href="/guides/" class="section-link">All guides →</a>
-    </div>
-    <div class="guide-grid">
-      {guides.slice(0, 3).map((g) => (
-        <a class="guide-card" href={`/guides/${g.slug}/`}>
-          <img class="g-cover" src={coverFor(g.slug)} alt={coverAltFor(g.slug)} width="1200" height="630" loading="lazy" decoding="async" />
-          <span class="g-topic">{g.topic} · {g.minutes} min</span>
-          <h3>{g.h1}</h3>
-          <p>{g.excerpt}</p>
-          <span class="g-read">Read the guide →</span>
-        </a>
+    </section>
+
+    <section class="fa-section" id="reduce-fuel-consumption" aria-labelledby="reduce-fuel-consumption-title">
+      <h2 id="reduce-fuel-consumption-title">How to Reduce Fuel Consumption</h2>
+      <p>
+        You cannot change your car's official rating, but you can change how much of it you use. These seven changes
+        range from leaving the car at home to checking tyre pressure once a month. Each one is practical, and most cost
+        nothing.
+      </p>
+
+      <ul class="tip-list">
+        {reduceTips.map((t) => (
+          <li class="tip">
+            <span class="tip-icon" aria-hidden="true">{t.icon}</span>
+            <div>
+              <div class="tip-head">
+                <h3>{t.title}</h3>
+                <span class="tip-tag">{t.tag}</span>
+              </div>
+              <p>{t.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p class="fa-after">
+        For the full list ranked by impact, read
+        <a href="/guides/reduce-fuel-consumption/">22 ways to reduce fuel consumption</a>. The
+        <a href="/speed-vs-fuel-economy-calculator/">speed vs fuel economy calculator</a> prices the time you trade, and
+        the <a href="/idle-fuel-calculator/">idling fuel calculator</a> adds up what a habit of idling costs in a year.
+      </p>
+    </section>
+
+    <section class="fa-section" id="more-calculators" aria-labelledby="more-calculators-title">
+      <h2 id="more-calculators-title">More Fuel Calculators</h2>
+      <p>
+        Find your real fuel economy with the core tools below, or jump to the specialty calculator that matches the
+        vehicle or question you have.
+      </p>
+
+      {calcGroups.map((group) => (
+        <div class="calc-group">
+          <h3>{group.title}</h3>
+          <div class="calc-cards">
+            {group.slugs.map((slug) => {
+              const c = bySlug(slug);
+              return (
+                <a class="calc-card" href={calcHref(c.slug)}>
+                  <span class="cc-icon" aria-hidden="true">{calculatorIcons[c.slug]}</span>
+                  <span class="cc-name">{c.name}</span>
+                  <span class="cc-desc">{c.blurb}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
       ))}
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap section narrow">
-    <FAQ faqs={faqs} />
-  </section>
+    <FAQ faqs={faqs} title="Frequently Asked Questions" id="faq" />
 
-  <section class="wrap">
-    <div class="closing">
-      <div>
-        <h2>No ads. No pop-ups. No “accept all”.</h2>
+    <section class="fa-section" id="methodology" aria-labelledby="methodology-title">
+      <h2 id="methodology-title">Methodology</h2>
+      <div class="method-box">
         <p>
-          FuelConsumptionCalculator is built and reviewed by a small editorial team. We publish our formulas, name our sources and keep
-          every page free of tracking scripts. If a number looks wrong, tell us and we will fix it.
+          Every result on this page uses the standard fuel consumption formulas shown above, with exact unit
+          conversions: 1 US gallon equals 3.785 litres, 1 UK gallon equals 4.546 litres, and 1 mile equals 1.609
+          kilometres. US MPG is calculated as 235.215 ÷ L/100km, and UK MPG as 282.481 ÷ L/100km. CO2 estimates use 2.31
+          kg per litre of petrol.
         </p>
+        <p>
+          Benchmark ranges and fuel-saving figures come from the US Department of Energy and the Environmental
+          Protection Agency, including <a href="https://www.fueleconomy.gov/feg/driveHabits.jsp" rel="noopener nofollow" target="_blank">fueleconomy.gov guidance on driving habits</a>,
+          weight and air conditioning. Ranges are rounded and describe typical recent vehicles in mixed driving; your
+          car and route can differ.
+        </p>
+        <p>
+          Your inputs stay in your browser. The calculator does not send them anywhere or store them on a server. Read
+          the <a href="/methodology/">full methodology</a> and the <a href="/privacy/">privacy policy</a> for details.
+        </p>
+        <p class="method-meta">Reviewed by the FuelConsumptionCalculator editorial team. Last updated {site.updated}.</p>
       </div>
-      <div class="closing-links">
-        <a href="/methodology/" class="btn btn-lime">Our methodology</a>
+      <div class="fa-cta">
+        <a href="/methodology/" class="btn btn-primary">How we check the numbers</a>
         <a href="/about/" class="btn btn-ghost">About FuelConsumptionCalculator</a>
       </div>
-    </div>
-  </section>
+    </section>
+  </article>
 </BaseLayout>
 
 <style>
@@ -455,17 +912,10 @@ const schema = [
     padding-bottom: 2.25rem;
   }
   .calc-anchor { scroll-margin-top: 6rem; }
-  .home-prose h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 2.6rem 0 1rem; }
-  .home-prose h2:first-child, .home-prose .eyebrow + h2 { margin-top: 0.2rem; }
-  .home-prose h3 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
-  .home-prose table { background: var(--color-surface); }
-  .formula { background: var(--color-paper-2); border: 1px solid var(--color-line); border-radius: 0.4rem; padding: 1rem 1.1rem; margin: 1.2rem 0; }
-  .formula p { margin: 0.5rem 0 0.1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); }
-  .formula p:first-child { margin-top: 0; }
-  .formula code { display: block; background: none; padding: 0; font-size: 0.95rem; color: var(--color-green-deep); font-weight: 600; }
   .eyebrow { margin: 0 0 0.8rem; }
   h1 { font-size: clamp(2.5rem, 4.3vw, 3.4rem); line-height: 1.02; margin: 0 0 1rem; letter-spacing: -0.025em; max-width: 32ch; }
   h1 em { font-style: italic; color: var(--color-green); position: relative; }
+  .hero-lede { max-width: 50ch; margin: 0; color: var(--color-ink-soft); font-size: 1.04rem; line-height: 1.6; }
   .hero-side { padding-bottom: 0.3rem; }
   .dial {
     border: 1px solid var(--color-ink);
@@ -497,77 +947,247 @@ const schema = [
   .strip-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 0.9rem 1.25rem; font-size: 0.78rem; }
   .strip-inner p { margin: 0; }
   .strip-inner strong { color: var(--color-lime); }
-  .section { padding-top: 3.75rem; }
-  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-  .section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 0.2rem 0 0; }
-  .section-link { font-size: 0.88rem; font-weight: 650; text-decoration: none; }
-  .section-link:hover { text-decoration: underline; }
-  .group-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2.5rem; }
-  .group h3 { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.6rem; color: var(--color-green); }
-  .group ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
-  .group li { border-bottom: 1px solid var(--color-line); }
-  .group a { display: grid; grid-template-columns: 2rem 13rem 1fr; gap: 0.6rem; padding: 0.7rem 0.2rem; text-decoration: none; align-items: baseline; }
-  .group a:hover .g-name { color: var(--color-green); text-decoration: underline; }
-  .g-icon { font-size: 1.3rem; line-height: 1; }
-  .g-name { font-weight: 650; font-size: 0.94rem; }
-  .g-blurb { font-size: 0.82rem; color: var(--color-ink-soft); line-height: 1.45; }
-  .band { background: var(--color-paper-2); margin-top: 4rem; padding: 3.5rem 0; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
-  .band-inner { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3rem; align-items: start; }
-  .band-copy h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin: 0.2rem 0 0.8rem; }
-  .band-copy p { color: var(--color-ink-soft); font-size: 0.97rem; }
-  .band-link { margin-top: 1.2rem; font-weight: 650; font-size: 0.9rem; }
-  .band-table table { background: var(--color-surface); border: 1px solid var(--color-line); font-size: 0.88rem; }
-  .band-table th, .band-table td { padding: 0.55rem 0.7rem; }
-  .band-table tbody th { font-weight: 600; }
-  .table-note { font-size: 0.75rem; color: #6b7a72; margin: 0.6rem 0 0; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .steps li { border-top: 2px solid var(--color-ink); padding-top: 1rem; }
-  .step-n { font-family: var(--font-display); font-size: 0.9rem; color: var(--color-green); font-weight: 700; }
-  .steps h3 { font-family: var(--font-sans); font-size: 1.05rem; margin: 0.4rem 0 0.35rem; }
-  .steps p { margin: 0; font-size: 0.9rem; color: var(--color-ink-soft); }
-  .steps-link { margin-top: 1.3rem; font-size: 0.9rem; font-weight: 650; }
-  .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-  .guide-card {
-    display: flex; flex-direction: column; gap: 0.5rem;
-    background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.45rem;
-    padding: 1.3rem; text-decoration: none; color: var(--color-ink);
-    transition: border-color 0.15s ease, transform 0.15s ease;
+
+  /* Long-form article */
+  .fuel-article {
+    --viz-good: #0a6e4a;
+    --viz-good-soft: #e0f0e6;
+    --viz-mid: #b7791f;
+    --viz-mid-soft: #fbeed0;
+    --viz-high: #b42318;
+    --viz-high-soft: #fbe3df;
+    --viz-track: #efe9dc;
+    padding-top: 3.5rem;
+    padding-bottom: 3rem;
   }
-  .guide-card:hover { border-color: var(--color-green); text-decoration: none; transform: translateY(-2px); }
-  .g-cover { display: block; width: calc(100% + 2.6rem); height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: -1.3rem -1.3rem 0.2rem; border-radius: 0.45rem 0.45rem 0 0; border-bottom: 1px solid var(--color-line); }
-  .g-topic { font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; color: var(--color-green); }
-  .guide-card h3 { font-size: 1.2rem; margin: 0.2rem 0 0; }
-  .guide-card p { font-size: 0.88rem; color: var(--color-ink-soft); margin: 0; flex: 1; }
-  .g-read { font-size: 0.8rem; font-weight: 650; color: var(--color-green); }
-  .narrow { max-width: 60rem; }
-  .closing {
-    margin-top: 4rem;
-    background: var(--color-green-deep);
-    color: #e6eee7;
-    border-radius: 0.6rem;
-    padding: 2.5rem;
-    display: grid;
-    grid-template-columns: 1.5fr 0.85fr;
-    gap: 2rem;
-    align-items: center;
+  :global([data-theme="dark"]) .fuel-article {
+    --viz-good: #5cc48f;
+    --viz-good-soft: rgba(92, 196, 143, 0.14);
+    --viz-mid: #f0a35e;
+    --viz-mid-soft: rgba(240, 163, 94, 0.14);
+    --viz-high: #ff8a7a;
+    --viz-high-soft: rgba(255, 138, 122, 0.14);
+    --viz-track: #1d2820;
   }
-  .closing h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 0.6rem; }
-  .closing p { margin: 0; color: #c3d3c8; font-size: 0.92rem; max-width: 52ch; }
-  .closing-links { display: flex; flex-direction: column; gap: 0.6rem; }
+  .fa-intro { max-width: 72rem; }
+  .fa-intro p { max-width: 74ch; }
+  .fa-lead { font-size: clamp(1.12rem, 1.8vw, 1.26rem); line-height: 1.6; color: var(--color-ink); margin: 0 0 0.95rem; }
+  .fa-intro p:last-child { margin: 0; color: var(--color-ink-soft); }
+  .fa-section { margin-top: 4.25rem; scroll-margin-top: 6rem; }
+  .fa-section > h2 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 1rem; }
+  .fa-section p { max-width: 72ch; line-height: 1.68; }
+  .fa-section > p + p { margin-top: 0.95rem; }
+  .fa-section h3 { font-family: var(--font-sans); font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.005em; margin: 0 0 0.4rem; }
+  .fa-subhead { margin: 2rem 0 0.5rem; font-size: 1.2rem; }
+  .fa-after { margin-top: 1.25rem; }
+  .fa-note { font-size: 0.76rem; color: var(--color-ink-soft); line-height: 1.5; margin: 0.55rem 0 0; }
+  .viz-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-green); margin: 1.8rem 0 0; }
+
+  /* Unit cards */
+  .unit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin: 0.8rem 0 0; }
+  .unit-card {
+    background: var(--color-surface); border: 1px solid var(--color-line); border-top: 3px solid var(--viz-good);
+    border-radius: 0.45rem; padding: 1rem 1.05rem 0.95rem; display: flex; flex-direction: column;
+  }
+  .unit-name { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-green); }
+  .unit-value { font-family: var(--font-display); font-size: 2.4rem; line-height: 1.05; margin-top: 0.35rem; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .unit-sub { font-size: 0.82rem; font-weight: 600; color: var(--color-ink-soft); margin-top: 0.2rem; line-height: 1.35; }
+  .unit-where { font-size: 0.77rem; color: var(--color-ink-soft); margin: 0.7rem 0 0; line-height: 1.45; max-width: none; flex: 1; }
+  .unit-tag { align-self: flex-start; margin-top: 0.75rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.16rem 0.5rem; border-radius: 999px; background: var(--viz-good-soft); color: var(--viz-good); }
+
+  /* Formula cards */
+  .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .formula-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.25rem 1.3rem; display: flex; flex-direction: column; }
+  .formula-chip {
+    align-self: flex-start; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem;
+    font-weight: 600; color: var(--color-green-deep); background: var(--color-paper-2); border: 1px solid var(--color-line);
+    border-radius: 0.3rem; padding: 0.28rem 0.6rem; margin: 0 0 0.75rem;
+  }
+  :global([data-theme="dark"]) .formula-chip { color: var(--color-lime); }
+  .formula-card p { margin: 0; font-size: 0.95rem; color: var(--color-ink-soft); line-height: 1.62; max-width: none; }
+  .formula-card p strong { color: var(--color-ink); }
+
+  .callout-card {
+    margin-top: 1rem; display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; align-items: start;
+    background: var(--color-paper-2); border: 1px solid var(--color-line); border-left: 4px solid var(--viz-mid);
+    border-radius: 0.5rem; padding: 1.3rem 1.4rem;
+  }
+  .callout-icon { width: 2.6rem; height: 2.6rem; border-radius: 0.5rem; background: var(--color-surface); border: 1px solid var(--color-line); display: grid; place-items: center; font-size: 1.3rem; }
+  .callout-card p { margin: 0; font-size: 0.95rem; color: var(--color-ink-soft); line-height: 1.66; max-width: none; }
+
+  /* How to use */
+  .use-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .use-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.2rem 1.25rem; }
+  .use-icon { display: block; font-size: 1.5rem; line-height: 1; margin-bottom: 0.65rem; }
+  .use-card strong { display: block; font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }
+  .use-card p { margin: 0; font-size: 0.92rem; color: var(--color-ink-soft); line-height: 1.6; max-width: none; }
+
+  /* Full tank method */
+  .method-steps { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .method-steps li { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.15rem 1.15rem 1.2rem; }
+  .method-n {
+    display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--color-green-deep); color: var(--color-lime); font-family: var(--font-display); font-weight: 700;
+    font-size: 0.95rem; margin-bottom: 0.7rem; border: 1px solid rgba(216, 242, 124, 0.28);
+  }
+  .method-steps strong { display: block; font-size: 0.98rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .method-steps p { margin: 0; font-size: 0.9rem; color: var(--color-ink-soft); line-height: 1.6; max-width: none; }
+
+  /* Cost chain and examples */
+  .cost-chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0.6rem; align-items: stretch; margin-top: 1.5rem; }
+  .cost-node { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1rem 1.05rem; }
+  .cost-node strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--color-green); margin-bottom: 0.3rem; }
+  .cost-node span { display: block; font-size: 0.93rem; font-weight: 650; color: var(--color-ink); line-height: 1.4; }
+  .cost-node small { display: block; font-size: 0.79rem; color: var(--color-ink-soft); margin-top: 0.3rem; line-height: 1.45; }
+  .cost-arrow { display: grid; place-items: center; color: var(--color-green); font-size: 1.3rem; font-weight: 700; }
+  .example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .example-card { background: var(--color-green-deep); color: #e6eee7; border-radius: 0.5rem; padding: 1.25rem 1.3rem; }
+  .example-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  .example-head strong { color: #fff; font-size: 0.95rem; }
+  .example-head span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-lime); font-weight: 700; }
+  .example-rows { display: grid; grid-template-columns: 1fr auto; gap: 0.42rem 1rem; margin: 0; font-size: 0.88rem; }
+  .example-rows dt { color: #b9cfc1; }
+  .example-rows dd { margin: 0; color: #fff; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+  .example-total { margin: 0.85rem 0 0; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; max-width: none; }
+  .example-total span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #a9c4b3; font-weight: 700; }
+  .example-total strong { font-family: var(--font-display); font-size: 1.75rem; color: var(--color-lime); line-height: 1; }
+
+  /* Range bars */
+  .range-panel { margin-top: 1.5rem; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.3rem 1.35rem; display: grid; gap: 1.25rem; }
+  .range-row + .range-row { border-top: 1px solid var(--color-line); padding-top: 1.2rem; }
+  .range-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 0.8rem; flex-wrap: wrap; }
+  .range-row-head span { font-size: 0.86rem; font-weight: 600; color: var(--color-ink); }
+  .range-row-head strong { font-family: var(--font-display); font-size: 1.55rem; line-height: 1; color: var(--color-green); }
+  .range-track { display: flex; height: 2.2rem; border-radius: 0.4rem; overflow: hidden; background: var(--viz-track); margin-top: 0.7rem; }
+  .range-safe { display: flex; align-items: center; padding-left: 0.65rem; font-size: 0.72rem; font-weight: 700; color: #fff; background: linear-gradient(90deg, #0a6e4a, #1e8f62); white-space: nowrap; overflow: hidden; }
+  .range-reserve { background: repeating-linear-gradient(135deg, var(--viz-mid-soft), var(--viz-mid-soft) 5px, transparent 5px, transparent 10px); border-left: 2px solid var(--viz-mid); }
+  .range-meta { display: flex; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; font-size: 0.77rem; color: var(--color-ink-soft); margin-top: 0.4rem; }
+
+  /* Rating scale and benchmarks */
+  .rating-scale { margin-top: 1.5rem; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.2rem 1.3rem 0.9rem; }
+  .rating-bar { display: flex; height: 2.4rem; border-radius: 0.4rem; overflow: hidden; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .rating-bar span { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .rating-good { background: #0a6e4a; color: #fff; width: 46.67%; }
+  .rating-mid { background: #f2c14e; color: #2a1c00; width: 20%; }
+  .rating-high { background: #b42318; color: #fff; width: 33.33%; }
+  .rating-ticks { position: relative; height: 1.5rem; margin-top: 0.3rem; font-size: 0.7rem; color: var(--color-ink-soft); font-variant-numeric: tabular-nums; }
+  .rating-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .rating-ticks span:first-child { transform: none; }
+  .rating-ticks span:last-child { transform: translateX(-100%); }
+  .rating-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-top: 1rem; }
+  .rating-card { background: var(--color-surface); border: 1px solid var(--color-line); border-top: 3px solid var(--viz-good); border-radius: 0.45rem; padding: 0.95rem 1rem; }
+  .rating-card[data-band="mid"] { border-top-color: var(--viz-mid); }
+  .rating-card[data-band="high"] { border-top-color: var(--viz-high); }
+  .rating-card strong { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .rating-conv { display: block; font-size: 0.78rem; color: var(--color-ink-soft); line-height: 1.45; }
+  .rating-card p { margin: 0.45rem 0 0; font-size: 0.85rem; color: var(--color-ink-soft); line-height: 1.5; max-width: none; }
+
+  .fa-table { margin-top: 1rem; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; overflow-x: auto; }
+  .fa-table table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .fa-table th, .fa-table td { text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+  .fa-table thead th { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-ink-soft); background: var(--color-paper-2); font-weight: 700; }
+  .fa-table tbody tr:last-child th, .fa-table tbody tr:last-child td { border-bottom: 0; }
+  .fa-table tbody th { font-weight: 650; }
+  .bench-num { display: flex; flex-direction: column; gap: 0.3rem; min-width: 7.5rem; font-variant-numeric: tabular-nums; }
+  .bench-bar { display: block; height: 5px; border-radius: 3px; background: var(--viz-track); overflow: hidden; }
+  .bench-bar i { display: block; height: 100%; border-radius: 3px; background: var(--viz-good); }
+
+  /* Make and model lookup cards */
+  .lookup-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-top: 1.5rem; }
+  .lookup-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.05rem 1.1rem; }
+  .lookup-region { display: block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--color-green); }
+  .lookup-source { display: block; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.15; margin: 0.3rem 0 0.45rem; color: var(--color-ink); }
+  .lookup-card p { margin: 0; font-size: 0.86rem; line-height: 1.55; color: var(--color-ink-soft); max-width: none; }
+  .lookup-card a { font-weight: 650; }
+
+  /* Impact chart */
+  .impact-chart { list-style: none; margin: 1.5rem 0 0; padding: 1.2rem 1.3rem; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; display: grid; gap: 0.95rem; }
+  .impact-row { display: grid; grid-template-columns: minmax(12rem, 1.05fr) minmax(0, 1.6fr) auto; gap: 0.9rem; align-items: center; }
+  .impact-name { font-size: 0.9rem; font-weight: 650; line-height: 1.35; }
+  .impact-name small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--color-ink-soft); margin-top: 0.15rem; line-height: 1.4; }
+  .impact-track { height: 0.7rem; border-radius: 999px; background: var(--viz-track); overflow: hidden; display: block; }
+  .impact-fill { display: block; height: 100%; border-radius: 999px; background: var(--viz-mid); }
+  .impact-row[data-tone="high"] .impact-fill { background: var(--viz-high); }
+  .impact-row[data-tone="low"] .impact-fill { background: var(--viz-good); }
+  .impact-value { font-size: 0.86rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); min-width: 5.3rem; text-align: right; }
+
+  /* Fuel price factor cards */
+  .factor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .factor-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.2rem 1.25rem; display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.85rem; align-items: start; }
+  .factor-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .factor-icon { width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; display: grid; place-items: center; font-size: 1.25rem; background: var(--color-paper-2); border: 1px solid var(--color-line); }
+  .factor-card h3 { margin: 0.1rem 0 0.35rem; }
+  .factor-card p { margin: 0; font-size: 0.92rem; color: var(--color-ink-soft); line-height: 1.6; max-width: none; }
+
+  /* Ways to reduce fuel use */
+  .tip-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+  .tip { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.1rem 1.2rem; align-items: start; }
+  .tip-icon { width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; display: grid; place-items: center; font-size: 1.35rem; background: var(--color-paper-2); border: 1px solid var(--color-line); }
+  .tip-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.7rem; margin-bottom: 0.25rem; }
+  .tip-head h3 { margin: 0; }
+  .tip-tag { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--viz-good); background: var(--viz-good-soft); padding: 0.14rem 0.48rem; border-radius: 999px; white-space: nowrap; }
+  .tip p { margin: 0; font-size: 0.94rem; color: var(--color-ink-soft); line-height: 1.62; max-width: 84ch; }
+
+  /* Calculator link cards */
+  .calc-group { margin-top: 1.6rem; }
+  .calc-group > h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; margin: 0 0 0.8rem; letter-spacing: -0.01em; }
+  .calc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .calc-card { display: grid; grid-template-columns: 1.9rem 1fr; column-gap: 0.65rem; align-items: start; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.45rem; padding: 0.8rem 0.9rem; text-decoration: none; color: var(--color-ink); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .calc-card:hover { border-color: var(--color-green); text-decoration: none; transform: translateY(-1px); }
+  .cc-icon { grid-row: 1 / span 2; font-size: 1.2rem; line-height: 1.35; }
+  .cc-name { font-size: 0.9rem; font-weight: 650; line-height: 1.3; }
+  .cc-desc { grid-column: 2; font-size: 0.78rem; color: var(--color-ink-soft); line-height: 1.45; margin-top: 0.15rem; }
+
+  /* Methodology */
+  .method-box { margin-top: 0.2rem; background: var(--color-paper-2); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.3rem 1.4rem; }
+  .method-box p { margin: 0; font-size: 0.93rem; color: var(--color-ink-soft); line-height: 1.66; max-width: 84ch; }
+  .method-box p + p { margin-top: 0.8rem; }
+  .method-box .method-meta { margin-top: 0.9rem; font-size: 0.78rem; }
+  .fa-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+
+  :global([data-theme="dark"]) .faq-block { border-color: var(--color-line); }
+
+  @media (max-width: 980px) {
+    .unit-grid { grid-template-columns: 1fr 1fr; }
+    .method-steps { grid-template-columns: 1fr 1fr; }
+    .lookup-grid { grid-template-columns: 1fr 1fr; }
+    .calc-cards { grid-template-columns: 1fr 1fr; }
+    .use-grid { grid-template-columns: 1fr; }
+    .cost-chain { grid-template-columns: 1fr; }
+    .cost-arrow { transform: rotate(90deg); }
+  }
+  @media (max-width: 760px) {
+    .formula-grid { grid-template-columns: 1fr; }
+    .example-grid { grid-template-columns: 1fr; }
+    .rating-cards { grid-template-columns: 1fr; }
+    .factor-grid { grid-template-columns: 1fr; }
+    .impact-row { grid-template-columns: 1fr auto; gap: 0.4rem 0.8rem; }
+    .impact-name { grid-column: 1; }
+    .impact-value { grid-column: 2; grid-row: 1; }
+    .impact-track { grid-column: 1 / -1; }
+  }
   @media (max-width: 900px) {
     .hero-top { grid-template-columns: 1fr; gap: 1.5rem; }
     .hero-side { display: none; }
     .strip-inner { grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; }
-    .band-inner { grid-template-columns: 1fr; gap: 1.5rem; }
-    .group-grid { grid-template-columns: 1fr; }
-    .guide-grid { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; gap: 1rem; }
-    .closing { grid-template-columns: 1fr; padding: 1.8rem; }
-    .closing-links { flex-direction: row; flex-wrap: wrap; }
   }
   @media (max-width: 640px) {
-    .group a { grid-template-columns: 1fr; gap: 0.15rem; }
+    .unit-grid { grid-template-columns: 1fr; }
+    .method-steps { grid-template-columns: 1fr; }
+    .lookup-grid { grid-template-columns: 1fr; }
+    .calc-cards { grid-template-columns: 1fr; }
     .strip-inner { grid-template-columns: 1fr; }
+    .fuel-article { padding-top: 2.5rem; }
+    .fa-section { margin-top: 3.25rem; }
+    .callout-card { grid-template-columns: 1fr; padding: 1.15rem; }
+    .rating-bar { height: 2.1rem; font-size: 0.62rem; }
+    .rating-bar span { letter-spacing: 0.02em; }
+    .range-panel { padding: 1.05rem; }
+    .range-safe { font-size: 0.66rem; padding-left: 0.45rem; }
+    .tip { grid-template-columns: 2.4rem 1fr; gap: 0.75rem; padding: 1rem; }
+    .tip-icon { width: 2.4rem; height: 2.4rem; font-size: 1.2rem; }
+    .factor-card { padding: 1.05rem; }
+    .impact-chart { padding: 1rem; }
   }
 </style>
 
