@@ -25,6 +25,14 @@ const fullTitle = path === "/" ? (title && title !== site.name ? title : `${site
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Google Tag Manager -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-TZZP55QS"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
     <script is:inline>
       // Apply the saved theme before first paint so there is no flash of the wrong colours.
       // is:inline keeps Astro from deferring this to the end of the page.

@@ -11,12 +11,12 @@ const crumbs = [
 const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
 ---
 
-<BaseLayout title="Privacy Policy and Data Handling" description="FuelConsumptionCalculator sets no tracking cookies beyond what is needed for the calculator to function. Here is exactly what happens to your information." path="/privacy/" schema={schema}>
+<BaseLayout title="Privacy Policy and Data Handling" description="How FuelConsumptionCalculator handles visitor data, including Google AdSense and Google Tag Manager. Here is exactly what happens to your information." path="/privacy/" schema={schema}>
   <div class="wrap page">
     <Breadcrumbs items={crumbs} />
     <p class="eyebrow">Privacy</p>
     <h1>Privacy policy</h1>
-    <p class="lead">The short version: the calculators run in your browser. We do not run analytics or advertising pixels.</p>
+    <p class="lead">The short version: the calculators run in your browser. The site uses Google AdSense and Google Tag Manager, which may set cookies and collect usage data.</p>
 
     <div class="prose">
       <p class="meta">Last updated: {site.updated}</p>
@@ -29,7 +29,7 @@ const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
 
       <h2>Cookies and local storage</h2>
       <p>
-        Local storage is used only to save your calculator inputs across sessions. If a future feature stores a preference on your device, it will be explained at the point of use, and it will not be shared. Advertising and analytics cookies may be added as the site evolves.
+        Local storage is used only to save your calculator inputs across sessions and your light or dark theme choice. Google AdSense and Google Tag Manager run on every page. They may set cookies and collect data such as your IP address, pages viewed, clicks and device details, as described in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener nofollow" target="_blank">Google's privacy and terms</a>.
       </p>
 
       <h2>Server logs</h2>
@@ -46,8 +46,7 @@ const schema = [organizationSchema, websiteSchema, breadcrumbSchema(crumbs)];
 
       <h2>Third parties</h2>
       <p>
-        We do not embed advertising networks, social pixels or third-party analytics. Links to external sources open the other
-        site, which has its own privacy policy.
+        We embed Google AdSense advertising and Google Tag Manager measurement tags. These are Google services, and Google may collect device and usage data under its own <a href="https://policies.google.com/privacy" rel="noopener nofollow" target="_blank">privacy policy</a>. Links to external sources open the other site, which has its own privacy policy. Your calculator inputs are never sent to these services.
       </p>
 
       <h2>Your rights</h2>
